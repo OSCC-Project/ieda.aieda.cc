@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Model Router · Route models器 | iEDA.ai</title>
-<meta content="管理所有 AI 模型的注册、校准、适用域和 OOD 检测。当模型不确定时自动回落确定性引擎——不让一个不可靠的预测流入物理实现。" name="description"/>
+<title>Model Router · Model router | iEDA.ai</title>
+<meta content="Manages registration, calibration, applicability domains, and OOD detection for all AI models. Falls back to deterministic engines when uncertain—no unreliable prediction reaches physical implementation." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,18 +90,18 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/infra/">Agent infrastructure</a><span>/</span><span>Model Router</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/infra/">Agent infrastructure</a><span>/</span><span>Model Router</span></nav>
 <span class="ai-eyebrow">Agent Platform · D1 · Wave 1</span>
-<h1>Model Router<span class="ai-gradient"> · 智能模型调度</span></h1>
-<p class="ai-lead">管理所有 AI 模型的注册、校准、适用域和 OOD 检测。当模型不确定时自动回落确定性引擎——不让一个不可靠的预测流入物理实现。</p>
+<h1>Model Router<span class="ai-gradient"> · Intelligent model routing</span></h1>
+<p class="ai-lead">Manages registration, calibration, applicability domains, and OOD detection for all AI models. Falls back to deterministic engines when uncertain—no unreliable prediction reaches physical implementation.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">Agent Platform</span>
 <span class="ai-pill">D1</span>
 <span class="ai-pill">Wave 1</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/en/tools/infra/">基础设施总览</a>
+<a class="ai-button primary" href="#doc-body">Read article →</a>
+<a class="ai-button" href="/en/tools/infra/">Infrastructure overview</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -123,27 +125,27 @@
 <article class="ai-doc ai-reveal">
 
 <section id="capabilities">
-<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 
 <h3 id="cap-registry" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-registry">#</a> 1. Model Registry</h3>
-<p>注册所有 AI 模型的完整元信息：类型（NN/RL/GBDT/GNN/LLM）、版本、适用域（design family、PDK node、scenario type）、训练数据范围、已知限制。每个模型有唯一的 <code>model_tag</code>，路由决策基于 Registry 中的校准数据而非硬编码规则。</p>
+<p>Register full metadata for every AI model: type (NN/RL/GBDT/GNN/LLM), version, applicability (design family, PDK node, scenario type), training scope, known limits. Each model has a unique <code>model_tag</code>; routing uses Registry calibration data, not hard-coded rules.</p>
 
 <h3 id="cap-calibration" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-calibration">#</a> 2. Calibration</h3>
-<p>学习各模型的 calibrated probability 和误差关联矩阵。不只记录模型精度——记录模型在各类输入下的系统偏置模式（例如某个 model 总是高估 small design 的 congestion、某个 model 在 7nm 数据上偏乐观）。误差关联矩阵用于 ensemble：两个独立误差的模型融合效果优于两个同向偏差的模型。</p>
+<p>Learn calibrated probabilities and error correlation matrices per model. Track systematic bias patterns—not just accuracy (e.g., a model always overestimates congestion on small designs, another is optimistic on 7nm data). Correlation matrices guide ensemble: independent-error models combine better than co-linear ones.</p>
 
 <h3 id="cap-ood" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-ood">#</a> 3. OOD Detection</h3>
-<p>检测输入是否在模型适用域内。使用 Mahalanobis distance + density-based 双重检测——输入特征到训练分布中心的马氏距离超过阈值（默认 3.0），或落入密度空白区域，即标记为 OOD。OOD 时强制回落确定性引擎，不做有风险的预测。</p>
+<p>Detect whether inputs lie in the model's applicability domain. Dual check: Mahalanobis distance to training centroid (default threshold 3.0) and density-based blank regions mark OOD. OOD forces fallback to deterministic engines—no risky predictions.</p>
 
 <h3 id="cap-fidelity" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-fidelity">#</a> 4. F0-F4 Routing</h3>
-<p>按 fidelity 档位路由——F0（estimate NN，快速粗糙预测）→ F2（in-design hybrid，中精度辅助决策）→ F4（correlated deterministic，高精度确定性执行）。Agent 在 experiment 早期用 F0 快速筛选 candidate，收窄后用 F2 精细评估，最终由 F4 确定性工具出金标结果。</p>
+<p>Route by fidelity tier—F0 (estimate NN, fast coarse prediction) → F2 (in-design hybrid, mid-precision assist) → F4 (correlated deterministic, high-precision execution). Agents use F0 early to filter candidates, F2 for refinement, F4 deterministic tools for gold results.</p>
 
 <h3 id="cap-ensemble" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-ensemble">#</a> 5. Ensemble</h3>
-<p>多模型融合时考虑误差相关性，不做简单投票。两个完全独立的模型（误差相关性 ~0）融合效果好于两个 co-linear 模型（误差相关性高）。Router 在 ensemble 时优先选择误差独立性高的模型组合，最大化融合增益。</p>
+<p>Ensemble considers error correlation, not simple voting. Independent models (~0 correlation) outperform co-linear ones. Router prefers high-independence combinations to maximize ensemble gain.</p>
 </section>
 
 <section id="agent-api">
-<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
-<p>Model Router 暴露统一的 inference 入口——Agent 不需要知道自己最终用的是哪个具体模型，只需描述需求。</p>
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent invocation</h2>
+<p>Model Router exposes a unified inference entry—Agents describe requirements without knowing which specific model runs.</p>
 
 <div class="ai-tabs">
 <div class="ai-tab active" data-tab="python">Python</div>
@@ -214,7 +216,7 @@
 </div>
 
 <div class="ai-panel" data-panel="tcl" style="display:none">
-<h3>Tcl 命令行</h3>
+<h3>Tcl CLI</h3>
 <div class="ai-code-panel">
 <pre><span class="c1"># Register model</span>
 <span class="nv">router</span> register -tag congestion_nn_v3.1 \
@@ -232,39 +234,39 @@
 </section>
 
 <section id="io-contract">
-<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> Input/output contract</h2>
 
 <h3>RouteRequest</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>model_family</code></td><td>string</td><td>是</td><td>模型族名称——如 "congestion_nn"、"timing_nn"、"macro_placer"</td></tr>
-<tr><td><code>input_features</code></td><td>object</td><td>是</td><td>输入特征向量——由 AiEDA Library 导出的结构化特征</td></tr>
-<tr><td><code>required_fidelity</code></td><td>"F0" | "F1" | "F2" | "F3" | "F4"</td><td>是</td><td>要求的保真度档位</td></tr>
-<tr><td><code>fallback_policy</code></td><td>"deterministic" | "best_effort" | "reject"</td><td>是</td><td>fallback 策略——deterministic 回落引擎；best_effort 选同类最优；reject 拒绝预测</td></tr>
+<tr><td><code>model_family</code></td><td>string</td><td>Yes</td><td>Model family name—e.g. "congestion_nn", "timing_nn", "macro_placer"</td></tr>
+<tr><td><code>input_features</code></td><td>object</td><td>Yes</td><td>Input feature vector—structured features exported by AiEDA Library</td></tr>
+<tr><td><code>required_fidelity</code></td><td>"F0" | "F1" | "F2" | "F3" | "F4"</td><td>Yes</td><td>Required fidelity tier</td></tr>
+<tr><td><code>fallback_policy</code></td><td>"deterministic" | "best_effort" | "reject"</td><td>Yes</td><td>Fallback policy—deterministic engine; best_effort picks best in class; reject refuses prediction</td></tr>
 </tbody>
 </table>
 
 <h3>RouteResult</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>selected_model</code></td><td>string</td><td>选中的模型 tag</td></tr>
-<tr><td><code>confidence</code></td><td>float</td><td>校准后的置信度 (0.0 ~ 1.0)</td></tr>
-<tr><td><code>calibration_metadata</code></td><td>object</td><td>ECE (Expected Calibration Error)、bias 等校准指标</td></tr>
-<tr><td><code>ood_flag</code></td><td>boolean</td><td>输入是否被判定为 OOD</td></tr>
-<tr><td><code>fallback_triggered</code></td><td>boolean</td><td>是否触发了 fallback</td></tr>
+<tr><td><code>selected_model</code></td><td>string</td><td>Selected model tag</td></tr>
+<tr><td><code>confidence</code></td><td>float</td><td>Calibrated confidence (0.0 ~ 1.0)</td></tr>
+<tr><td><code>calibration_metadata</code></td><td>object</td><td>ECE (Expected Calibration Error), bias, and other calibration metrics</td></tr>
+<tr><td><code>ood_flag</code></td><td>boolean</td><td>Whether input was judged OOD</td></tr>
+<tr><td><code>fallback_triggered</code></td><td>boolean</td><td>Whether fallback was triggered</td></tr>
 </tbody>
 </table>
 </section>
 
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
-<h3>相关基础设施</h3>
-<p>Model Router 依赖 Data Oracle (47) 提供校准所需的配对数据、依赖 Design Observer (44) 做 OOD 检测的输入特征Extract、依赖 Evaluation (12) 评估模型预测质量。</p>
+<h3>Related infrastructure</h3>
+<p>Model Router depends on Data Oracle (47) for calibration pairs, Design Observer (44) for OOD input features, and Evaluation (12) for prediction quality.</p>
 <div class="ai-actions">
 <a class="ai-button" href="/en/tools/infra/oracle.html">Data Oracle (47)</a>
 <a class="ai-button" href="/en/tools/infra/observer.html">Design Observer (44)</a>
@@ -277,25 +279,25 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#core-capabilities">核心能力</a>
+<h2>On this page</h2>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
 <a class="level-3" href="#cap-registry">Model Registry</a>
 <a class="level-3" href="#cap-calibration">Calibration</a>
 <a class="level-3" href="#cap-ood">OOD Detection</a>
 <a class="level-3" href="#cap-fidelity">F0-F4 Routing</a>
 <a class="level-3" href="#cap-ensemble">Ensemble</a>
-<a class="level-2" href="#agent-call">Agent 调用方式</a>
-<a class="level-2" href="#io-schema">输入/输出契约</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<a class="level-2" href="#agent-call">Agent calling patterns</a>
+<a class="level-2" href="#io-schema">Input / output contract</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>不让一个不可靠的预测流入物理实现</h2>
-<p>Model Router 是 AI 模型与确定性 EDA 引擎之间的安全网关——校准、检测、路由、回落。</p>
+<h2>Keep unreliable predictions out of physical implementation</h2>
+<p>Model Router is the safety gateway between AI models and deterministic EDA engines—calibrate, detect, route, fallback.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/infra/">基础设施总览 →</a>
+<a class="ai-button primary" href="/en/tools/infra/">Infrastructure overview →</a>
 <a class="ai-button" href="/en/tools/infra/oracle.html">Data Oracle →</a>
 </div>
 </div></div></section>

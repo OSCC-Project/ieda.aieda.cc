@@ -8,7 +8,7 @@
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <title>SDK guide | iEDA.ai</title>
-<meta content="iEDA Agent SDK 完整指南——安装、配置、错误处理与生产最佳实践。" name="description"/>
+<meta content="Complete iEDA Agent SDK guide—install, configure, error handling, and production best practices." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,30 +89,30 @@
 <main class="ai-main" id="main">
 <section class="ai-doc-hero-lite"><div class="ai-wrap">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>SDK guide</span></nav>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>SDK guide</span></nav>
 <h1>SDK guide · Install, configure & best practices</h1>
-<p class="ai-lead">从 pip install 到生产部署——iEDA Agent SDK 的完整使用指南。涵盖安装配置、连接管理、错误处理策略和生产环境最佳实践。</p>
+<p class="ai-lead">From pip install to production—the complete iEDA Agent SDK guide covering install, connection management, error handling, and production best practices.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#install">安装 ↓</a>
-<a class="ai-button" href="#config">配置</a>
-<a class="ai-button" href="#best-practices">最佳实践</a>
+<a class="ai-button primary" href="#install">Install ↓</a>
+<a class="ai-button" href="#config">Configuration</a>
+<a class="ai-button" href="#best-practices">Best practices</a>
 </div>
 </div>
 </div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-doc-layout"><div class="ai-wrap">
 <aside class="ai-toc">
-<h4>目录</h4>
+<h4>Contents</h4>
 <ul>
-<li><a href="#install">安装</a></li>
-<li><a href="#config">配置</a></li>
-<li><a href="#errors">错误处理</a></li>
-<li><a href="#best-practices">最佳实践</a></li>
+<li><a href="#install">Installation</a></li>
+<li><a href="#config">Configuration</a></li>
+<li><a href="#errors">Error handling</a></li>
+<li><a href="#best-practices">Best practices</a></li>
 </ul>
 </aside>
 <article class="ai-doc">
-<h2 id="install">安装</h2>
-<p>SDK 需要 Python 3.10 或更高版本。通过 pip 安装最新版本。</p>
+<h2 id="install">Installation</h2>
+<p>SDK requires Python 3.10+. Install latest via pip.</p>
 <pre><code>pip install ieda-agent-sdk
 
 <span class="c"># Verify installation</span>
@@ -121,20 +123,20 @@ python -c <b>"import ieda; print(ieda.__version__)"</b>
 pip install ieda-agent-sdk[dev]      <span class="c"># Development tools: pytest, mypy, ruff</span>
 pip install ieda-agent-sdk[tracing]  <span class="c"># Performance tracing support</span>
 pip install ieda-agent-sdk[all]      <span class="c"># Everything</span></code></pre>
-<h2 id="config">配置</h2>
-<p>SDK 通过环境变量、配置文件或代码初始化进行配置。优先级：代码参数 > 环境变量 > 配置文件。</p>
-<h3>环境变量</h3>
+<h2 id="config">Configuration</h2>
+<p>Configure via env vars, config file, or code init. Priority: code params > env vars > config file.</p>
+<h3>Environment variables</h3>
 <pre><code><span class="c"># Required</span>
-<b>export</b> IEDA_HOST=localhost          <span class="c"># iEDA Platform 地址</span>
-<b>export</b> IEDA_PORT=9090              <span class="c"># Interface gateway 端口</span>
+<b>export</b> IEDA_HOST=localhost          <span class="c"># iEDA Platform address</span>
+<b>export</b> IEDA_PORT=9090              <span class="c"># Interface gateway port</span>
 
 <span class="c"># Optional</span>
-<b>export</b> IEDA_PROTOCOL=python        <span class="c"># 默认协议: python | mcp | tcl</span>
-<b>export</b> IEDA_TIMEOUT_MS=30000       <span class="c"># 默认超时（毫秒）</span>
-<b>export</b> IEDA_TRACING=false          <span class="c"># 是否启用性能追踪</span>
-<b>export</b> IEDA_MAX_RETRIES=3          <span class="c"># 默认重试次数</span>
-<b>export</b> IEDA_LOG_LEVEL=INFO         <span class="c"># 日志级别: DEBUG | INFO | WARN | ERROR</span></code></pre>
-<h3>配置文件</h3>
+<b>export</b> IEDA_PROTOCOL=python        <span class="c"># Default protocol: python | mcp | tcl</span>
+<b>export</b> IEDA_TIMEOUT_MS=30000       <span class="c"># Default timeout (ms)</span>
+<b>export</b> IEDA_TRACING=false          <span class="c"># Enable performance tracing</span>
+<b>export</b> IEDA_MAX_RETRIES=3          <span class="c"># Default retry count</span>
+<b>export</b> IEDA_LOG_LEVEL=INFO         <span class="c"># Log level: DEBUG | INFO | WARN | ERROR</span></code></pre>
+<h3>Config file</h3>
 <pre><code><span class="c"># ~/.ieda/config.yaml</span>
 host: localhost
 port: 9090
@@ -147,7 +149,7 @@ connection:
   pool_size: 4
   keepalive_sec: 60
   reconnect_delay_ms: 1000</code></pre>
-<h3>连接设置</h3>
+<h3>Connection settings</h3>
 <pre><code><b>from</b> ieda <b>import</b> AgentClient
 
 <span class="c"># Minimal configuration</span>
@@ -167,25 +169,25 @@ client = AgentClient(
 )
 client.connect()
 <b>assert</b> client.is_connected()</code></pre>
-<h2 id="errors">错误处理</h2>
-<p>SDK 定义了分层级的异常类型——从网络层到工具层，每种异常都有明确的含义和推荐的恢复策略。</p>
-<h3>异常层级</h3>
-<pre><code>IEDAError                    <span class="c"># 基础异常</span>
-├── ConnectionError          <span class="c"># 网络层：无法连接 / 连接断开</span>
+<h2 id="errors">Error handling</h2>
+<p>SDK defines layered exceptions—from network to tool layer—each with clear meaning and recovery guidance.</p>
+<h3>Exception hierarchy</h3>
+<pre><code>IEDAError                    <span class="c"># Base exception</span>
+├── ConnectionError          <span class="c"># Network: cannot connect / disconnected</span>
 │   ├── ConnectionRefused
 │   └── ConnectionTimeout
-├── ValidationError           <span class="c"># 参数层：schema 校验失败</span>
+├── ValidationError           <span class="c"># Params: schema validation failed</span>
 │   ├── MissingField
 │   ├── InvalidType
 │   └── OutOfRange
-├── ToolError                 <span class="c"># 工具层：工具执行失败</span>
+├── ToolError                 <span class="c"># Tool layer: execution failed</span>
 │   ├── ToolNotFound
 │   └── ToolExecutionError
-├── TimeoutError              <span class="c"># 超时</span>
-├── GateFailure               <span class="c"># 门禁层：evaluation gate 未通过</span>
-├── CASConflict               <span class="c"># 并发层：CAS commit 冲突</span>
-└── RateLimitError            <span class="c"># 限流层：调用频率超限</span></code></pre>
-<h3>重试策略</h3>
+├── TimeoutError              <span class="c"># Timeout</span>
+├── GateFailure               <span class="c"># Gate: evaluation gate failed</span>
+├── CASConflict               <span class="c"># Concurrency: CAS commit conflict</span>
+└── RateLimitError            <span class="c"># Rate limit exceeded</span></code></pre>
+<h3>Retry strategy</h3>
 <pre><code><b>from</b> ieda <b>import</b> retry, RetryConfig
 
 <span class="c"># Built-in retry with exponential backoff</span>
@@ -208,7 +210,7 @@ result = retry(
     <b>except</b> CASConflict <b>as</b> e:
         <b>print</b>(f"Rebasing to {e.conflict_with} (attempt {attempt+1})")
         prop = rebase_proposal(prop, e.conflict_with)</code></pre>
-<h3>降级模式</h3>
+<h3>Degraded mode</h3>
 <pre><code><span class="c"># Graceful degradation when a tool is unavailable</span>
 <b>try</b>:
     timing = client.call(<b>"iSTA.analyze"</b>, snap=snap.id)
@@ -218,15 +220,15 @@ result = retry(
 <b>except</b> RateLimitError:
     logging.warning(<b>"Rate limited — using cached result"</b>)
     timing = cache.get(<b>"timing",</b> snap.id)</code></pre>
-<h2 id="best-practices">最佳实践</h2>
-<h3>批量操作</h3>
+<h2 id="best-practices">Best practices</h2>
+<h3>Batch operations</h3>
 <pre><code><span class="c"># Avoid: N individual calls</span>
 <span class="k">for</span> cell <span class="k">in</span> critical_cells:
     result = client.call(<b>"iDB.inspect"</b>, cell_id=cell.id)  <span class="c"># Latency adds up</span>
 
 <span class="c"># Prefer: single batch call</span>
 results = client.call(<b>"iDB.batch_inspect"</b>, cell_ids=[c.id <span class="k">for</span> c <span class="k">in</span> critical_cells])</code></pre>
-<h3>结果缓存</h3>
+<h3>Result caching</h3>
 <pre><code><b>from</b> ieda <b>import</b> cached_call
 
 <span class="c"># Cache snapshot-based results — same snap = same result</span>
@@ -235,7 +237,7 @@ timing = cached_call(
     snap=snap.id,
     ttl_sec=<b>300</b>,  <span class="c"># Cache for 5 minutes</span>
 )</code></pre>
-<h3>连接池复用</h3>
+<h3>Connection pool reuse</h3>
 <pre><code><span class="c"># Production setup — reuse connection pool</span>
 client = AgentClient(connection_pool_size=<b>8</b>)
 client.connect()
@@ -245,7 +247,7 @@ client.connect()
     design = client.load_design(<b>"aes_core"</b>, tech=<b>"sky130"</b>)
     result = client.call(<b>"iPL.place"</b>, design=design)
 <span class="c"># Connection pool automatically closed</span></code></pre>
-<h3>优雅关闭</h3>
+<h3>Graceful shutdown</h3>
 <pre><code><b>import</b> signal
 
 client = AgentClient()
@@ -258,7 +260,7 @@ client.connect()
 
 signal.signal(signal.SIGINT, shutdown)
 signal.signal(signal.SIGTERM, shutdown)</code></pre>
-<h3>健康检查</h3>
+<h3>Health check</h3>
 <pre><code><span class="c"># Periodic health check in long-running agents</span>
 <span class="k">def</span> ensure_connected(client: AgentClient):
     <b>if not</b> client.is_connected():
@@ -271,8 +273,8 @@ signal.signal(signal.SIGTERM, shutdown)</code></pre>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap">
 <div class="ai-cta-box ai-reveal">
-<h2>SDK 已就绪，开始构建 Agent</h2>
-<p>查看 API reference了解每个端点的详细说明，或直接上手 Quickstart。</p>
+<h2>SDK ready—start building your Agent</h2>
+<p>See API reference for endpoint details, or jump to Quickstart.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/developers/quickstart/">5-minute quickstart →</a>
 <a class="ai-button" href="/en/developers/api/">API reference</a>

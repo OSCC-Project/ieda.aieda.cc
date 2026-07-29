@@ -7,7 +7,7 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iEDA.ai-Script | iEDA.ai</title>
+<title>Run scripts · iFlow | iEDA.ai</title>
 <meta content="iEDA-Script: a specialized script for iEDA, used for testing, evaluating, and analyzing data. The main tool flow of the iEDA-Script is as follows:" name="description"/>
 </head>
 <body>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,13 +89,13 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/auto-scripts/">auto scripts</a><span>/</span><span>iEDA script</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/eda/">Toolchain</a><span>/</span><a href="/en/tools/auto-scripts/">iFlow</a><span>/</span><span>Run scripts</span></nav>
 <span class="ai-eyebrow">TOOLCHAIN · DOC</span>
-<h1>iEDA-Script</h1>
+<h1>iFlow run scripts</h1>
 <p class="ai-lead">iEDA-Script: a specialized script for iEDA, used for testing, evaluating, and analyzing data. The main tool flow of the iEDA-Script is as follows:</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="#doc-body">Read docs →</a>
-<a class="ai-button" href="/en/tools/">Toolchain</a>
+<a class="ai-button" href="/en/tools/auto-scripts/">iFlow hub</a>
 </div>
 <div class="ai-doc-meta"><span>Open EDA</span><span>AI-ready</span><span>Community docs</span><span>Live TOC</span></div>
 </div>
@@ -111,7 +113,7 @@
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>1</strong><span>Pages here</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>Open flow</span></div><div class="ai-metric"><strong>AI</strong><span>Exportable state</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
 </div></section>
-<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>In this section</h2><a class="active" href="/en/tools/auto-scripts/iEDA_script.html">iEDA-Script</a><a class="" href="/en/tools/auto-scripts/iflow.html">iFlow</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h2 id="_1-module-division-and-description" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-module-division-and-description">#</a> 1 Module Division and Description</h2><p>iEDA-Script: a specialized script for iEDA, used for testing, evaluating, and analyzing data. The main tool flow of the iEDA-Script is as follows:</p> <img src="/res/images/tools/script/iflow_1.png"/> <p>Figure 1: iEDA Tool Flow</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text"><code>scripts
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>iFlow</h2><a href="/en/tools/auto-scripts/">Hub</a><a class="active" href="/en/tools/auto-scripts/iEDA_script.html">Run scripts</a><a href="/en/tools/auto-scripts/iflow.html">Flow guide</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h2 id="_1-module-division-and-description" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-module-division-and-description">#</a> 1 Module Division and Description</h2><p>iEDA-Script: a specialized script for iEDA, used for testing, evaluating, and analyzing data. The main tool flow of the iEDA-Script is as follows:</p> <img src="/res/images/tools/script/iflow_1.png"/> <p>Figure 1: iEDA Tool Flow</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text"><code>scripts
 ├── design                   #iEDA flows for different designs
 │   ├── ispd18               #tbd
 │   └── sky130_gcd           #flow of gcd in sky130
@@ -227,9 +229,9 @@ flow_exit
 </main>
 <footer class="ai-footer"><div class="ai-wrap">
 <div class="ai-footer-grid">
-<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
 </div>
-<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
 </div></footer>
 <script defer="" src="/assets/ai-site.js"></script>
 </body>

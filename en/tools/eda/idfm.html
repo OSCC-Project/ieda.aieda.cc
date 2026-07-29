@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iDFM · 可制造性设计 | iEDA.ai</title>
-<meta content="iDFM 是可制造性设计分析引擎。Agent 可以做 antenna/density/redundant via/pattern risk 分析——与 hard DRC 分离，提供 yield risk 评估而非 pass/fail。部分基础在 iDRC/iRT 中存在。" name="description"/>
+<title>iDFM · Design for manufacturability | iEDA.ai</title>
+<meta content="iDFM is a design-for-manufacturability analysis engine. Agents can run antenna, density, redundant via, and pattern risk analysis—separate from hard DRC, yielding yield risk scores rather than pass/fail. Partial foundations exist in iDRC/iRT." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,19 +89,19 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>idfm</span></nav>
-<span class="ai-eyebrow">DFM Engine · <strong style="color:var(--ai-accent)">规划中</strong> · GREENFIELD</span>
-<h1>iDFM · 可制造性设计</h1>
-<p class="ai-lead">可制造性设计分析引擎。Agent 可以做 antenna/density/redundant via/pattern risk 分析——与 hard DRC 分离，提供 yield risk 评估而非 pass/fail。当前部分基础在 iDRC/iRT 中存在，完整 DFM 为规划。</p>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>idfm</span></nav>
+<span class="ai-eyebrow">DFM Engine · <strong style="color:var(--ai-accent)">PLANNED</strong> · GREENFIELD</span>
+<h1>iDFM · Design for manufacturability</h1>
+<p class="ai-lead">Design-for-manufacturability analysis engine. Agents can run antenna, density, redundant via, and pattern risk analysis—separate from hard DRC, yielding yield risk scores rather than pass/fail. Partial foundations exist in iDRC/iRT; full DFM is planned.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">查看Details →</a>
+<a class="ai-button primary" href="#doc-body">View details →</a>
 <a class="ai-button" href="/en/tools/eda/">EDA tools</a>
 </div>
-<div class="ai-doc-meta"><span>规划中 · D2/D4</span><span>Wave 2/4</span><span>GREENFIELD</span><span>部分基础在 iDRC/iRT</span></div>
+<div class="ai-doc-meta"><span>Planned · D2/D4</span><span>Wave 2/4</span><span>GREENFIELD</span><span>Partial foundation in iDRC/iRT</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
-<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — idfm (规划中)</span></div>
-<pre><span class="c"># DFM 分析 (规划中)</span>
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — idfm (planned)</span></div>
+<pre><span class="c"># DFM analysis (planned)</span>
 <span class="p">$ agent call iDFM.check</span>
 <span class="ok">[ant  ] antenna check            ok</span>
 <span class="ok">[dens ] density 78%              ok</span>
@@ -110,15 +112,15 @@
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
-<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 <ul>
-<li><strong>天线效应分析 (Antenna)</strong>：检查金属线与栅极的面积比，识别可能在制造过程中积累电荷导致栅氧击穿的网络。</li>
-<li><strong>金属密度分析 (Density)</strong>：逐 tile 检查金属密度是否满足 CMP 平坦化要求，输出密度热力图与违例区域。</li>
-<li><strong>冗余通孔分析 (Redundant Via)</strong>：评估单通孔连接的可靠性风险，建议添加冗余通孔的位置。</li>
-<li><strong>图形风险检测 (Pattern Risk)</strong>：识别可能导致光刻/刻蚀良率问题的图形拓扑（如锐角、窄颈、孤立线）。</li>
-<li><strong>Yield Risk 评分</strong>：不同于 DRC 的 pass/fail 二元判断，DFM 提供连续的良率风险评分与优先级排序。</li>
+<li><strong>Antenna analysis</strong>: Check metal-to-gate area ratios and identify nets that may accumulate charge during fabrication and cause gate-oxide breakdown.</li>
+<li><strong>Metal density analysis</strong>: Tile-by-tile checks that metal density meets CMP planarization requirements; outputs density heat maps and violation regions.</li>
+<li><strong>Redundant via analysis</strong>: Assess reliability risk of single-via connections and recommend locations for redundant vias.</li>
+<li><strong>Pattern risk detection</strong>: Identify layout topologies that may cause lithography/etch yield issues (sharp corners, narrow necks, isolated lines).</li>
+<li><strong>Yield risk scoring</strong>: Unlike DRC pass/fail, DFM provides continuous yield risk scores with priority ranking.</li>
 </ul>
-<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<h2 id="agent-calling-patterns" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-calling-patterns">#</a> Agent calling patterns</h2>
 <div class="ai-tabs">
 <button class="ai-tab active">Python</button>
 <button class="ai-tab">Tcl</button>
@@ -128,53 +130,53 @@
     checks=["antenna", "density", "via"]
 )
 
-# dfm.yield_risks          → list[dict] (风险列表，按优先级排序)
-# dfm.risk_scores          → dict (各检查维度的风险评分 0-1)
-# dfm.recommendations      → list[dict] (修复建议)
+# dfm.yield_risks          → list[dict] (risk list, priority sorted)
+# dfm.risk_scores          → dict (per-check risk scores 0-1)
+# dfm.recommendations      → list[dict] (fix recommendations)
 </code></pre>
-<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+<h2 id="input-output-contract" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#input-output-contract">#</a> Input / output contract</h2>
 <table>
-<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>design_ref</code></td><td>str</td><td>Route后设计快照引用</td></tr>
-<tr><td>输入</td><td><code>checks</code></td><td>list[str]</td><td>检查项：antenna, density, via, pattern, cmp</td></tr>
-<tr><td>输入</td><td><code>tech_config</code></td><td>dict (可选)</td><td>工艺相关阈值：antenna_ratio, density_range, via_cutoff</td></tr>
-<tr><td>输出</td><td><code>yield_risks</code></td><td>list</td><td>良率风险项：type, location, severity, description</td></tr>
-<tr><td>输出</td><td><code>risk_scores</code></td><td>dict</td><td>各维度归一化风险评分 (0-1)，整体Synth评分</td></tr>
-<tr><td>输出</td><td><code>recommendations</code></td><td>list</td><td>修复建议：action, target, expected_yield_gain</td></tr>
+<tr><td>Input</td><td><code>design_ref</code></td><td>str</td><td>Post-route design snapshot reference</td></tr>
+<tr><td>Input</td><td><code>checks</code></td><td>list[str]</td><td>Check items: antenna, density, via, pattern, cmp</td></tr>
+<tr><td>Input</td><td><code>tech_config</code></td><td>dict (optional)</td><td>Process thresholds: antenna_ratio, density_range, via_cutoff</td></tr>
+<tr><td>Output</td><td><code>yield_risks</code></td><td>list</td><td>Yield risk items: type, location, severity, description</td></tr>
+<tr><td>Output</td><td><code>risk_scores</code></td><td>dict</td><td>Normalized per-dimension risk scores (0-1) and overall composite</td></tr>
+<tr><td>Output</td><td><code>recommendations</code></td><td>list</td><td>Fix recommendations: action, target, expected_yield_gain</td></tr>
 </tbody>
 </table>
-<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<h2 id="role-in-the-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#role-in-the-flow">#</a> Role in the flow</h2>
 <div class="ai-flow">
 <div class="ai-flow-step"><small>01 Route</small><h3>iRT</h3><p>Global & detailed routing</p></div>
-<div class="ai-flow-step"><small>02 DRC</small><h3>iDRC</h3><p>硬性Design rule check</p></div>
-<div class="ai-flow-step"><small>03 DFM</small><h3>iDFM</h3><p>良率风险评估</p></div>
-<div class="ai-flow-step"><small>04 Signoff</small><h3>iLVS · iSTA</h3><p>最终Signoff（含 DFM 修复）</p></div>
+<div class="ai-flow-step"><small>02 DRC</small><h3>iDRC</h3><p>Hard design rule check</p></div>
+<div class="ai-flow-step"><small>03 DFM</small><h3>iDFM</h3><p>Yield risk assessment</p></div>
+<div class="ai-flow-step"><small>04 Signoff</small><h3>iLVS · iSTA</h3><p>Final signoff (with DFM fixes)</p></div>
 </div>
-<p>iDFM 在 DRC 通过后介入，专注于良率相关的软性检查。DRC 确保"可以制造"，DFM 确保"高良率制造"。当前天线检查和密度分析的基础代码已在 iDRC 和 iRT 中部分存在。</p>
-<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<p>iDFM runs after DRC pass, focusing on yield-related soft checks. DRC ensures the design can be manufactured; DFM ensures high-yield manufacturing. Antenna and density foundations partially exist in iDRC and iRT today.</p>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 <ul>
-<li><a href="/en/tools/eda/idrc.html">iDRC — Design rule check</a>：硬性 DRC 是 DFM 的前置步骤，部分天线/密度基础在此。</li>
-<li><a href="/en/tools/eda/irt.html">iRT — Global & detailed routing</a>：冗余通孔插入和密度Opt在Route阶段即可介入。</li>
-<li><a href="/en/tools/eda/">EDA tools总览</a>：22 款点工具能力地图。</li>
+<li><a href="/en/tools/eda/idrc.html">iDRC — Design rule check</a>: Hard DRC is a prerequisite for DFM; partial antenna/density foundations live here.</li>
+<li><a href="/en/tools/eda/irt.html">iRT — Global & detailed routing</a>: Redundant via insertion and density optimization can start during routing.</li>
+<li><a href="/en/tools/eda/">EDA tools overview</a>: Map of all 22 point tools.</li>
 </ul>
 </article>
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<h2>Keep building with open intermediate state</h2>
+<p>Every page links back to executable tools and AI-ready design data.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/tools/eda/">EDA tools →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

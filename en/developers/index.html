@@ -8,7 +8,7 @@
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <title>Developers | iEDA.ai</title>
-<meta content="iEDA.ai Developers门户——Agent SDK、Python / MCP / Tcl 三协议接入，五分钟即可让大模型驱动芯片Place。" name="description"/>
+<meta content="iEDA.ai Developers portal—Agent SDK, Python/MCP/Tcl access, drive chip placement with an LLM in five minutes." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -141,50 +143,50 @@ puts "HPWL: [iPL::get_hpwl]"</pre>
 </div>
 </div></section>
 <section class="ai-section tint"><div class="ai-wrap">
-<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">JOURNEY</span><h2>Developers旅程</h2><p>从快速上手到深入集成，每一步都有文档和示例。</p></div>
+<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">JOURNEY</span><h2>Developer journey</h2><p>From quickstart to deep integration—docs and examples at every step.</p></div>
 <div class="ai-bento ai-reveal">
 <a class="ai-card" href="/en/developers/quickstart/">
 <span class="ai-card-index">01</span>
 <h3>Quickstart</h3>
-<p>5 分钟跑通第一个工具调用——加载设计、Place、Timing分析。</p>
-<span class="ai-card-link">开始</span>
+<p>Run your first tool call in five minutes—load design, place, timing analysis.</p>
+<span class="ai-card-link">Get started</span>
 </a>
 <a class="ai-card" href="/en/developers/api/">
 <span class="ai-card-index">02</span>
 <h3>API reference</h3>
-<p>Python / MCP / Tcl 完整 API 文档，每个端点、每个参数都有说明。</p>
-<span class="ai-card-link">API 文档</span>
+<p>Full Python/MCP/Tcl API docs with every endpoint and parameter documented.</p>
+<span class="ai-card-link">API docs</span>
 </a>
 <a class="ai-card" href="/en/developers/sdk/">
 <span class="ai-card-index">03</span>
 <h3>SDK guide</h3>
-<p>SDK 安装、配置、错误处理与最佳实践。从初始化到生产部署。</p>
+<p>SDK installation, configuration, error handling, and best practices—from initialization to production deployment.</p>
 <span class="ai-card-link">SDK guide</span>
 </a>
 <a class="ai-card" href="/en/developers/contracts/">
 <span class="ai-card-index">04</span>
 <h3>Contract spec</h3>
-<p>typed request/result/proposal/delta 契约定义——Agent 与工具的约定。</p>
-<span class="ai-card-link">契约文档</span>
+<p>Typed request/result/proposal/delta contracts—the Agent–tool agreement.</p>
+<span class="ai-card-link">Contract docs</span>
 </a>
 <a class="ai-card" href="/en/developers/examples/">
 <span class="ai-card-index">05</span>
-<h3>集成示例</h3>
-<p>Agent 端到端场景：Timing修复、PlaceOpt——完整的可运行示例。</p>
-<span class="ai-card-link">查看示例</span>
+<h3>Integration examples</h3>
+<p>End-to-end Agent scenarios: timing repair, placement optimization—runnable examples.</p>
+<span class="ai-card-link">View examples</span>
 </a>
 <a class="ai-card accent" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">
 <span class="ai-card-index">06</span>
 <h3>GitHub</h3>
-<p>开源仓库，Star & Contribute。提交 Issue、PR，一起构建 Agent-native EDA。</p>
+<p>Open-source repo—star, contribute, open issues and PRs, build Agent-native EDA together.</p>
 <span class="ai-card-link">GitHub</span>
 </a>
 </div>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap">
 <div class="ai-cta-box ai-reveal">
-<h2>准备好构建你的第一个<br/>IC 设计 Agent 了？</h2>
-<p>从 Quickstart 开始，五分钟让大模型驱动芯片Place。</p>
+<h2>Ready to build your first<br/>IC design Agent?</h2>
+<p>Start with Quickstart—drive chip placement with an LLM in five minutes.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/developers/quickstart/">5-minute quickstart →</a>
 <a class="ai-button" href="/en/developers/sdk/">SDK guide</a>
@@ -194,7 +196,7 @@ puts "HPWL: [iPL::get_hpwl]"</pre>
 </main>
 <footer class="ai-footer"><div class="ai-wrap">
 <div class="ai-footer-grid">
-<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>面向 AI 时代的开源 EDA 基础设施与智能设计栈。</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/project/">项目</a><a href="/en/tools/ieda-platform/">平台</a><a href="/en/tools/ieda-tools/">工具</a></div><div class="ai-footer-col"><h3>AiEDA</h3><a href="/en/aieda/">总览</a><a href="/en/aieda/model/">模型</a><a href="/en/aieda/dataset/">数据集</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/">Research中心</a><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/activities/tape-out/">流片</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
 
 
 

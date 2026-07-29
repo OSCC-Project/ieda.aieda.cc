@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Intent Scenario · 设计意图管理 | iEDA.ai</title>
-<meta content="SDC/UPF/MMMC/dont-touch 的版本化存储与完整性审计。设计意图是独立真值，Agent 不能把修改目标和修改约束混在一起。" name="description"/>
+<title>Intent Scenario · Design intent management | iEDA.ai</title>
+<meta content="Versioned storage and integrity audit for SDC/UPF/MMMC/dont-touch. Design intent is independent truth—Agents must not conflate goal changes with constraint changes." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,12 +90,12 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">横向服务</a><span>/</span>Intent Scenario</nav>
-<h1>Intent Scenario · 不可变设计意图</h1>
-<p class="ai-lead">SDC/UPF/MMMC/dont-touch 的版本化存储与完整性审计。设计意图是独立真值——Agent 不能把"修改目标"和"修改约束"混在一起。</p>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">Agent services</a><span>/</span>Intent Scenario</nav>
+<h1>Intent Scenario · Immutable design intent</h1>
+<p class="ai-lead">Versioned storage and integrity audit for SDC/UPF/MMMC/dont-touch. Design intent is independent truth—Agents must not conflate goal changes with constraint changes.</p>
 <div class="ai-doc-meta">
 <span>Agent Service · D0/DRAFT · Wave 0</span>
-<span class="ai-maturity-badge">规划中 · D0</span>
+<span class="ai-maturity-badge">Planned · D0</span>
 <span>iEDA.ai L4</span>
 </div>
 </div>
@@ -112,24 +114,24 @@
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
 
-<h2 id="core">核心能力</h2>
+<h2 id="core">Core capabilities</h2>
 
 <h3 id="storage">1. Intent Storage</h3>
-<p>不可变版本化的设计意图存储。每次 SDC/UPF/MMMC 更新产生新版本（append-only），旧版本永久可追溯。存储结构区分<strong>设计目标</strong>（target frequency、area budget）与<strong>设计约束</strong>（clock period、max transition），防止 Agent 混淆二者。</p>
+<p>Immutable versioned design intent storage. Each SDC/UPF/MMMC update creates a new append-only version with full history. Structure separates <strong>design goals</strong> (target frequency, area budget) from <strong>design constraints</strong> (clock period, max transition) so Agents cannot conflate them.</p>
 
 <h3 id="completeness">2. Completeness Check</h3>
-<p>MMMC 约束完整性验证：检查每个 corner/mode 是否绑定了完整的Clock定义、输入/输出延迟、驱动/负载模型。缺失约束生成<code>WARNING</code> 级别 lint 报告，允许流程继续但标记设计状态为 <code>incomplete</code>。</p>
+<p>MMMC constraint completeness: verify each corner/mode has full clock definitions, I/O delays, drive/load models. Missing constraints emit <code>WARNING</code> lint; flow may continue but design marks <code>incomplete</code>.</p>
 
 <h3 id="audit">3. Audit Trail</h3>
-<p>每次意图修改写入可审计的 immutability log：<code>who</code>（Agent/User/Script）、<code>when</code>（timestamp）、<code>what</code>（diff）、<code>why</code>（关联的 proposal ID）。日志为 append-only，支持按时间范围和 proposal 过滤。</p>
+<p>Every intent change writes an auditable immutability log: <code>who</code> (Agent/User/Script), <code>when</code>, <code>what</code> (diff), <code>why</code> (proposal ID). Append-only log with time and proposal filters.</p>
 
 <h3 id="isolation">4. Constraint Isolation</h3>
-<p>Agent proposal 不能绕过意图层直接修改约束文件。所有约束变更必须通过 Intent Scenario 的 <code>propose()</code> 接口。Proposal 进入 pending 状态，需经过 Gate 评估和人工/自动审批后写入。</p>
+<p>Agent proposals cannot bypass the intent layer to edit constraint files. All changes go through Intent Scenario <code>propose()</code>, enter pending, and require Gate evaluation plus human/auto approval.</p>
 
 <h3 id="reduction">5. Scenario Reduction</h3>
-<p>从全 MMMC 场景中选取代表性子集，基于 corner 间的相关性分析和 user-specified 优先级。支持<code>worst-case</code>（仅保留最差 corner）、<code>representative</code>（基于聚类选取代表性 corner）、<code>full</code>（全部保留）三种模式。</p>
+<p>Select representative MMMC subsets via corner correlation and user priority. Modes: <code>worst-case</code>, <code>representative</code> (cluster-based), <code>full</code>.</p>
 
-<h2 id="invocation">Agent 调用方式</h2>
+<h2 id="invocation">Agent calling patterns</h2>
 
 <div class="ai-tabs">
 <button class="ai-tab active" data-tab="py">Python</button>
@@ -142,22 +144,22 @@
 
 store = IntentStore(db=current_idb)
 
-# 存储新版本（append-only）
+# Store new version (append-only)
 ver = store.store(
     name="sdc",
     content=sdc_bytes,
     metadata={"source": "user", "proposal_id": "prop-v7"}
 )
 
-# 完整性检查
+# Completeness check
 report = store.check_completeness(ver.hash)
 # report.missing: [{"corner": "wc_cmax", "missing": ["input_delay"]}]
 
-# 查询历史
+# Query history
 history = store.history("sdc", since=ver.hash)
 # history.versions: [v1, v2, v3]
 
-# Agent proposal——必须通过 intend 层
+# Agent proposal—must go through intent layer
 intent_store.propose(
     constraint="set_clock_period",
     new_value="1.2ns",
@@ -167,7 +169,7 @@ intent_store.propose(
 </div>
 
 <div class="ai-panel" id="panel-mcp" hidden>
-<pre><code>// MCP 协议：Agent 通过 intent 层读写约束
+<pre><code>// MCP: Agent reads/writes constraints via intent layer
 {
   "method": "tools/call",
   "params": {
@@ -187,7 +189,7 @@ intent_store.propose(
 </div>
 
 <div class="ai-panel" id="panel-tcl" hidden>
-<pre><code># Tcl 接口：版本化意图管理
+<pre><code># Tcl: versioned intent management
 ieda::intent store -name sdc -file ./constraints/v3.sdc
 
 ieda::intent check -name sdc -mode completeness
@@ -199,40 +201,40 @@ ieda::intent history -name sdc
 # v3  2025-06-10  user:update corner</code></pre>
 </div>
 
-<h2 id="contract">输入/输出契约</h2>
+<h2 id="contract">Input / output contract</h2>
 
 <table>
-<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>name</code></td><td>str</td><td>意图集合名称（sdc / upf / mmc）</td></tr>
-<tr><td>输入</td><td><code>content</code></td><td>bytes</td><td>约束文件原始内容</td></tr>
-<tr><td>输入</td><td><code>metadata</code></td><td>dict</td><td>来源、关联 proposal ID</td></tr>
-<tr><td>输入</td><td><code>proposal</code></td><td>IntentProposal</td><td>Agent 提交的约束修改提案</td></tr>
-<tr><td>输出</td><td><code>version</code></td><td>IntentVersion</td><td>不可变版本对象（hash、timestamp）</td></tr>
-<tr><td>输出</td><td><code>completeness_report</code></td><td>dict</td><td>每个 corner/mode 的约束覆盖状态</td></tr>
-<tr><td>输出</td><td><code>audit_log</code></td><td>list[AuditEntry]</td><td>可审计的修改记录</td></tr>
+<tr><td>Input</td><td><code>name</code></td><td>str</td><td>Intent collection name (sdc / upf / mmc)</td></tr>
+<tr><td>Input</td><td><code>content</code></td><td>bytes</td><td>Raw constraint file content</td></tr>
+<tr><td>Input</td><td><code>metadata</code></td><td>dict</td><td>Source and linked proposal ID</td></tr>
+<tr><td>Input</td><td><code>proposal</code></td><td>IntentProposal</td><td>Agent-submitted constraint change proposal</td></tr>
+<tr><td>Output</td><td><code>version</code></td><td>IntentVersion</td><td>Immutable version object (hash, timestamp)</td></tr>
+<tr><td>Output</td><td><code>completeness_report</code></td><td>dict</td><td>Constraint coverage status per corner/mode</td></tr>
+<tr><td>Output</td><td><code>audit_log</code></td><td>list[AuditEntry]</td><td>Auditable change records</td></tr>
 </tbody>
 </table>
 
-<h2 id="related">相关资源</h2>
+<h2 id="related">Related resources</h2>
 <div class="ai-child-grid">
 <a class="ai-child-card" href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
-<a class="ai-child-card" href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书管理</span></a>
+<a class="ai-child-card" href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificate management</span></a>
 <a class="ai-child-card" href="/en/tools/ieda-tools/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
 </div>
 
 </article>
 <aside class="ai-toc ai-reveal">
-<h2>目录</h2>
-<a href="#core">核心能力</a>
+<h2>Contents</h2>
+<a href="#core">Core capabilities</a>
 <a class="level-3" href="#storage">Intent Storage</a>
 <a class="level-3" href="#completeness">Completeness Check</a>
 <a class="level-3" href="#audit">Audit Trail</a>
 <a class="level-3" href="#isolation">Constraint Isolation</a>
 <a class="level-3" href="#reduction">Scenario Reduction</a>
-<a href="#invocation">Agent 调用方式</a>
-<a href="#contract">输入/输出契约</a>
-<a href="#related">相关资源</a>
+<a href="#invocation">Agent calling patterns</a>
+<a href="#contract">Input / output contract</a>
+<a href="#related">Related resources</a>
 </aside>
 </div>
 </div></section>

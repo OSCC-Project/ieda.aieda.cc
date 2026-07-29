@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Interface · 多协议网关 | iEDA.ai</title>
-<meta content="Interface——Agent 与 EDA 的安全边界：MCP/Python/Tcl 统一网关，typed contracts，安全隔离，审计日志。" name="description"/>
+<title>Interface · Multi-protocol gateway | iEDA.ai</title>
+<meta content="Interface—the secure boundary between Agents and EDA: unified MCP/Python/Tcl gateway, typed contracts, isolation, audit logs." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,18 +89,18 @@
 <main class="ai-main" id="main">
 <section class="ai-doc-hero-lite"><div class="ai-wrap">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/platform/">Unified base</a><span>/</span><span>Interface</span></nav>
-<h1>Interface · Agent 与 EDA 的安全边界</h1>
-<p class="ai-lead">Interface 提供统一的 MCP / Python / Tcl 三协议入口。类型化的 request/result schema 验证、安全沙箱隔离、速率限制与完整审计日志——Agent 不需要知道底层是哪种协议，也不需要担心越权访问。</p>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/platform/">Unified base</a><span>/</span><span>Interface</span></nav>
+<h1>Interface · Secure boundary between Agents and EDA</h1>
+<p class="ai-lead">Interface provides unified MCP/Python/Tcl entry. Typed request/result validation, sandbox isolation, rate limiting, full audit logs—Agents need not know the underlying protocol or worry about privilege escalation.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">GATEWAY</span>
 <span class="ai-pill">D0/DRAFT</span>
 <span class="ai-pill">C++/Python</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#core">核心能力 ↓</a>
-<a class="ai-button" href="#multi-protocol">多协议示例</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">源码 ↗</a>
+<a class="ai-button primary" href="#core">Core capabilities ↓</a>
+<a class="ai-button" href="#multi-protocol">Multi-protocol examples</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">Source ↗</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -113,40 +115,40 @@
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-doc-layout"><div class="ai-wrap">
 <aside class="ai-toc">
-<h4>目录</h4>
+<h4>Contents</h4>
 <ul>
-<li><a href="#core">核心能力</a></li>
-<li><a href="#multi-protocol">多协议示例</a></li>
-<li><a href="#security">安全模型</a></li>
-<li><a href="#related">相关页面</a></li>
+<li><a href="#core">Core capabilities</a></li>
+<li><a href="#multi-protocol">Multi-protocol examples</a></li>
+<li><a href="#security">Security model</a></li>
+<li><a href="#related">Related pages</a></li>
 </ul>
 </aside>
 <article class="ai-doc" id="core">
-<h2>核心能力</h2>
+<h2>Core capabilities</h2>
 <div class="ai-child-grid">
 <div class="ai-child-card">
 <h3>Multi-Protocol</h3>
-<p>同一工具通过 MCP / Python / Tcl 三种协议暴露。Agent 无需感知协议差异——无论你用哪种方式调用 iPL.place，底层访问的是同一个 iDB，返回的是同一份结构化结果。工程师用 Tcl、AI 平台用 MCP、数据科学家用 Python——各自用最熟悉的语言。</p>
+<p>The same tool is exposed via MCP, Python, and Tcl. Agents need not care which protocol—iPL.place hits the same iDB and returns the same structured result. Engineers use Tcl, AI platforms MCP, data scientists Python.</p>
 </div>
 <div class="ai-child-card">
 <h3>Typed Contracts</h3>
-<p>每个工具调用都有严格的 request/result schema 验证。在网关层就完成类型校验——传入参数类型不对、缺少必填字段、数值越界，请求被立即拒绝并返回明确的错误信息。Agent 永远收不到不完整或格式错误的工具结果。</p>
+<p>Strict request/result schema validation on every call. Gateway rejects wrong types, missing fields, out-of-range values with clear errors. Agents never receive incomplete or malformed results.</p>
 </div>
 <div class="ai-child-card">
 <h3>Security Isolation</h3>
-<p>Agent 调用在沙箱中执行——不能直接访问文件系统，不能发起网络请求，不能 fork 子进程。Interface 的沙箱层确保 Agent 只能通过类型化的工具接口与设计状态交互，任何越权行为在网关层就被拦截。</p>
+<p>Agent calls run in a sandbox—no direct filesystem, network, or fork. Agents interact with design state only via typed tool interfaces; privilege violations are blocked at the gateway.</p>
 </div>
 <div class="ai-child-card">
 <h3>Rate Limiting</h3>
-<p>防止 Agent 在Opt循环中过度调用耗尽计算资源。基于 token bucket 的自适应限流——Agent 在短时间内发起大量调用时自动降速，避免资源竞争同时保持交互体验。</p>
+<p>Prevent Agents from exhausting compute in optimization loops. Token-bucket adaptive rate limiting slows burst calls while preserving responsiveness.</p>
 </div>
 <div class="ai-child-card">
 <h3>Audit Log</h3>
-<p>所有 Agent 调用的完整审计日志——谁在什么时候调用了什么工具、传入什么参数、得到什么结果、耗时多少。日志结构化存储，可用于性能分析、安全审计、以及 Agent 行为复现。</p>
+<p>Full audit log of every Agent call—who, when, which tool, parameters, result, latency. Structured logs support performance analysis, security audit, and behavior replay.</p>
 </div>
 </div>
-<h2 id="multi-protocol">多协议示例</h2>
-<p>三种协议下调用同一个工具 <code>iPL.place</code> 的完整示例。</p>
+<h2 id="multi-protocol">Multi-protocol examples</h2>
+<p>Full examples of calling <code>iPL.place</code> under all three protocols.</p>
 <div class="ai-reveal" data-tabs>
 <div class="ai-tabs">
 <button class="ai-tab active" data-tab="python" type="button">Python</button>
@@ -214,7 +216,7 @@ iDB::load_design aes_core sky130
 <b>puts</b> "WNS: [dict get $result wns]"</pre>
 </div>
 </div>
-<h2 id="security">安全模型</h2>
+<h2 id="security">Security model</h2>
 <pre><code>┌─────────────────────────────────────────────────┐
 │                  Agent (LLM)                     │
 └────────────────┬────────────────────────────────┘
@@ -235,21 +237,21 @@ iDB::load_design aes_core sky130
 ┌─────────────────────────────────────────────────┐
 │                  iDB + Tools                     │
 └─────────────────────────────────────────────────┘</code></pre>
-<h2 id="related">相关页面</h2>
+<h2 id="related">Related pages</h2>
 <div class="ai-child-grid">
 <div class="ai-child-card">
 <h3>iDB</h3>
-<p>设计状态的唯一真值——Interface 是所有 Agent 访问 iDB 的唯一路径。</p>
+<p>Single source of truth for design state—Interface is the only path for Agents to access iDB.</p>
 <a class="ai-button" href="/en/platform/idb.html">iDB →</a>
 </div>
 <div class="ai-child-card">
-<h3>Platform 总览</h3>
-<p>了解Unified base的Five modules如何协同工作。</p>
+<h3>Platform overview</h3>
+<p>See how the five unified-base modules work together.</p>
 <a class="ai-button" href="/en/platform/">Platform →</a>
 </div>
 <div class="ai-child-card">
 <h3>External Tool Bridge</h3>
-<p>将第三方 EDA tools的命令封装为类型化工具接口。</p>
+<p>Wrap third-party EDA tool commands as typed tool interfaces.</p>
 <a class="ai-button" href="/en/platform/">More →</a>
 </div>
 </div>

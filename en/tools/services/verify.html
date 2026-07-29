@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Verification Hub · 验证编排中心 | iEDA.ai</title>
-<meta content="编排 connectivity/legality/formal/DRC/STA 等多维检查，对检查了什么签发机器可读证书。任何上游变更自动失效相关证书。" name="description"/>
+<title>Verification Hub · Verification orchestration | iEDA.ai</title>
+<meta content="Orchestrates connectivity/legality/formal/DRC/STA checks and issues machine-readable certificates for what was verified. Upstream changes auto-invalidate related certificates." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,12 +90,12 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">横向服务</a><span>/</span>Verification Hub</nav>
-<h1>Verification Hub · 统一验证与证书</h1>
-<p class="ai-lead">编排 connectivity/legality/formal/DRC/STA 等多维检查，对"检查了什么"签发机器可读证书。任何上游变更自动失效相关证书。</p>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">Agent services</a><span>/</span>Verification Hub</nav>
+<h1>Verification Hub · Unified verification & certificates</h1>
+<p class="ai-lead">Orchestrates connectivity/legality/formal/DRC/STA checks and issues machine-readable certificates for what was verified. Upstream changes auto-invalidate related certificates.</p>
 <div class="ai-doc-meta">
 <span>Agent Service · D0/DRAFT · Wave 0</span>
-<span class="ai-maturity-badge">规划中 · D0</span>
+<span class="ai-maturity-badge">Planned · D0</span>
 <span>iEDA.ai L4</span>
 </div>
 </div>
@@ -112,24 +114,24 @@
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
 
-<h2 id="core">核心能力</h2>
+<h2 id="core">Core capabilities</h2>
 
 <h3 id="registry">1. Validator Registry</h3>
-<p>注册所有验证器及其 capability 声明：每个 validator 声明自己检查的<code>domain</code>（connectivity/legality/formal/DRC/LVS/STA）、适用的<code>stage</code>（post-synth/post-place/post-route/signoff）、<code>coverage</code>（full/partial/sampled）和运行成本。</p>
+<p>Register all validators and capability declarations: each declares <code>domain</code> (connectivity/legality/formal/DRC/LVS/STA), <code>stage</code> (post-synth/post-place/post-route/signoff), <code>coverage</code> (full/partial/sampled), and cost.</p>
 
 <h3 id="bundle">2. Bundle Orchestration</h3>
-<p>按风险等级编排验证 bundle。低风险变更（如修 hold buffer）触发<code>light</code> bundle（DRC around changed region + STA）；高风险变更（如重新Place）触发<code>full</code> bundle（DRC+LVS+STA+Formal）。Bundle 内验证器可并行执行。</p>
+<p>Orchestrate verification bundles by risk. Low-risk changes (e.g., hold buffer fix) trigger <code>light</code> bundle (local DRC + STA); high-risk (e.g., re-place) trigger <code>full</code> (DRC+LVS+STA+Formal). Validators in a bundle run in parallel.</p>
 
 <h3 id="certificate">3. Certificate</h3>
-<p>机器可读的验证证书（JSON），记录：通过了哪些检查、什么条件下（corner/mode）、输入设计 hash、验证器版本、签发时间。证书带有数字签名，下游流程（如 tape-out gate）仅接受有效证书。</p>
+<p>Machine-readable verification certificates (JSON): checks passed, conditions (corner/mode), input design hash, validator version, issue time. Digitally signed; downstream flows (e.g., tape-out gate) accept valid certificates only.</p>
 
 <h3 id="invalidation">4. Invalidation</h3>
-<p>上游变更自动失效相关证书。变更追踪基于 iDB 的<code>design_hash</code>：任何修改 netlist/layout/timing 数据的操作产生新 hash，所有绑定旧 hash 的证书自动标记为 <code>invalidated</code>。支持选择性 re-verify。</p>
+<p>Upstream changes auto-invalidate certificates via iDB <code>design_hash</code>: any netlist/layout/timing change yields a new hash; certificates bound to the old hash mark <code>invalidated</code>. Selective re-verify supported.</p>
 
 <h3 id="gate-integration">5. Gate Integration</h3>
-<p>与 Evaluation（Gate 12）的门禁联动：Gate 定义必需证书列表（如 tape-out 需要 DRC+LVS+STA certificate），Verification Hub 提供当前证书状态。缺失或失效证书阻止门禁通过。</p>
+<p>Links with Evaluation (Gate 12): Gate defines required certificates (e.g., tape-out needs DRC+LVS+STA); Verification Hub reports current status. Missing or invalid certificates block the gate.</p>
 
-<h2 id="invocation">Agent 调用方式</h2>
+<h2 id="invocation">Agent calling patterns</h2>
 
 <div class="ai-tabs">
 <button class="ai-tab active" data-tab="py">Python</button>
@@ -142,7 +144,7 @@
 
 hub = VerificationHub()
 
-# 注册验证器
+# Register validator
 hub.register(
     name="iSTA-verify",
     domain="STA",
@@ -151,7 +153,7 @@ hub.register(
     cost_estimate="medium"
 )
 
-# 编排验证 bundle
+# Orchestrate verification bundle
 bundle = hub.bundle(
     stage="post-route",
     risk="high",
@@ -159,7 +161,7 @@ bundle = hub.bundle(
 )
 # bundle.validators: [DRC, LVS, STA, Formal]
 
-# 执行验证
+# Run verification
 result = hub.verify(bundle)
 # result.certificate: {
 #   "id": "cert-post-route-v3",
@@ -169,12 +171,12 @@ result = hub.verify(bundle)
 #   "signed_by": "verification-hub/v2.1"
 # }
 
-# 上游变更自动失效
+# Auto-invalidate on upstream change
 hub.invalidate(design_hash="abc123")  # mark cert expired</code></pre>
 </div>
 
 <div class="ai-panel" id="panel-mcp" hidden>
-<pre><code>// MCP 协议：Agent 请求验证编排与证书
+<pre><code>// MCP: Agent requests verification orchestration & certificate
 {
   "method": "tools/call",
   "params": {
@@ -189,7 +191,7 @@ hub.invalidate(design_hash="abc123")  # mark cert expired</code></pre>
   }
 }
 
-// 返回证书
+// Return certificate
 {
   "certificate": {
     "id": "cert-post-route-v3",
@@ -201,7 +203,7 @@ hub.invalidate(design_hash="abc123")  # mark cert expired</code></pre>
 </div>
 
 <div class="ai-panel" id="panel-tcl" hidden>
-<pre><code># Tcl 接口：验证编排
+<pre><code># Tcl: verification orchestration
 ieda::verify register -name iDRC -domain DRC -stage signoff
 
 ieda::verify bundle -stage post-route -risk high
@@ -215,40 +217,40 @@ ieda::verify status
 # post-place: cert-v2 (invalidated — layout changed)</code></pre>
 </div>
 
-<h2 id="contract">输入/输出契约</h2>
+<h2 id="contract">Input / output contract</h2>
 
 <table>
-<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>stage</code></td><td>str</td><td>流程阶段（post-synth/post-place/post-route/signoff）</td></tr>
-<tr><td>输入</td><td><code>risk</code></td><td>str</td><td>风险等级，决定 bundle 范围（low/medium/high）</td></tr>
-<tr><td>输入</td><td><code>design_hash</code></td><td>str</td><td>当前设计状态 hash</td></tr>
-<tr><td>输入</td><td><code>required_checks</code></td><td>list[str]</td><td>强制要求的检查项（可选，覆盖 bundle 默认值）</td></tr>
-<tr><td>输出</td><td><code>bundle</code></td><td>VerifyBundle</td><td>编排好的验证器列表与执行顺序</td></tr>
-<tr><td>输出</td><td><code>certificate</code></td><td>Certificate</td><td>签名的验证证书（JSON + digital signature）</td></tr>
-<tr><td>输出</td><td><code>status_map</code></td><td>dict</td><td>每个 stage 的最新证书状态</td></tr>
+<tr><td>Input</td><td><code>stage</code></td><td>str</td><td>Flow stage (post-synth/post-place/post-route/signoff)</td></tr>
+<tr><td>Input</td><td><code>risk</code></td><td>str</td><td>Risk level determining bundle scope (low/medium/high)</td></tr>
+<tr><td>Input</td><td><code>design_hash</code></td><td>str</td><td>Current design state hash</td></tr>
+<tr><td>Input</td><td><code>required_checks</code></td><td>list[str]</td><td>Required checks (optional, override bundle defaults)</td></tr>
+<tr><td>Output</td><td><code>bundle</code></td><td>VerifyBundle</td><td>Orchestrated validator list and execution order</td></tr>
+<tr><td>Output</td><td><code>certificate</code></td><td>Certificate</td><td>Signed verification certificate (JSON + digital signature)</td></tr>
+<tr><td>Output</td><td><code>status_map</code></td><td>dict</td><td>Latest certificate status per stage</td></tr>
 </tbody>
 </table>
 
-<h2 id="related">相关资源</h2>
+<h2 id="related">Related resources</h2>
 <div class="ai-child-grid">
-<a class="ai-child-card" href="/en/tools/services/"><strong>Evaluation Gate</strong><span>门禁评估与流程控制</span></a>
+<a class="ai-child-card" href="/en/tools/services/"><strong>Evaluation Gate</strong><span>Gate evaluation & flow control</span></a>
 <a class="ai-child-card" href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
-<a class="ai-child-card" href="/en/tools/services/intent.html"><strong>Intent Scenario</strong><span>不可变设计意图管理</span></a>
+<a class="ai-child-card" href="/en/tools/services/intent.html"><strong>Intent Scenario</strong><span>Immutable design intent management</span></a>
 </div>
 
 </article>
 <aside class="ai-toc ai-reveal">
-<h2>目录</h2>
-<a href="#core">核心能力</a>
+<h2>Contents</h2>
+<a href="#core">Core capabilities</a>
 <a class="level-3" href="#registry">Validator Registry</a>
 <a class="level-3" href="#bundle">Bundle Orchestration</a>
 <a class="level-3" href="#certificate">Certificate</a>
 <a class="level-3" href="#invalidation">Invalidation</a>
 <a class="level-3" href="#gate-integration">Gate Integration</a>
-<a href="#invocation">Agent 调用方式</a>
-<a href="#contract">输入/输出契约</a>
-<a href="#related">相关资源</a>
+<a href="#invocation">Agent calling patterns</a>
+<a href="#contract">Input / output contract</a>
+<a href="#related">Related resources</a>
 </aside>
 </div>
 </div></section>

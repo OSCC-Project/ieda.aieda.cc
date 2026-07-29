@@ -6,8 +6,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iRCX · RC Extract | iEDA.ai</title>
-<meta content="iRCX 寄生 RC Extract引擎。Agent 可按 net inspect Extract、仅对 dirty tile 做增量Extract。" name="description"/>
+<title>iRCX · RC extraction | iEDA.ai</title>
+<meta content="iRCX parasitic RC extraction engine. Agents can inspect extraction per net and run incremental extraction on dirty tiles only." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -35,7 +35,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -86,15 +88,15 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ircx</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ircx</span></nav>
 <span class="ai-eyebrow">Extraction Engine · CURRENT</span>
-<h1>iRCX · RC Extract</h1>
-<p class="ai-lead">寄生 RC Extract引擎。Agent 可以按 net inspect Extract、仅对 dirty tile 做增量Extract——避免全芯片重Extract的巨大开销。</p>
+<h1>iRCX · RC extraction</h1>
+<p class="ai-lead">Parasitic RC extraction engine. Agents can inspect extraction per net and run incremental extraction on dirty tiles only—avoiding the cost of full-chip re-extraction.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/en/tools/eda/">工具目录</a>
+<a class="ai-button primary" href="#doc-body">Read article →</a>
+<a class="ai-button" href="/en/tools/eda/">Tool catalog</a>
 </div>
-<div class="ai-doc-meta"><span>开源 EDA</span><span>Agent 可调用</span><span>增量Extract</span><span>GPL-3.0</span></div>
+<div class="ai-doc-meta"><span>Open-source EDA</span><span>Agent-callable</span><span>Incremental extraction</span><span>GPL-3.0</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
 <div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ircx</span></div>
@@ -108,23 +110,23 @@
 </div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
-<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>Route后/Signoff前</strong><span>关键步骤</span></div><div class="ai-metric"><strong>Agent</strong><span>可调用</span></div><div class="ai-metric"><strong>增量+全芯片</strong><span>双模式</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>Post-route / pre-signoff</strong><span>Critical step</span></div><div class="ai-metric"><strong>Agent</strong><span>Callable</span></div><div class="ai-metric"><strong>Incremental + full-chip</strong><span>Dual mode</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
 </div></section>
 <section><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
 
-<h2 id="核心能力">核心能力</h2>
+<h2 id="core-capabilities">Core capabilities</h2>
 
-<p>iRCX（RC Extraction）是 iEDA 的寄生参数Extract引擎，负责从版图几何信息中Extract互连线的电阻（R）和电容（C）寄生参数，输出标准 SPEF（Standard Parasitic Exchange Format）文件。精确的 RC Extract是 signoff 级Timing分析（iSTA）和Power分析（iPA）的前提——没有准确的寄生参数，所有的 timing/power 计算都是"估算"而非"分析"。</p>
+<p>iRCX (RC Extraction) is iEDA's parasitic extraction engine. It extracts interconnect resistance (R) and capacitance (C) from layout geometry and outputs standard SPEF (Standard Parasitic Exchange Format). Accurate RC extraction is a prerequisite for signoff timing analysis (iSTA) and power analysis (iPA)—without precise parasitics, timing and power results are estimates, not analysis.</p>
 
-<p>iRCX 对 Agent 的关键价值在于<strong>增量Extract能力</strong>。在全芯片流程中，一次完整的 RC Extract可能需要数十分钟到数小时。当 Agent 在 ECO 阶段修改了少量Route时，重新Extract整个芯片的 RC 是巨大的浪费。iRCX 支持增量模式（incremental=true）：Agent 可以仅对发生了Route变更的 dirty tile 或指定 net 列表做局部重Extract，将结果 merge 回已有的 SPEF 数据库——将Extract时间从小时级压缩到秒级。</p>
+<p>iRCX's key value for Agents is <strong>incremental extraction</strong>. In full-chip flows, a complete RC extraction can take tens of minutes to hours. When Agents modify a small set of routes during ECO, re-extracting the entire chip is wasteful. iRCX supports incremental mode (<code>incremental=true</code>): Agents re-extract only dirty tiles or specified net lists where routing changed, then merge results back into the existing SPEF database—compressing extraction time from hours to seconds.</p>
 
-<p>Agent 在以下场景中使用 iRCX：<strong>关键网络精细分析</strong>——Agent 列出 timing critical path 上的 net 列表，调用 iRCX.extract(nets=[...]) 仅Extract这些 net 的精确 RC，而非全芯片Extract；<strong>ECO 后增量更新</strong>——Route ECO 修改了若干 net 后，Agent 指定被修改的 net 做增量Extract，然后重新跑 STA 验证修复效果；<strong>Extract模式选择</strong>——在流程不同阶段选择不同精度：early 阶段用 estimate 模式（基于线长和统计模型的快速估计）、physical 阶段用 in-design 模式（基于实际 metal 几何的 field solver）、signoff 阶段用 correlated 模式（与商业工具做相关性校准）。</p>
+<p>Agents use iRCX in these scenarios: <strong>critical-net fine analysis</strong>—list nets on timing-critical paths and call <code>iRCX.extract(nets=[...])</code> for precise RC on those nets instead of full-chip extraction; <strong>post-ECO incremental update</strong>—after routing ECO modifies nets, specify changed nets for incremental extraction, then re-run STA to verify fixes; <strong>extraction mode selection</strong>—pick accuracy by flow stage: estimate mode in early flow (fast wirelength/statistical models), in-design mode in physical implementation (field solver on actual metal geometry), correlated mode at signoff (calibrated against commercial tools).</p>
 
-<p>iRCX 的Extract算法基于 2.5D 场求解器（field solver）框架，将版图分层为 conductor/dielectric stack-up，对每层金属的宽度、间距、厚度做精确建模。Extract结果除了标准 SPEF 外，还输出 iRCX 内部的 RCNetwork 数据结构——Agent 可以直接访问每段 wire segment 的 R/C 值、耦合电容对、以及 RC 树拓扑，用于构建图神经网络（GNN）的输入特征或训练延迟预测模型。</p>
+<p>iRCX extraction uses a 2.5D field-solver framework: layout is layered into conductor/dielectric stacks with accurate width, spacing, and thickness modeling per metal layer. Besides standard SPEF, iRCX outputs an internal RCNetwork structure—Agents can access R/C per wire segment, coupling capacitance pairs, and RC tree topology for GNN features or delay-prediction model training.</p>
 
-<h2 id="agent-调用方式">Agent 调用方式</h2>
+<h2 id="agent-calling-patterns">Agent calling patterns</h2>
 
 <div class="ai-tabs">
 <div class="ai-tab active">Python</div>
@@ -134,25 +136,25 @@
 
 <div class="ai-panel active">
 <div class="ai-code-panel">
-<pre><code><span class="c"># Agent 调用 iRCX 做 RC Extract</span>
+<pre><code><span class="c"># Agent calls iRCX for RC extraction</span>
 <span class="k">from</span> ieda_client <span class="k">import</span> IEDAClient
 
 client = IEDAClient()
 
-<span class="c"># 全芯片Extract（in-design 模式）</span>
+<span class="c"># Full-chip extraction (in-design mode)</span>
 rc = client.call(<span class="s">"iRCX.extract"</span>,
     design_ref=<span class="s">"snap_7f3a"</span>,
     extraction_mode=<span class="s">"in-design"</span>)
 
 <span class="k">print</span>(<span class="s">f"Extracted nets: </span>{rc[<span class="s">'extracted_nets'</span>]}<span class="s">"</span>)
 
-<span class="c"># Agent 仅Extract关键 net（增量模式）</span>
+<span class="c"># Agent extracts critical nets only (incremental mode)</span>
 rc = client.call(<span class="s">"iRCX.extract"</span>,
     design_ref=<span class="s">"snap_7f3a"</span>,
     nets=[<span class="s">"net_1234"</span>, <span class="s">"net_5678"</span>, <span class="s">"clk_net"</span>],
     incremental=<span class="k">True</span>)
 
-<span class="c"># Agent 检查Extract相关性与精度</span>
+<span class="c"># Agent checks extraction correlation and accuracy</span>
 rc = client.call(<span class="s">"iRCX.extract"</span>,
     design_ref=<span class="s">"snap_7f3a"</span>,
     extraction_mode=<span class="s">"correlated"</span>)
@@ -175,7 +177,7 @@ rc = client.call(<span class="s">"iRCX.extract"</span>,
 
 <div class="ai-panel">
 <div class="ai-code-panel">
-<pre><code><span class="c"># Tcl 交互式 RC Extract</span>
+<pre><code><span class="c"># Tcl interactive RC extraction</span>
 iRCX::set_design snap_7f3a
 iRCX::set_extraction_mode in-design
 iRCX::set_incremental true
@@ -185,41 +187,41 @@ iRCX::report_correlation</code></pre>
 </div>
 </div>
 
-<h2 id="输入输出契约">输入 / 输出契约</h2>
+<h2 id="input-output-contract">Input / output contract</h2>
 
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>设计实例标识符（Route后含 GDS/DEF）</td></tr>
-<tr><td><code>nets</code></td><td>string[]</td><td>否</td><td>指定Extract的 net 名称列表（不指定则全芯片）</td></tr>
-<tr><td><code>incremental</code></td><td>bool</td><td>否</td><td>是否增量Extract（仅Extract变更部分）</td></tr>
-<tr><td><code>extraction_mode</code></td><td>"estimate"|"in-design"|"correlated"</td><td>否</td><td>Extract精度模式</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>Design instance ID (post-route; includes GDS/DEF)</td></tr>
+<tr><td><code>nets</code></td><td>string[]</td><td>No</td><td>Net names to extract (full chip if omitted)</td></tr>
+<tr><td><code>incremental</code></td><td>bool</td><td>No</td><td>Incremental extraction (changed regions only)</td></tr>
+<tr><td><code>extraction_mode</code></td><td>"estimate"|"in-design"|"correlated"</td><td>No</td><td>Extraction accuracy mode</td></tr>
 </tbody>
 </table>
 
 <table style="margin-top:1.5rem">
-<thead><tr><th>返回字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Return field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>spef_ref</code></td><td>string</td><td>生成的 SPEF 文件在 iDB 中的引用 ID</td></tr>
-<tr><td><code>rc_network</code></td><td>RCNetwork</td><td>RC 网络拓扑和参数（可编程访问）</td></tr>
-<tr><td><code>extracted_nets</code></td><td>int</td><td>本次Extract的 net 数量</td></tr>
-<tr><td><code>correlation_score</code></td><td>float</td><td>与参考工具的Extract相关性（correlated 模式）</td></tr>
+<tr><td><code>spef_ref</code></td><td>string</td><td>Generated SPEF reference ID in iDB</td></tr>
+<tr><td><code>rc_network</code></td><td>RCNetwork</td><td>RC network topology and parameters (programmatic access)</td></tr>
+<tr><td><code>extracted_nets</code></td><td>int</td><td>Number of nets extracted in this run</td></tr>
+<tr><td><code>correlation_score</code></td><td>float</td><td>Extraction correlation vs. reference tool (correlated mode)</td></tr>
 </tbody>
 </table>
 
-<h2 id="在流程中的位置">在流程中的位置</h2>
+<h2 id="role-in-the-flow">Role in the flow</h2>
 
 <pre style="background:var(--ai-surface2);padding:1.5rem;border-radius:12px;font-family:var(--ai-mono);line-height:1.8;overflow-x:auto">
-    ··· 前置步骤 ···
+    ··· Upstream steps ···
          │
   ┌─────────────┐
-  │    iRT      │  Route完成（含金属几何信息）
+  │    iRT      │  Routing complete (includes metal geometry)
   │   Routing    │
   └──────┬──────┘
          │  DEF + LEF + tech
          ▼
   ┌─────────────┐
-  │   <b>iRCX</b>     │  ← <span style="color:var(--ai-accent)">当前工具：RC 寄生Extract</span>
+  │   <b>iRCX</b>     │  ← <span style="color:var(--ai-accent)">Current tool: RC parasitic extraction</span>
   │ RC Extract   │
   └──────┬──────┘
          │  SPEF
@@ -227,47 +229,47 @@ iRCX::report_correlation</code></pre>
          ▼              ▼              ▼
   ┌──────────┐  ┌──────────┐  ┌──────────┐
   │  iSTA    │  │  iPA/iIR │  │  iTO     │
-  │ Timing   │  │  Power   │  │ ECO Opt  │
+  │ Timing   │  │  Power   │  │ ECO opt  │
   └──────────┘  └──────────┘  └──────────┘
 </pre>
 
 <div class="ai-inline-facts" style="margin-top:1rem">
-<span><strong>上游：</strong>iRT（Route后，含版图几何信息）</span>
-<span><strong>下游：</strong>iSTA（Timing分析）· iPA（Power分析）· iTO（ECO Opt）</span>
-<span><strong>协同：</strong>与 iSTA/iPA 的精度直接相关；增量模式与 iTO ECO 闭环配合</span>
+<span><strong>Upstream:</strong> iRT (post-route layout geometry)</span>
+<span><strong>Downstream:</strong> iSTA (timing) · iPA (power) · iTO (ECO optimization)</span>
+<span><strong>Collaborates with:</strong> iSTA/iPA accuracy; incremental mode pairs with iTO ECO loops</span>
 </div>
 
-<h2 id="相关资源">相关资源</h2>
+<h2 id="related-resources">Related resources</h2>
 
 <div class="ai-child-grid">
 <div class="ai-child-card">
-<h4>论文</h4>
+<h4>Paper</h4>
 <p>Nabors K, White J. "FastCap: A Multipole Accelerated 3-D Capacitance Extraction Program." <em>IEEE TCAD</em>, 1991.</p>
-<a class="ai-button" href="#">查看 →</a>
+<a class="ai-button" href="#">View →</a>
 </div>
 <div class="ai-child-card">
-<h4>论文</h4>
+<h4>Paper</h4>
 <p>Choudhury U, Sangiovanni-Vincentelli A. "Automatic Generation of Analytical Models for Interconnect Capacitances." <em>IEEE TCAD</em>, 1995.</p>
-<a class="ai-button" href="#">查看 →</a>
+<a class="ai-button" href="#">View →</a>
 </div>
 <div class="ai-child-card">
-<h4>关联工具</h4>
-<p>iSTA · Timing分析 —— RC Extract的主要消费者，SPEF 精度直接决定Timing signoff 质量。</p>
+<h4>Related tool</h4>
+<p>iSTA · Timing analysis — primary SPEF consumer; extraction accuracy drives signoff timing quality.</p>
 <a class="ai-button" href="/en/tools/eda/ista.html">iSTA →</a>
 </div>
 <div class="ai-child-card">
-<h4>关联工具</h4>
-<p>iPA · Power分析 —— 动态Power计算依赖 RC 网络的充放电能量。</p>
+<h4>Related tool</h4>
+<p>iPA · Power analysis — dynamic power depends on RC network charge/discharge energy.</p>
 <a class="ai-button" href="/en/tools/eda/ipa.html">iPA →</a>
 </div>
 <div class="ai-child-card">
-<h4>关联工具</h4>
-<p>iRT · Route —— Route几何信息是 RC Extract的输入，ECO 修改Route后触发增量Extract。</p>
+<h4>Related tool</h4>
+<p>iRT · Routing — routing geometry is RC extraction input; ECO route changes trigger incremental extraction.</p>
 <a class="ai-button" href="/en/tools/eda/irt.html">iRT →</a>
 </div>
 <div class="ai-child-card">
 <h4>GitHub</h4>
-<p>iRCX 源代码于 iEDA 仓库相关Extract模块路径下。</p>
+<p>iRCX source lives in the iEDA repository extraction modules.</p>
 <a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub →</a>
 </div>
 </div>
@@ -276,21 +278,21 @@ iRCX::report_correlation</code></pre>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>精确Extract、精准分析</h2>
-<p>增量模式按需Extract关键 net——不再为全芯片重Extract付出等待时间。</p>
+<h2>Extract precisely, analyze accurately</h2>
+<p>Incremental mode extracts critical nets on demand—no more waiting for full-chip re-extraction.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/aieda/">AiEDA intelligence layer →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

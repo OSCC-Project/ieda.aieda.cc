@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iThermal · 热分析 | iEDA.ai</title>
-<meta content="iThermal 是 iEDA 的稳态热分析引擎。Agent 可以做 coupled thermal-power solve、识别 hotspot、获取温度依赖的 derate 建议。当前为 GREENFIELD 规划，从 adapter 起步。" name="description"/>
+<title>iThermal · Thermal analysis | iEDA.ai</title>
+<meta content="iThermal is iEDA's steady-state thermal analysis engine. Agents can run coupled thermal-power solve, identify hotspots, and get temperature-dependent derate recommendations. GREENFIELD planned; adapter-first." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,38 +89,38 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ithermal</span></nav>
-<span class="ai-eyebrow">Thermal Engine · <strong style="color:var(--ai-accent)">规划中</strong> · GREENFIELD</span>
-<h1>iThermal · 热分析</h1>
-<p class="ai-lead">稳态热分析引擎。Agent 可以做 coupled thermal-power solve、识别 hotspot、获取温度依赖的 derate 建议。当前为 GREENFIELD 规划，从 adapter 起步。</p>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ithermal</span></nav>
+<span class="ai-eyebrow">Thermal Engine · <strong style="color:var(--ai-accent)">PLANNED</strong> · GREENFIELD</span>
+<h1>iThermal · Thermal analysis</h1>
+<p class="ai-lead">Steady-state thermal analysis engine. Agents can run coupled thermal-power solve, identify hotspots, and get temperature-dependent derate recommendations. GREENFIELD planned; adapter-first.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">查看Details →</a>
+<a class="ai-button primary" href="#doc-body">View details →</a>
 <a class="ai-button" href="/en/tools/eda/">EDA tools</a>
 </div>
-<div class="ai-doc-meta"><span>规划中 · D3</span><span>Wave 3</span><span>GREENFIELD</span><span>Adapter 起步</span></div>
+<div class="ai-doc-meta"><span>Planned · D3</span><span>Wave 3</span><span>GREENFIELD</span><span>Adapter-first</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
-<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ithermal (规划中)</span></div>
-<pre><span class="c"># 热分析 (规划中)</span>
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ithermal (planned)</span></div>
+<pre><span class="c"># Thermal analysis (planned)</span>
 <span class="p">$ agent call iThermal.analyze</span>
 <span class="ok">[therm] coupled solve           planned</span>
 <span class="ok">[hot  ] hotspot detection       planned</span>
-<span class="v">→ GREENFIELD · 从 adapter 起步</span></pre>
+<span class="v">→ GREENFIELD · adapter-first</span></pre>
 </div>
 </div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
-<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 <ul>
-<li><strong>稳态热分析</strong>：基于Power分布与封装热模型，求解芯片稳态温度场，识别热点区域。</li>
-<li><strong>Coupled Thermal-Power Solve</strong>：考虑温度对漏电Power的正反馈效应，做热-Power迭代耦合求解。</li>
-<li><strong>Hotspot 识别</strong>：输出温度超过阈值的区域坐标与温度值，支持分 block/分 tile 的热分布视图。</li>
-<li><strong>Derate 建议</strong>：基于温度分布为Timing分析提供温度依赖的 derate 因子，辅助更精确的Signoff。</li>
-<li><strong>GREENFIELD 路线</strong>：从外部热仿真工具 adapter 起步，逐步建立自研热分析求解器。</li>
+<li><strong>Steady-state thermal analysis</strong>: Solve chip steady-state temperature field from power distribution and package thermal model; identify hotspots.</li>
+<li><strong>Coupled thermal-power solve</strong>: Iterative thermal–power coupling accounting for temperature feedback on leakage power.</li>
+<li><strong>Hotspot identification</strong>: Output coordinates and temperatures for regions exceeding thresholds; per-block/tile thermal views.</li>
+<li><strong>Derate recommendations</strong>: Temperature-dependent derate factors for timing analysis and more accurate signoff.</li>
+<li><strong>GREENFIELD roadmap</strong>: Start from external thermal simulation adapter; build in-house thermal solver over time.</li>
 </ul>
-<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<h2 id="agent-calling-patterns" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-calling-patterns">#</a> Agent calling patterns</h2>
 <div class="ai-tabs">
 <button class="ai-tab active">Python</button>
 <button class="ai-tab">Tcl</button>
@@ -128,54 +130,53 @@
     power_map=power_result
 )
 
-# thermal.temperature_map    → dict (坐标→温度映射)
-# thermal.hotspots           → list[dict] (热点列表: x, y, temp, margin)
-# thermal.derate_factors     → dict (温度依赖的 derate 系数)
-</code></pre>
-<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+# thermal.temperature_map    → dict (coordinate → temperature)
+# thermal.hotspots           → list[dict] (hotspots: x, y, temp, margin)
+# thermal.derate_factors     → dict (temperature-dependent derate coefficients)</code></pre>
+<h2 id="input-output-contract" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#input-output-contract">#</a> Input / output contract</h2>
 <table>
-<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>design_ref</code></td><td>str</td><td>设计快照引用（版图几何 + 材料信息）</td></tr>
-<tr><td>输入</td><td><code>power_map</code></td><td>dict</td><td>Power分布数据（来自 iPA），坐标→功率映射</td></tr>
-<tr><td>输入</td><td><code>package_model</code></td><td>dict (可选)</td><td>封装热参数：R_ja, ambient_temp, cooling_config</td></tr>
-<tr><td>输出</td><td><code>temperature_map</code></td><td>dict</td><td>温度分布：grid(x,y) → temperature(C)</td></tr>
-<tr><td>输出</td><td><code>hotspots</code></td><td>list</td><td>热点列表：坐标、温度、距阈值裕量</td></tr>
-<tr><td>输出</td><td><code>derate_factors</code></td><td>dict</td><td>温度依赖的Timing derate：clock_period_factor, cell_delay_factor</td></tr>
+<tr><td>Input</td><td><code>design_ref</code></td><td>str</td><td>Design snapshot (layout geometry + material info)</td></tr>
+<tr><td>Input</td><td><code>power_map</code></td><td>dict</td><td>Power distribution from iPA (coordinate → power)</td></tr>
+<tr><td>Input</td><td><code>package_model</code></td><td>dict (optional)</td><td>Package thermal params: R_ja, ambient_temp, cooling_config</td></tr>
+<tr><td>Output</td><td><code>temperature_map</code></td><td>dict</td><td>Temperature map: grid(x,y) → temperature(C)</td></tr>
+<tr><td>Output</td><td><code>hotspots</code></td><td>list</td><td>Hotspot list: coordinates, temperature, margin to threshold</td></tr>
+<tr><td>Output</td><td><code>derate_factors</code></td><td>dict</td><td>Timing derate: clock_period_factor, cell_delay_factor</td></tr>
 </tbody>
 </table>
-<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<h2 id="role-in-the-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#role-in-the-flow">#</a> Role in the flow</h2>
 <div class="ai-flow">
-<div class="ai-flow-step"><small>01 Floorplan规划</small><h3>iFP</h3><p>宏单元与 IO Place</p></div>
-<div class="ai-flow-step"><small>02 Power分析</small><h3>iPA · iIR</h3><p>Power计算与 IR-drop</p></div>
-<div class="ai-flow-step"><small>03 热分析</small><h3>iThermal</h3><p>稳态热分布求解</p></div>
-<div class="ai-flow-step"><small>04 Signoff闭环</small><h3>iSTA · iEM · iPDN</h3><p>温度感知的Signoff闭环</p></div>
+<div class="ai-flow-step"><small>01 Floorplanning</small><h3>iFP</h3><p>Macro and IO placement</p></div>
+<div class="ai-flow-step"><small>02 Power analysis</small><h3>iPA · iIR</h3><p>Power calculation & IR-drop</p></div>
+<div class="ai-flow-step"><small>03 Thermal analysis</small><h3>iThermal</h3><p>Steady-state thermal solve</p></div>
+<div class="ai-flow-step"><small>04 Signoff loop</small><h3>iSTA · iEM · iPDN</h3><p>Temperature-aware signoff loop</p></div>
 </div>
-<p>iThermal 从Floorplan规划阶段即可提供早期热评估，在Power分析后做精确的热求解。结果反馈给 iSTA（derate）、iEM（温度加速 EM）、iPDN（温度依赖的 IR-drop）。</p>
-<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<p>iThermal can provide early thermal estimates from floorplanning; precise thermal solve follows power analysis. Results feed iSTA (derate), iEM (temperature-accelerated EM), and iPDN (temperature-dependent IR-drop).</p>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 <ul>
-<li><a href="/en/tools/eda/ipa.html">iPA — Power分析</a>：Power分布是热分析的核心输入。</li>
-<li><a href="/en/tools/eda/ipdn.html">iPDN — Power网络规划</a>：温度影响Power网络 IR-drop 分析。</li>
-<li><a href="/en/tools/eda/iem.html">iEM — 可靠性分析</a>：温度是 EM 加速因子的关键变量。</li>
-<li><a href="/en/tools/eda/">EDA tools总览</a>：22 款点工具能力地图。</li>
+<li><a href="/en/tools/eda/ipa.html">iPA — Power analysis</a>: Power distribution is the core thermal input.</li>
+<li><a href="/en/tools/eda/ipdn.html">iPDN — Power network planning</a>: Temperature affects power-network IR-drop analysis.</li>
+<li><a href="/en/tools/eda/iem.html">iEM — Reliability analysis</a>: Temperature is a key EM acceleration factor.</li>
+<li><a href="/en/tools/eda/">EDA tools overview</a>: Map of all 22 point tools.</li>
 </ul>
 </article>
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<h2>Keep building with open intermediate state</h2>
+<p>Every page links back to executable tools and AI-ready design data.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/tools/eda/">EDA tools →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-
-<html data-theme="dark" lang="en-US">
+<!DOCTYPE html> <html data-theme="dark" lang="en-US">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
-<title>Floyd算法求多源最短路 | iEDA Academy</title>
+<title>Floyd multi-source shortest paths | iEDA Academy</title>
 <meta content="Freud's algorithm is a classic algorithm for finding the shortest path. Compared with algorithms such as Dijkstra's, its algorithm implementation is very elegant, and its readability and understanding are very good." name="description"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <link href="/assets/academy-site.css" rel="stylesheet"/>
@@ -48,129 +46,20 @@
 </div>
 <div class="ac-nav-actions">
 <a class="ac-lang" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_10_Floyd算法求多源最短路.html">中文</a>
+<button type="button" class="ac-theme-btn" data-theme-toggle aria-label="Toggle theme">☼</button>
 <a class="ac-back" href="/en/">iEDA.ai</a>
 <button type="button" class="ac-menu-btn" data-ac-menu aria-expanded="false" aria-label="Open menu">☰</button>
 </div>
 </div>
 </nav>
-<main class="ai-main" id="main"><section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/train/">Academy</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/algorithm-data/">算法与数据结构</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/">7 · 算法</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><span>/</span><span>4 10 Floyd算法求多源最短路</span></nav><span class="ai-eyebrow">LESSON</span><h1>Floyd算法求多源最短路</h1><p class="ai-lead">Freud&#x27;s algorithm is a classic algorithm for finding the shortest path. Compared with algorithms such as Dijkstra&#x27;s, its algorithm implementation is very elegant, and its readability and understanding are very good.</p><div class="ai-actions"><a class="ai-button primary" href="#doc-body">Read →</a></div></div></section><section id="doc-body"><div class="ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree"><h2>This chapter</h2><div class="group">Sibling chapters</div><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/">1 geometry</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">2 dynamic programing</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/">3 math</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><div class="group">Lessons</div><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">Chapter overview</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_10_Floyd算法求多源最短路.html">Floyd算法求多源最短路</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html">7.4.11 强连通分量和Kosaraju算法</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_12_最小费用流.html">7.4.12 最小费用流</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_1_图基础.html">7.4.1 图论基础</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_2_搜索回溯.html">7.4.2 搜索回溯</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_3_DFS算法与BFS算法.html">DFS算法</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_4_上下界网络流.html">7.4.4 上下界网络</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_5_二分图最大权匹配.html">7.4.5 二分图最大权匹配</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html">二分图的最大匹配</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_7_双向搜索.html">7.4.7 双向搜索</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html">哈密顿回路和哈密顿路径</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_9_图染色与匈牙利算法.html">图染色与匈牙利算法</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc"><p>Freud's algorithm is a classic algorithm for finding the shortest path. Compared with algorithms such as Dijkstra's, its algorithm implementation is very elegant, and its readability and understanding are very good.</p><p>Basic idea:<br/> Freud's algorithm defines two two-dimensional matrices:</p><p>Matrix D records the minimum path between vertices<br/> For example, D [0] [3] = 10, indicating that the shortest path from vertex 0 to 3 is 10;</p><p>Matrix P records the transfer points in the minimum path between vertices. For example, P[0][3]=1 indicates that the shortest path trajectory from 0 to 3 is: 0 -&gt; 1 -&gt; 3.<br/><strong>It goes through three loops, k is the transfer point, v is the starting point, and w is the end point. The loop compares the minimum value of D[v] [w] and D[v] [k] + D[k] [w]. If D[v] [k] + D[k] [w] is a smaller value, D[v] [k] + D[k] [w] is overwritten and stored in D[v] [w]</strong>。</p><p>The concept is difficult to understand, let’s look at the picture:</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_26.png" width="200"/><h4>Figure 1 Floyd algorithm to find the shortest path from multiple sources</h4></div><p>Correspondence between vertex names and subscripts<br/><strong>A B C D E F G</strong><br/><strong>0 1 2 3 4 5 6</strong></p><p>Step 2:<br/> Taking A as the intermediate point, in the original D matrix, the value of D[B] [G] is INF, that is, there is no minimum path from B to G, but through A as the intermediate point, D[B] [A] + D[A] [G] = 12 + 14 = 26 is less than D[B] [G] = INF, so D[B] [A] + D[A] [G] is the minimum value of B -&gt; G, so it covers D[B] [G] is 26.</p><p>Step 3:<br/> Taking B as the intermediate point, in the D matrix after step 2, the value of D[A] [C] is INF, but through B, D[A] [B] + D[B] [C] = 12 + 10 = 22 is less than D[A] [C] = INF, so D[A] [B] + D[B] [C] is the minimum path from A-&gt;C, covering the value of D[A] [C] to 22, And so on.</p><p>Step 4:</p><p>….</p><p>We perform Freud's algorithm on the above graph to find the shortest path, and we find the shortest path from A to D, that is, v = 0, w = 3;</p><h3 id="结构定义" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#结构定义">#</a> <strong>Structure definition</strong></h3><div class="language-C++ line-numbers-mode" data-ext="C++"><pre class="language-C++">typedef struct struct_graph{
-    char vexs[MAXN];
-    int vexnum;//Number of vertices
-    int edgnum;//Number of edges
-    int matirx[MAXN][MAXN];//adjacency matrix
-} Graph;</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="弗洛伊德算法" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#弗洛伊德算法">#</a> <strong>Freud's algorithm</strong></h3><div class="language-c++ line-numbers-mode" data-ext="c++"><pre class="language-c++">//This is the core part of Freud's algorithm
-    //k is the middle point
-    for(k = 0; k &lt; G.vexnum; k++){
-        //v is the starting point
-        for(v = 0; v &lt; G.vexnum; v++){
-            //w is the end point
-            for(w =0; w &lt; G.vexnum; w++){
-                if(D[v][w] &gt; (D[v][k] + D[k][w])){
-                    D[v][w] = D[v][k] + D[k][w];//Update the minimum path
-                    P[v][w] = P[v][k];//Update the intermediate vertices of the minimum path
-                }
-            }
-        }
-    }</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="求a-到-d的最短路径" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#求a-到-d的最短路径">#</a> <strong>Find the shortest path from A to D</strong></h3><div class="language-c++ line-numbers-mode" data-ext="c++"><pre class="language-c++">v = 0;
-    w = 3;
-    //Find the minimum path from 0 to 3
-    printf("\n%d -&gt; The minimum path of %d is: %d\n", v, w, D[v][w]);
-    k = P[v][w];
-    printf("path: %d", v);//Print starting point
-    while(k != w){
-        printf("-&gt; %d", k);//Print the middle point
-        k = P[k][w];
-    }
-    printf("-&gt; %d\n", w);</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="完整代码" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#完整代码">#</a> <strong>Complete code</strong></h3><div class="language-C++ line-numbers-mode" data-ext="C++"><pre class="language-C++">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-
-#defineMAXN 10
-#define INF = 1000
-
-typedef struct struct_graph{
-    char vexs[MAXN];
-    int vexnum;//Number of vertices
-    int edgnum;//Number of edges
-    int matirx[MAXN][MAXN];//adjacency matrix
-} Graph;
-
-int pathmatirx[MAXN][MAXN];//Record the precursor point of the minimum path of the corresponding point, for example, p(1,3) = 2 means that the minimum path from vertex 1 to vertex 3 passes through 2
-int shortPath[MAXN][MAXN];//Record the minimum path value between vertices
-
-void short_path_floyd(Graph G, int P[MAXN][MAXN], int D[MAXN][MAXN]){
-    int v, w, k;
-    //Initialize the two matrices of floyd algorithm
-    for(v = 0; v &lt; G.vexnum; v++){
-        for(w = 0; w &lt; G.vexnum; w++){
-            D[v][w] = G.matirx[v][w];
-            P[v][w] = w;
-        }
-    }
-
-    //This is the core part of Freud's algorithm
-    //k is the middle point
-    for(k = 0; k &lt; G.vexnum; k++){
-        //v is the starting point
-        for(v = 0; v &lt; G.vexnum; v++){
-            //w is the end point
-            for(w =0; w &lt; G.vexnum; w++){
-                if(D[v][w] &gt; (D[v][k] + D[k][w])){
-                    D[v][w] = D[v][k] + D[k][w];//Update the minimum path
-                    P[v][w] = P[v][k];//Update the intermediate vertices of the minimum path
-                }
-            }
-        }
-    }
-
-    printf("\nInitialized D matrix\n");
-    for(v = 0; v &lt; G.vexnum; v++){
-        for(w = 0; w &lt; G.vexnum; w++){
-            printf("%d ", D[v][w]);
-        }
-        printf("\n");
-    }
-
-    printf("\nInitialized P matrix\n");
-    for(v = 0; v &lt; G.vexnum; v++){
-        for(w = 0; w &lt; G.vexnum; w++){
-            printf("%d", P[v][w]);
-        }
-        printf("\n");
-    }
-
-    v = 0;
-    w = 3;
-    //Find the minimum path from 0 to 3
-    printf("\n%d -&gt; The minimum path of %d is: %d\n", v, w, D[v][w]);
-    k = P[v][w];
-    printf("path: %d", v);//Print starting point
-    while(k != w){
-        printf("-&gt; %d", k);//Print the middle point
-        k = P[k][w];
-    }
-    printf("-&gt; %d\n", w);
-}
-
-int main(){
-    int v, w;
-    GraphG;
-    printf("Please enter the number of vertices:\n");
-    scanf("%d", &amp;G.vexnum);
-    printf("Please enter the initial matrix value:\n");
-    for(v = 0; v &lt; G.vexnum; v++){
-        for(w = 0; w &lt; G.vexnum; w++){
-            scanf("%d", &amp;G.matirx[v][w]);
-        }
-    }
-    printf("\nInput matrix value:\n");
-    for(v = 0; v &lt; G.vexnum; v++){
-        for(w = 0; w &lt; G.vexnum; w++){
-            printf("%d ", G.matirx[v][w]);
-        }
-        printf("\n");
-    }
-    short_path_floyd(G, pathmatirx, shortPath);
-}</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-3" href="#结构定义">结构定义</a><a class="level-3" href="#弗洛伊德算法">弗洛伊德算法</a><a class="level-3" href="#求a-到-d的最短路径">求A 到 D的最短路径</a><a class="level-3" href="#完整代码">完整代码</a></aside></div><div class="ac-pager"><div></div><a class="next" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html"><span>Next</span><strong>7.4.11 强连通分量和Kosaraju算法</strong></a></div></div></div></section></main>
+<main class="ai-main" id="main"><section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/train/">Academy</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/algorithm-data/">Algorithms & data structures</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/">7 · Algorithms</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><span>/</span><span>4 10 Floyd algorithm to find the shortest path from multiple sources</span></nav><span class="ai-eyebrow">LESSON</span><h1>Floyd multi-source shortest paths</h1><p class="ai-lead">Freud&#x27;s algorithm is a classic algorithm for finding the shortest path. Compared with algorithms such as Dijkstra&#x27;s, its algorithm implementation is very elegant, and its readability and understanding are very good.</p><div class="ai-actions"><a class="ai-button primary" href="#doc-body">Read →</a></div></div></section><section id="doc-body"><div class="ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree"><h2>This chapter</h2><div class="group">Sibling chapters</div><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/">1 geometry</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">2 dynamic programing</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/">3 math</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><div class="group">Lessons</div><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">Chapter overview</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_10_Floyd算法求多源最短路.html">Floyd multi-source shortest paths</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html">7.4.11 SCCs and Kosaraju</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_12_最小费用流.html">7.4.12 Min-cost flow</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_1_图基础.html">7.4.1 Graph theory basics</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_2_搜索回溯.html">7.4.2 Search & backtracking</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_3_DFS算法与BFS算法.html">DFS</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_4_上下界网络流.html">7.4.4 Networks with lower/upper bounds</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_5_二分图最大权匹配.html">7.4.5 Maximum-weight bipartite matching</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html">Maximum bipartite matching</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_7_双向搜索.html">7.4.7 Bidirectional search</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html">Hamiltonian cycles and paths</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_9_图染色与匈牙利算法.html">Graph coloring & Hungarian algorithm</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc"><p>Freud's algorithm is a classic algorithm for finding the shortest path. Compared with algorithms such as Dijkstra's, its algorithm implementation is very elegant, and its readability and understanding are very good.</p><p>Basic idea:<br/> Freud's algorithm defines two two-dimensional matrices:</p><p>Matrix D records the minimum path between vertices<br/> For example, D [0] [3] = 10, indicating that the shortest path from vertex 0 to 3 is 10;</p><p>Matrix P records the transfer points in the minimum path between vertices. For example, P[0][3]=1 indicates that the shortest path trajectory from 0 to 3 is: 0 -&gt; 1 -&gt; 3.<br/><strong>It goes through three loops, k is the transfer point, v is the starting point, and w is the end point. The loop compares the minimum value of D[v] [w] and D[v] [k] + D[k] [w]. If D[v] [k] + D[k] [w] is a smaller value, D[v] [k] + D[k] [w] is overwritten and stored in D[v] [w]</strong>。</p><p>The concept is difficult to understand, let’s look at the picture:</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_26.png" width="200"/><h4>Figure 1 Floyd algorithm to find the shortest path from multiple sources</h4></div><p>Correspondence between vertex names and subscripts<br/><strong>A B C D E F G</strong><br/><strong>0 1 2 3 4 5 6</strong></p><p>Step 2:<br/> Taking A as the intermediate point, in the original D matrix, the value of D[B] [G] is INF, that is, there is no minimum path from B to G, but through A as the intermediate point, D[B] [A] + D[A] [G] = 12 + 14 = 26 is less than D[B] [G] = INF, so D[B] [A] + D[A] [G] is the minimum value of B -&gt; G, so it covers D[B] [G] is 26.</p><p>Step 3:<br/> Taking B as the intermediate point, in the D matrix after step 2, the value of D[A] [C] is INF, but through B, D[A] [B] + D[B] [C] = 12 + 10 = 22 is less than D[A] [C] = INF, so D[A] [B] + D[B] [C] is the minimum path from A-&gt;C, covering the value of D[A] [C] to 22, And so on.</p><p>Step 4:</p><p>….</p><p>We perform Freud's algorithm on the above graph to find the shortest path, and we find the shortest path from A to D, that is, v = 0, w = 3;</p><h3 id="结构定义" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#结构定义">#</a> <strong>Structure definition</strong></h3><div class="language-C++ line-numbers-mode" data-ext="C++"><pre class="language-C++">typedef struct struct_graph{ char vexs[MAXN]; int vexnum;//Number of vertices int edgnum;//Number of edges int matirx[MAXN][MAXN];//adjacency matrix
+} Graph;</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="弗洛伊德算法" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#弗洛伊德算法">#</a> <strong>Freud's algorithm</strong></h3><div class="language-c++ line-numbers-mode" data-ext="c++"><pre class="language-c++">//This is the core part of Freud's algorithm //k is the middle point for(k = 0; k &lt; G.vexnum; k++){ //v is the starting point for(v = 0; v &lt; G.vexnum; v++){ //w is the end point for(w =0; w &lt; G.vexnum; w++){ if(D[v][w] &gt; (D[v][k] + D[k][w])){ D[v][w] = D[v][k] + D[k][w];//Update the minimum path P[v][w] = P[v][k];//Update the intermediate vertices of the minimum path } } } }</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="求a-到-d的最短路径" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#求a-到-d的最短路径">#</a> <strong>Find the shortest path from A to D</strong></h3><div class="language-c++ line-numbers-mode" data-ext="c++"><pre class="language-c++">v = 0; w = 3; //Find the minimum path from 0 to 3 printf("\n%d -&gt; The minimum path of %d is: %d\n", v, w, D[v][w]); k = P[v][w]; printf("path: %d", v);//Print starting point while(k != w){ printf("-&gt; %d", k);//Print the middle point k = P[k][w]; } printf("-&gt; %d\n", w);</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="完整代码" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#完整代码">#</a> <strong>Complete code</strong></h3><div class="language-C++ line-numbers-mode" data-ext="C++"><pre class="language-C++">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt; #defineMAXN 10
+#define INF = 1000 typedef struct struct_graph{ char vexs[MAXN]; int vexnum;//Number of vertices int edgnum;//Number of edges int matirx[MAXN][MAXN];//adjacency matrix
+} Graph; int pathmatirx[MAXN][MAXN];//Record the precursor point of the minimum path of the corresponding point, for example, p(1,3) = 2 means that the minimum path from vertex 1 to vertex 3 passes through 2
+int shortPath[MAXN][MAXN];//Record the minimum path value between vertices void short_path_floyd(Graph G, int P[MAXN][MAXN], int D[MAXN][MAXN]){ int v, w, k; //Initialize the two matrices of floyd algorithm for(v = 0; v &lt; G.vexnum; v++){ for(w = 0; w &lt; G.vexnum; w++){ D[v][w] = G.matirx[v][w]; P[v][w] = w; } } //This is the core part of Freud's algorithm //k is the middle point for(k = 0; k &lt; G.vexnum; k++){ //v is the starting point for(v = 0; v &lt; G.vexnum; v++){ //w is the end point for(w =0; w &lt; G.vexnum; w++){ if(D[v][w] &gt; (D[v][k] + D[k][w])){ D[v][w] = D[v][k] + D[k][w];//Update the minimum path P[v][w] = P[v][k];//Update the intermediate vertices of the minimum path } } } } printf("\nInitialized D matrix\n"); for(v = 0; v &lt; G.vexnum; v++){ for(w = 0; w &lt; G.vexnum; w++){ printf("%d ", D[v][w]); } printf("\n"); } printf("\nInitialized P matrix\n"); for(v = 0; v &lt; G.vexnum; v++){ for(w = 0; w &lt; G.vexnum; w++){ printf("%d", P[v][w]); } printf("\n"); } v = 0; w = 3; //Find the minimum path from 0 to 3 printf("\n%d -&gt; The minimum path of %d is: %d\n", v, w, D[v][w]); k = P[v][w]; printf("path: %d", v);//Print starting point while(k != w){ printf("-&gt; %d", k);//Print the middle point k = P[k][w]; } printf("-&gt; %d\n", w);
+} int main(){ int v, w; GraphG; printf("Please enter the number of vertices:\n"); scanf("%d", &amp;G.vexnum); printf("Please enter the initial matrix value:\n"); for(v = 0; v &lt; G.vexnum; v++){ for(w = 0; w &lt; G.vexnum; w++){ scanf("%d", &amp;G.matirx[v][w]); } } printf("\nInput matrix value:\n"); for(v = 0; v &lt; G.vexnum; v++){ for(w = 0; w &lt; G.vexnum; w++){ printf("%d ", G.matirx[v][w]); } printf("\n"); } short_path_floyd(G, pathmatirx, shortPath);
+}</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-3" href="#结构定义">Structure definition</a><a class="level-3" href="#弗洛伊德算法">Freud's algorithm</a><a class="level-3" href="#求a-到-d的最短路径">Find the shortest path from A to D</a><a class="level-3" href="#完整代码">Full code</a></aside></div><div class="ac-pager"><div></div><a class="next" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html"><span>Next</span><strong>7.4.11 SCCs and Kosaraju</strong></a></div></div></div></section></main>
 <footer class="ac-footer">
 <div class="ac-footer-inner">
 <div>
@@ -186,7 +75,5 @@ int main(){
 </div>
 </footer>
 <script defer src="/assets/academy-site.js"></script>
-<script defer src="/assets/ai-site.js"></script>
-<script defer src="/assets/academy-site.js"></script>
-</body>
+<script defer src="/assets/ai-site.js"></script> </body>
 </html>

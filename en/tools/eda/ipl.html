@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iPL · Place引擎 | iEDA.ai</title>
-<meta content="全局Place、合法化与详细Place引擎。Agent 可以在 frozen scope 内做 local move、评估 HPWL/密度变化、获取合法化反馈。" name="description"/>
+<title>iPL · placement engine | iEDA.ai</title>
+<meta content="Global placement, legalization, and detailed placement engine. Agents can perform local moves within a frozen scope, evaluate HPWL/density changes, and receive legalization feedback." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,10 +90,10 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iPL</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iPL</span></nav>
 <span class="ai-eyebrow">Place Engine · CURRENT</span>
-<h1>iPL<span class="ai-gradient"> · Place引擎</span></h1>
-<p class="ai-lead">全局Place、合法化与详细Place引擎。Agent 可以在 frozen scope 内做 local move、评估 HPWL/密度变化、获取合法化反馈——无需理解Place算法的内部细节。</p>
+<h1>iPL<span class="ai-gradient"> · placement engine</span></h1>
+<p class="ai-lead">Global placement, legalization, and detailed placement engine. Agents can perform local moves within a frozen scope, evaluate HPWL and density changes, and receive legalization feedback—without needing to understand placement algorithm internals.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">Place Engine</span>
 <span class="ai-pill">CURRENT</span>
@@ -100,9 +102,9 @@
 <span class="ai-pill">MCP</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#api-docs">API 文档 &#8595;</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
-<a class="ai-button" href="/en/research/papers/">相关论文</a>
+<a class="ai-button primary" href="#api-docs">API docs &#8595;</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub source &#8599;</a>
+<a class="ai-button" href="/en/research/papers/">Related papers</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -120,30 +122,31 @@
 
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iPL</b> placement</span><span><b>GP</b> global</span><span><b>LG</b> legalize</span><span><b>DP</b> detail</span><span><b>HPWL</b> wirelength</span><span><b>Nesterov</b> solver</span><span><b>eDensity</b> model</span><span><b>iDB</b> database</span><span><b>iPL</b> placement</span><span><b>GP</b> global</span><span><b>LG</b> legalize</span><span><b>DP</b> detail</span><span><b>HPWL</b> wirelength</span><span><b>Nesterov</b> solver</span><span><b>eDensity</b> model</span><span><b>iDB</b> database</span></div></div>
 
+<section><div class="ai-wrap">
 <div class="ai-doc-layout" id="api-docs">
 <article class="ai-doc ai-reveal">
 
 <!-- Section 1 -->
 <section id="core-capabilities">
-<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> 核心能力</h2>
+<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> Core capabilities</h2>
 
-<h3 id="cap-global" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-global">#</a> 全局Place (Global Placement)</h3>
-<p>iPL 基于 Nesterov 梯度下降求解器与 e-Density 静电场密度模型，在连续空间内将标准单元均匀散开，同时最小化加权线长 (WA 模型)。Agent 调用 <code>iPL.place</code> 时传入 <code>effort="estimate"</code> 可获得快速 HPWL 估算而不移动单元；传入 <code>effort="standard"</code> 则走完整的三阶段流程。每一步结束后，中间状态通过 iDB 自动导出为向量化特征，供 AiEDA Library 消费。</p>
+<h3 id="cap-global" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-global">#</a> Global placement</h3>
+<p>iPL uses a Nesterov gradient-descent solver with an e-Density electrostatic density model to spread standard cells evenly in continuous space while minimizing weighted wirelength (WA model). When Agents call <code>iPL.place</code> with <code>effort="estimate"</code>, they get a fast HPWL estimate without moving cells; with <code>effort="standard"</code>, the full three-stage flow runs. After each step, intermediate state exports automatically to iDB as vectorized features for AiEDA Library.</p>
 
-<h3 id="cap-legalize" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-legalize">#</a> 合法化 (Legalization)</h3>
-<p>Abacus 合法化引擎将全局Place后的单元对齐到 Row/Site，消除重叠并满足工艺约束。Agent 可以指定 <code>frozen_objects</code> 列表锁住已完成Place的宏单元或关键路径上的标准单元，合法性检查仅作用于未冻结区域。合法化完成后，<code>dirty_set</code> 返回被移动的单元集合——Agent 可将这些单元传入下游 iSTA 做增量Timing分析。</p>
+<h3 id="cap-legalize" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-legalize">#</a> Legalization</h3>
+<p>The Abacus legalization engine aligns post-global-placement cells to rows and sites, removes overlaps, and satisfies process constraints. Agents can pass a <code>frozen_objects</code> list to lock placed macros or critical-path standard cells; legality checks apply only to unfrozen regions. After legalization, <code>dirty_set</code> returns the set of moved cells—Agents can pass these downstream to iSTA for incremental timing analysis.</p>
 
-<h3 id="cap-detail" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-detail">#</a> 详细Place (Detail Placement)</h3>
-<p>详细Place阶段以局部窗口为单位交换相邻单元位置，Opt线长、Timing和可Route性。支持最大位移约束 <code>max_displacement</code> 防止关键单元偏离合法化位置过远。Agent 在每次交换后可立即获取更新后的 HPWL、Timing slack 和拥塞密度，形成闭环Opt——这在传统 EDA 流程中需要 Tcl 脚本反复调用多个工具。</p>
+<h3 id="cap-detail" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-detail">#</a> Detailed placement</h3>
+<p>Detailed placement swaps adjacent cell positions within local windows to optimize wirelength, timing, and routability. A <code>max_displacement</code> constraint prevents critical cells from drifting too far from their legalized positions. After each swap, Agents immediately get updated HPWL, timing slack, and congestion density, forming a closed optimization loop—something that traditionally requires Tcl scripts calling multiple tools repeatedly.</p>
 
-<h3 id="cap-incremental" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-incremental">#</a> 增量式合法化 (Incremental LG)</h3>
-<p>当 Agent 在局部区域做了 ECO 级别的单元增删或位移后，无需重新运行全芯片Place。调用 <code>runIncrLG</code> 只对变更单元 (由 <code>inst_list</code> 指定) 及其邻域做合法化。增量模式下运行时间通常是完整合法化的 1% 到 5%，大幅降低 Agent 决策循环的延迟。</p>
+<h3 id="cap-incremental" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-incremental">#</a> Incremental legalization</h3>
+<p>When Agents add, remove, or move cells locally at ECO scale, they need not rerun full-chip placement. Calling <code>runIncrLG</code> legalizes only changed cells (via <code>inst_list</code>) and their neighborhoods. Incremental runs typically take 1–5% of full legalization time, sharply reducing Agent decision-loop latency.</p>
 </section>
 
 <!-- Section 2 -->
 <section id="agent-api">
-<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
-<p>iPL 提供三种等价的调用协议。Agent 可以选择最适合其运行环境的协议——Python SDK 最自然，MCP 适合远程工具服务，Tcl 兼容现有脚本生态。</p>
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent calling patterns</h2>
+<p>iPL exposes three equivalent calling protocols. Agents pick the one best suited to their runtime—Python SDK for native integration, MCP for remote tool services, Tcl for existing script ecosystems.</p>
 
 <div class="ai-tabs">
 <div class="ai-tab active" data-tab="python">Python</div>
@@ -214,7 +217,7 @@
 </div>
 
 <div class="ai-panel" data-panel="tcl" style="display:none">
-<h3>Tcl 命令行</h3>
+<h3>Tcl CLI</h3>
 <div class="ai-code-panel">
 <pre><span class="c1"># Full placement flow</span>
 <span class="nv">iPL</span><span class="o">::</span>place -design snap_7f3a -effort standard
@@ -237,37 +240,37 @@
 
 <!-- Section 3 -->
 <section id="io-contract">
-<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> Input / output contract</h2>
 
 <h3>Request Schema — <code>iPL.place</code></h3>
 <table>
-<thead><tr><th>参数</th><th>类型</th><th>必需</th><th>默认值</th><th>说明</th></tr></thead>
+<thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>—</td><td>设计快照引用，由上游工具生成</td></tr>
-<tr><td><code>effort</code></td><td>"estimate" | "standard" | "in-design"</td><td>是</td><td>—</td><td>estimate: 仅评估 HPWL 不移动单元；standard: 完整三阶段；in-design: 在已Place设计中增量Opt</td></tr>
-<tr><td><code>region</code></td><td>string</td><td>否</td><td>"core"</td><td>Place目标区域名称</td></tr>
-<tr><td><code>intent_ref</code></td><td>string</td><td>是</td><td>—</td><td>Agent 意图引用，用于 provenance 追踪</td></tr>
-<tr><td><code>frozen_objects</code></td><td>string[]</td><td>否</td><td>[]</td><td>冻结单元列表——这些单元不会被移动</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>—</td><td>Design snapshot reference, produced by upstream tools</td></tr>
+<tr><td><code>effort</code></td><td>"estimate" | "standard" | "in-design"</td><td>Yes</td><td>—</td><td>estimate: HPWL only, no cell moves; standard: full three-stage flow; in-design: incremental optimization on a placed design</td></tr>
+<tr><td><code>region</code></td><td>string</td><td>No</td><td>"core"</td><td>Placement target region name</td></tr>
+<tr><td><code>intent_ref</code></td><td>string</td><td>Yes</td><td>—</td><td>Agent intent reference for provenance tracking</td></tr>
+<tr><td><code>frozen_objects</code></td><td>string[]</td><td>No</td><td>[]</td><td>List of frozen cells—these cells will not be moved</td></tr>
 </tbody>
 </table>
 
 <h3>Result Schema</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>hpwl</code></td><td>float</td><td>半周长总线长 (Half-Perimeter Wirelength)</td></tr>
-<tr><td><code>density</code></td><td>float</td><td>峰值 bin 密度 (0.0 ~ 1.0)</td></tr>
-<tr><td><code>congestion_map</code></td><td>binary</td><td>拥塞热力图网格数据</td></tr>
-<tr><td><code>design_ref</code></td><td>string</td><td>新设计快照引用 (含Place后的新坐标)</td></tr>
-<tr><td><code>dirty_set</code></td><td>string[]</td><td>被移动过的单元名称集合</td></tr>
-<tr><td><code>warnings</code></td><td>string[]</td><td>非致命警告信息</td></tr>
+<tr><td><code>hpwl</code></td><td>float</td><td>Total half-perimeter wirelength (HPWL)</td></tr>
+<tr><td><code>density</code></td><td>float</td><td>Peak bin density (0.0–1.0)</td></tr>
+<tr><td><code>congestion_map</code></td><td>binary</td><td>Congestion heatmap grid data</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>New design snapshot reference (includes post-placement coordinates)</td></tr>
+<tr><td><code>dirty_set</code></td><td>string[]</td><td>Set of cell names that were moved</td></tr>
+<tr><td><code>warnings</code></td><td>string[]</td><td>Non-fatal warning messages</td></tr>
 </tbody>
 </table>
 </section>
 
 <!-- Section 4 -->
 <section id="flow-position">
-<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> 在流程中的位置</h2>
+<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> Role in the flow</h2>
 
 <pre class="ai-code-panel">RTL
  │
@@ -278,20 +281,20 @@
      │
      ▼
 ┌──────────┐
-│   iFP    │  Floorplan规划 (Floorplan)
+│   iFP    │  floorplanning (Floorplan)
 └────┬─────┘
      │
      ▼
 ┌──────────┐
-│  iPDN    │  Power网络规划
+│  iPDN    │  power grid planning
 └────┬─────┘
      │
      ▼
 ┌──────────────────────────────────────┐
 │              iPL  &#9670;                  │
-│  全局Place &#8594; 合法化 &#8594; 详细Place          │
-│  &#8593; iSTA (前置Timing标注)               │
-│  &#8595; iSTA (增量Timing分析, dirty_set)     │
+│  global placement &#8594; legalization &#8594; detailed placement          │
+│  &#8593; iSTA (pre-placement timing annotation)    │
+│  &#8595; iSTA (incremental timing analysis, dirty_set) │
 └──────────────────┬───────────────────┘
                    │
                    ▼
@@ -301,7 +304,7 @@
                  │
                  ▼
           ┌──────────────┐
-          │     iTO      │  TimingOpt
+          │     iTO      │  timing optimization
           └──────┬───────┘
                  │
                  ▼
@@ -311,30 +314,30 @@
 </pre>
 
 <div class="ai-inline-facts">
-<div class="ai-child-card"><strong>上游依赖</strong><span>iFP (Floorplan规划)、iPDN (Power网络)、iMap (门级Netlist)</span></div>
-<div class="ai-child-card"><strong>下游消费者</strong><span>iCTS (Clock tree synthesis)、iTO (TimingOpt)、iSTA (增量Timing分析)</span></div>
-<div class="ai-child-card"><strong>并发交互</strong><span>iSTA 贯穿全流程——Place前做Timing标注、Place后从 dirty_set 做增量分析</span></div>
+<div class="ai-child-card"><strong>Upstream dependencies</strong><span>iFP (floorplanning), iPDN (power grid), iMap (gate-level netlist)</span></div>
+<div class="ai-child-card"><strong>Downstream consumers</strong><span>iCTS (clock tree synthesis), iTO (timing optimization), iSTA (incremental timing analysis)</span></div>
+<div class="ai-child-card"><strong>Concurrent interaction</strong><span>iSTA spans the flow—pre-placement timing annotation and post-placement incremental analysis from dirty_set</span></div>
 </div>
 </section>
 
 <!-- Section 5 -->
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
-<h3>相关论文</h3>
-<p>探索 iPL 中 Nesterov 梯度下降与 e-Density 静电场模型的理论基础，以及 AiPL (基于学习的Place预测模型) 的最新进展。</p>
+<h3>Related papers</h3>
+<p>Explore the theory behind Nesterov gradient descent and the e-Density electrostatic model in iPL, plus recent progress on AiPL (learning-based placement prediction).</p>
 <a class="ai-button" href="/en/research/papers/">Paper matrix &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>Benchmark 结果</h3>
-<p>在 open-source benchmark 上的 HPWL、密度均匀度、运行时间对比数据，可复现。</p>
-<a class="ai-button" href="/en/research/bench/">Benchmark 榜单 &#8594;</a>
+<h3>Benchmark results</h3>
+<p>Reproducible HPWL, density uniformity, and runtime comparisons on open-source benchmarks.</p>
+<a class="ai-button" href="/en/research/bench/">Benchmark leaderboard &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>相关工具</h3>
-<p>iCTS (Clock tree synthesis)、iTO (TimingOpt)、iSTA (Static timing analysis)——Place结果的下游消费者。</p>
+<h3>Related tools</h3>
+<p>iCTS (clock tree synthesis), iTO (timing optimization), and iSTA (static timing analysis)—downstream consumers of placement results.</p>
 <div class="ai-actions">
 <a class="ai-button" href="/en/tools/eda/icts.html">iCTS</a>
 <a class="ai-button" href="/en/tools/eda/ito.html">iTO</a>
@@ -342,8 +345,8 @@
 </div>
 </div>
 <div class="ai-child-card">
-<h3>GitHub 源码</h3>
-<p>iPL 完全开源 (GPL-3.0)，源码位于 iEDA 主仓库。包含全局Place求解器、合法化引擎、详细Place实现。</p>
+<h3>GitHub source</h3>
+<p>iPL is fully open source (GPL-3.0) in the main iEDA repository, including global placement solver, legalization engine, and detailed placement implementation.</p>
 <a class="ai-button primary" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub &#8599;</a>
 </div>
 </div>
@@ -352,25 +355,26 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#capabilities">核心能力</a>
-<a class="level-3" href="#cap-global">全局Place</a>
-<a class="level-3" href="#cap-legalize">合法化</a>
-<a class="level-3" href="#cap-detail">详细Place</a>
-<a class="level-3" href="#cap-incremental">增量式合法化</a>
-<a class="level-2" href="#agent-call">Agent 调用方式</a>
-<a class="level-2" href="#io-schema">输入/输出契约</a>
-<a class="level-2" href="#in-flow">在流程中的位置</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<h2>On this page</h2>
+<a class="level-2" href="#capabilities">Core capabilities</a>
+<a class="level-3" href="#cap-global">Global placement</a>
+<a class="level-3" href="#cap-legalize">Legalization</a>
+<a class="level-3" href="#cap-detail">Detailed placement</a>
+<a class="level-3" href="#cap-incremental">Incremental legalization</a>
+<a class="level-2" href="#agent-call">Agent calling patterns</a>
+<a class="level-2" href="#io-schema">Input / output contract</a>
+<a class="level-2" href="#in-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
+</div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>Place完成后，设计状态自动通过 iDB 导出——下游工具与 AI 模型从同一个 snapshot 读取。</p>
+<h2>Keep building with open intermediate state</h2>
+<p>After placement completes, design state exports automatically via iDB—downstream tools and AI models read from the same snapshot.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/eda/icts.html">下一步：iCTS Clock tree synthesis &#8594;</a>
-<a class="ai-button" href="/en/tools/eda/">全部 EDA tools</a>
+<a class="ai-button primary" href="/en/tools/eda/icts.html">Next: iCTS clock tree synthesis &#8594;</a>
+<a class="ai-button" href="/en/tools/eda/">All EDA tools</a>
 <a class="ai-button" href="/en/aieda/">AiEDA intelligence layer</a>
 </div>
 </div></div></section>

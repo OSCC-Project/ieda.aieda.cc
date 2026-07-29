@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Data Oracle · 数据预言机 | iEDA.ai</title>
-<meta content="为模型训练提供 {设计状态 → 金标结果} 的配对数据。记录每条数据的产生条件、工具版本和适用范围——让训练数据有完整的 lineage。" name="description"/>
+<title>Data Oracle · Data oracle | iEDA.ai</title>
+<meta content="Provides {design state → gold-label result} paired data for model training. Records provenance conditions, tool versions, and applicability for each sample—full lineage for training data." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,18 +90,18 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/infra/">Agent infrastructure</a><span>/</span><span>Data Oracle</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/infra/">Agent infrastructure</a><span>/</span><span>Data Oracle</span></nav>
 <span class="ai-eyebrow">Agent Platform · D0/DRAFT · Wave 0</span>
-<h1>Data Oracle<span class="ai-gradient"> · 配对数据与主动学习</span></h1>
-<p class="ai-lead">为模型训练提供 {设计状态 → 金标结果} 的配对数据。记录每条数据的产生条件、工具版本和适用范围——让训练数据有完整的 lineage。</p>
+<h1>Data Oracle<span class="ai-gradient"> · Paired data & active learning</span></h1>
+<p class="ai-lead">Provides {design state → gold-label result} paired data for model training. Records provenance conditions, tool versions, and applicability for each sample—full lineage for training data.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">Agent Platform</span>
 <span class="ai-pill" style="background:var(--ai-accent);color:var(--ai-bg)">D0/DRAFT</span>
 <span class="ai-pill">Wave 0</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/en/tools/infra/">基础设施总览</a>
+<a class="ai-button primary" href="#doc-body">Read article →</a>
+<a class="ai-button" href="/en/tools/infra/">Infrastructure overview</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -121,27 +123,27 @@
 <article class="ai-doc ai-reveal">
 
 <section id="capabilities">
-<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 
 <h3 id="cap-paired" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-paired">#</a> 1. Paired Data Generation</h3>
-<p>对同一设计状态同时记录 AI 预测和确定性金标结果。每当 Agent 通过 Model Router 调用 AI 模型做预测时，Oracle 异步触发同状态上的确定性引擎执行，生成金标 ground truth。每对数据包含：input（设计状态特征）、ai_prediction、gold_result、delta（误差分析）。</p>
+<p>Record both AI predictions and deterministic gold labels for the same design state. When an Agent calls an AI model via Model Router, Oracle asynchronously runs the deterministic engine on the same state to produce ground truth. Each pair includes input (design-state features), ai_prediction, gold_result, and delta (error analysis).</p>
 
 <h3 id="cap-active" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-active">#</a> 2. Active Learning</h3>
-<p>选择最有信息量的样本送确定性引擎标注。支持三种选择策略：uncertainty（选 AI 预测置信度最低的样本）、diversity（选覆盖未充分代表的 design 区域的样本）、hybrid（Synth考虑 uncertainty + diversity）。主动学习循环最小化确定性引擎的计算开销——只对最有价值的样本求金标。</p>
+<p>Select the most informative samples for deterministic labeling. Three strategies: uncertainty (lowest AI confidence), diversity (underrepresented design regions), hybrid (uncertainty + diversity). Active learning minimizes deterministic engine cost—gold labels only for the most valuable samples.</p>
 
 <h3 id="cap-lineage" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-lineage">#</a> 3. Lineage Tracking</h3>
-<p>记录每条数据的设计来源、工具版本、工艺条件、场景参数。完整 lineage 链：设计来源（design_id + commit）→ 工具版本（tool + version + config_hash）→ 工艺条件（PDK node + corner + temperature）→ 场景参数（utilization、frequency target 等）。数据集的 provenance 完全透明。</p>
+<p>Record design source, tool version, process conditions, and scenario parameters for each sample. Full lineage: design source (design_id + commit) → tool version (tool + version + config_hash) → process (PDK node + corner + temperature) → scenario (utilization, frequency target, etc.). Dataset provenance is fully transparent.</p>
 
 <h3 id="cap-applicability" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-applicability">#</a> 4. Applicability</h3>
-<p>标记每条数据的适用范围。design_family（riscv/vliw/soc/...）、PDK（sky130/nangate45/asap7/...）、scenario_type（congestion_fix/timing_opt/power_reduction/...）。Model Router 利用 applicability 标签判断模型的适用域——训练数据不覆盖的 domain 自动触发 OOD 检测。</p>
+<p>Tag applicability for each sample: design_family (riscv/vliw/soc/...), PDK (sky130/nangate45/asap7/...), scenario_type (congestion_fix/timing_opt/power_reduction/...). Model Router uses applicability tags for domain checks—domains not covered by training data trigger OOD detection.</p>
 
 <h3 id="cap-quality" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-quality">#</a> 5. Quality Gate</h3>
-<p>数据必须通过 coverage 和 correctness gate 才能进入训练集。Coverage gate：检查数据是否覆盖了新 design/scenario 区域（避免同质化冗余）。Correctness gate：检查金标结果是否来自可信的确定性引擎版本（过期版本的结果标记为 degraded）。通过双闸的数据获得 <code>certified</code> 标签。</p>
+<p>Data must pass coverage and correctness gates to enter the training set. Coverage gate: ensure new design/scenario regions are covered (avoid redundant homogeneity). Correctness gate: gold labels must come from trusted deterministic engine versions (stale versions marked degraded). Data passing both gates receives the <code>certified</code> label.</p>
 </section>
 
 <section id="agent-api">
-<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
-<p>Data Oracle 提供两种核心操作——paired data generation（触发配对数据生成）和 active learning sample selection（主动学习采样）。</p>
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent invocation</h2>
+<p>Data Oracle provides two core operations—paired data generation and active learning sample selection.</p>
 
 <div class="ai-tabs">
 <div class="ai-tab active" data-tab="python">Python</div>
@@ -214,7 +216,7 @@
 </div>
 
 <div class="ai-panel" data-panel="tcl" style="display:none">
-<h3>Tcl 命令行</h3>
+<h3>Tcl CLI</h3>
 <div class="ai-code-panel">
 <pre><span class="c1"># Generate paired data</span>
 <span class="nv">oracle</span> generate -design snap_7f3a \
@@ -233,37 +235,37 @@
 </section>
 
 <section id="io-contract">
-<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> Input/output contract</h2>
 
 <h3>OracleRequest</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>目标设计快照引用</td></tr>
-<tr><td><code>tools[]</code></td><td>string[]</td><td>是</td><td>需要生成金标结果的确定性工具列表</td></tr>
-<tr><td><code>scenarios[]</code></td><td>string[]</td><td>是</td><td>场景标签——congestion_fix, timing_opt, power_reduction 等</td></tr>
-<tr><td><code>selection_strategy</code></td><td>"random" | "uncertainty" | "diversity"</td><td>是</td><td>主动学习选择策略——random 随机、uncertainty 选最不确定、diversity 选覆盖面</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>Target design snapshot reference</td></tr>
+<tr><td><code>tools[]</code></td><td>string[]</td><td>Yes</td><td>Deterministic tools for gold-label generation</td></tr>
+<tr><td><code>scenarios[]</code></td><td>string[]</td><td>Yes</td><td>Scenario tags—congestion_fix, timing_opt, power_reduction, etc.</td></tr>
+<tr><td><code>selection_strategy</code></td><td>"random" | "uncertainty" | "diversity"</td><td>Yes</td><td>Active learning strategy—random, uncertainty (most uncertain), diversity (coverage)</td></tr>
 </tbody>
 </table>
 
 <h3>OracleResult</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>paired_samples[]</code></td><td>PairedSample[]</td><td>配对数据列表——每条含 input、ai_prediction、gold_result、delta</td></tr>
-<tr><td><code>lineage_manifest</code></td><td>object</td><td>血缘清单——design_source、tool_version、pdk_node、scenario_params</td></tr>
-<tr><td><code>selection_metadata</code></td><td>object</td><td>采样元数据——strategy、uncertainty_scores、diversity_grid</td></tr>
+<tr><td><code>paired_samples[]</code></td><td>PairedSample[]</td><td>Paired sample list—each with input, ai_prediction, gold_result, delta</td></tr>
+<tr><td><code>lineage_manifest</code></td><td>object</td><td>Lineage manifest—design_source, tool_version, pdk_node, scenario_params</td></tr>
+<tr><td><code>selection_metadata</code></td><td>object</td><td>Selection metadata—strategy, uncertainty_scores, diversity_grid</td></tr>
 </tbody>
 </table>
 </section>
 
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
-<h3>相关基础设施</h3>
-<p>Data Oracle 依赖 Model Router (45) 获取 AI 模型的预测结果和不确定性估计、依赖 Evaluation (12) 做数据质量评估、依赖 Experience Memory (56) 存储配对样本供模型重训练。</p>
+<h3>Related infrastructure</h3>
+<p>Data Oracle depends on Model Router (45) for AI predictions and uncertainty, Evaluation (12) for data quality, and Experience Memory (56) to store paired samples for retraining.</p>
 <div class="ai-actions">
 <a class="ai-button" href="/en/tools/infra/router.html">Model Router (45)</a>
 <a class="ai-button" href="/en/tools/services/eval.html">Evaluation (12)</a>
@@ -276,25 +278,25 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#core-capabilities">核心能力</a>
+<h2>On this page</h2>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
 <a class="level-3" href="#cap-paired">Paired Data Generation</a>
 <a class="level-3" href="#cap-active">Active Learning</a>
 <a class="level-3" href="#cap-lineage">Lineage Tracking</a>
 <a class="level-3" href="#cap-applicability">Applicability</a>
 <a class="level-3" href="#cap-quality">Quality Gate</a>
-<a class="level-2" href="#agent-call">Agent 调用方式</a>
-<a class="level-2" href="#io-schema">输入/输出契约</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<a class="level-2" href="#agent-call">Agent calling patterns</a>
+<a class="level-2" href="#io-schema">Input / output contract</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>训练数据的质量决定模型的质量</h2>
-<p>Data Oracle 确保每一条训练数据都有完整的 lineage——从设计来源到工具版本，从工艺条件到场景参数。</p>
+<h2>Training data quality determines model quality</h2>
+<p>Data Oracle ensures every training sample has full lineage—from design source and tool version to process and scenario parameters.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/infra/">基础设施总览 →</a>
+<a class="ai-button primary" href="/en/tools/infra/">Infrastructure overview →</a>
 <a class="ai-button" href="/en/tools/infra/router.html">Model Router →</a>
 </div>
 </div></div></section>

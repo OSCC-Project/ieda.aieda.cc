@@ -8,7 +8,7 @@
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <title>iDRC · Design rule check | iEDA.ai</title>
-<meta content="几何Design rule check引擎。Agent 可以做增量 DRC 检查、只验证 dirty region、获取分类的违例报告——在每次局部修改后快速确认没有引入新的规则违例。" name="description"/>
+<meta content="Geometric design rule check engine. Agents can run incremental DRC, verify dirty regions only, and get typed violation reports—confirming no new rule violations after each local edit." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,10 +90,10 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iDRC</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iDRC</span></nav>
 <span class="ai-eyebrow">Signoff Engine · CURRENT</span>
 <h1>iDRC<span class="ai-gradient"> · Design rule check</span></h1>
-<p class="ai-lead">几何Design rule check引擎。Agent 可以做增量 DRC 检查、只验证 dirty region、获取分类的违例报告——在每次局部修改后快速确认没有引入新的规则违例。</p>
+<p class="ai-lead">Geometric design rule check engine. Agents can run incremental DRC, verify dirty regions only, and get typed violation reports—quickly confirming no new rule violations after each local edit.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">Signoff Engine</span>
 <span class="ai-pill">CURRENT</span>
@@ -100,9 +102,9 @@
 <span class="ai-pill">MCP</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#api-docs">API 文档 &#8595;</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
-<a class="ai-button" href="/en/research/papers/">相关论文</a>
+<a class="ai-button primary" href="#api-docs">API docs &#8595;</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub source &#8599;</a>
+<a class="ai-button" href="/en/research/papers/">Related papers</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -121,30 +123,31 @@
 
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iDRC</b> signoff</span><span><b>spacing</b> check</span><span><b>width</b> check</span><span><b>enclosure</b> check</span><span><b>area</b> check</span><span><b>notch</b> check</span><span><b>incremental</b> mode</span><span><b>dirty</b> region</span><span><b>iDRC</b> signoff</span><span><b>spacing</b> check</span><span><b>width</b> check</span><span><b>enclosure</b> check</span><span><b>area</b> check</span><span><b>notch</b> check</span><span><b>incremental</b> mode</span><span><b>dirty</b> region</span></div></div>
 
+<section><div class="ai-wrap">
 <div class="ai-doc-layout" id="api-docs">
 <article class="ai-doc ai-reveal">
 
 <!-- Section 1 -->
 <section id="core-capabilities">
-<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> 核心能力</h2>
+<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> Core capabilities</h2>
 
-<h3 id="cap-geometry" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-geometry">#</a> 多规则几何检查</h3>
-<p>iDRC 支持全套基本几何Design rule check，涵盖：<strong>spacing</strong> (间距检查——同层/不同层金属、通孔间的最小间距)、<strong>width</strong> (宽度检查——金属线、通孔的最小/最大宽度)、<strong>enclosure</strong> (包围检查——金属对通孔的包围、通孔对金属的包围)、<strong>area</strong> (面积检查——金属多边形的最小面积)、<strong>notch</strong> (缺口检查——金属多边形内的凹槽宽度) 等。Agent 通过 <code>rules</code> 参数精确指定需要执行的规则集合 (如 <code>["spacing", "width"]</code>) 或使用 <code>["all"]</code> 执行全量检查。每种规则的检查结果独立返回，Agent 可以直接定位违例类型而不需解析日志。</p>
+<h3 id="cap-geometry" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-geometry">#</a> Multi-rule geometry checks</h3>
+<p>iDRC supports full basic geometric DRC: <strong>spacing</strong> (same/adjacent layer metal and via minimum spacing), <strong>width</strong> (min/max wire and via width), <strong>enclosure</strong> (metal over vias and vias over metal), <strong>area</strong> (minimum polygon area), <strong>notch</strong> (minimum notch width), and more. Agents set the rule set via <code>rules</code> (e.g. <code>["spacing", "width"]</code>) or <code>["all"]</code> for a full check. Each rule returns independently so Agents can locate violation types without parsing logs.</p>
 
-<h3 id="cap-incremental" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-incremental">#</a> 增量 DRC (Dirty Region)</h3>
-<p>全芯片 DRC 是 EDA 流程中最耗时的步骤之一。iDRC 的增量模式通过跟踪自上次检查以来修改过的几何区域 (dirty region)，仅在这些受限区域内重新执行 DRC 检查。当 Agent 在 <code>incremental=true</code> 模式下调用 <code>iDRC.check</code>，iDRC 自动从 iDB 获取 dirty region 信息，合并重叠区域后做局部验证。典型场景下（如Route器修复了 5 根线网），增量 DRC 的运行时间仅为全芯片 DRC 的 2% 到 10%。检查完成后返回 <code>clean_regions</code> 列表——表示已验证无违例的区域边界。</p>
+<h3 id="cap-incremental" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-incremental">#</a> Incremental DRC (dirty region)</h3>
+<p>Full-chip DRC is among the slowest EDA steps. iDRC incremental mode tracks geometry changed since the last check (dirty region) and re-runs DRC only there. With <code>incremental=true</code>, iDRC pulls dirty regions from iDB, merges overlaps, and verifies locally. After a router fixes a few nets, incremental DRC often takes 2–10% of full-chip time. Results include <code>clean_regions</code>—verified violation-free bounding boxes.</p>
 
-<h3 id="cap-scope" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-scope">#</a> 区域限定检查</h3>
-<p>Agent 可通过 <code>region</code> 参数 (BBox) 将 DRC 检查限定在特定的矩形区域内。这在交互式修复场景中尤其有用——Agent 识别出一个违例区域后，可以仅对该区域及其扩展边界做反复的"修改-检查"循环，每次仅花费毫秒级时间，无需等待全芯片验证。结合 <code>rules</code> 参数，Agent 可以聚焦特定规则类型和特定区域，将 DRC 检查从批处理模式转变为交互式反馈环。</p>
+<h3 id="cap-scope" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-scope">#</a> Region-scoped checks</h3>
+<p>Agents can limit DRC to a rectangle via the <code>region</code> parameter (BBox). In interactive repair, after identifying a violation region, Agents can loop edit-check on that area and margin in milliseconds instead of waiting for full-chip verification. Combined with <code>rules</code>, DRC becomes an interactive feedback loop—not batch-only.</p>
 
-<h3 id="cap-report" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-report">#</a> 分类违例报告</h3>
-<p>iDRC 返回的违例报告是结构化的：每条违例 <code>Violation</code> 包含违例类型、涉及的图层、坐标 (BBox)、涉及的几何对象引用、以及严重级别。不同于传统工具的文本 DRC 报告 (需要正则解析)，这种结构化输出让 Agent 可以直接遍历违例列表，按类型分组、按区域聚类、按严重性排序——从而实现自动化违例分类和修复优先级排序。这为 Agent 构建"自主 DRC 修复"闭环提供了数据基础。</p>
+<h3 id="cap-report" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-report">#</a> Typed violation reports</h3>
+<p>iDRC returns structured violations: each <code>Violation</code> has type, layer, BBox, object refs, and severity. Unlike text DRC logs, Agents can iterate, group by type, cluster by region, and rank by severity—enabling automated triage and repair priority. This is the data foundation for autonomous DRC repair loops.</p>
 </section>
 
 <!-- Section 2 -->
 <section id="agent-api">
-<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
-<p>iDRC 提供三种等价的调用协议。</p>
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent calling patterns</h2>
+<p>iDRC exposes three equivalent calling protocols.</p>
 
 <div class="ai-tabs">
 <div class="ai-tab active" data-tab="python">Python</div>
@@ -235,7 +238,7 @@
 </div>
 
 <div class="ai-panel" data-panel="tcl" style="display:none">
-<h3>Tcl 命令行</h3>
+<h3>Tcl CLI</h3>
 <div class="ai-code-panel">
 <pre><span class="c1"># Full DRC check (all rules)</span>
 <span class="nv">iDRC</span><span class="o">::</span>check -design snap_7f3a -rules <span class="o">{</span>all<span class="o">}</span>
@@ -259,41 +262,41 @@
 
 <!-- Section 3 -->
 <section id="io-contract">
-<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> Input / output contract</h2>
 
 <h3>Request Schema — <code>iDRC.check</code></h3>
 <table>
-<thead><tr><th>参数</th><th>类型</th><th>必需</th><th>默认值</th><th>说明</th></tr></thead>
+<thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>—</td><td>设计快照引用，包含完整的版图几何数据</td></tr>
-<tr><td><code>rules</code></td><td>string[]</td><td>是</td><td>—</td><td>规则列表：spacing, width, enclosure, area, notch 等；["all"] 为全量检查</td></tr>
-<tr><td><code>incremental</code></td><td>bool</td><td>否</td><td>false</td><td>是否仅对 dirty region 做增量检查</td></tr>
-<tr><td><code>region</code></td><td>BBox</td><td>否</td><td>null (全芯片)</td><td>限定检查区域的边界框 {x0, y0, x1, y1}</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>—</td><td>Design snapshot with full layout geometry</td></tr>
+<tr><td><code>rules</code></td><td>string[]</td><td>Yes</td><td>—</td><td>Rule list: spacing, width, enclosure, area, notch, etc.; ["all"] for full check</td></tr>
+<tr><td><code>incremental</code></td><td>bool</td><td>No</td><td>false</td><td>Incremental check on dirty region only</td></tr>
+<tr><td><code>region</code></td><td>BBox</td><td>No</td><td>null (full chip)</td><td>Bounding box for scoped check {x0, y0, x1, y1}</td></tr>
 </tbody>
 </table>
 
 <h3>Result Schema</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>violation_count</code></td><td>int</td><td>违例总数</td></tr>
-<tr><td><code>violations</code></td><td>Violation[]</td><td>违例详情列表：rule, layer, bbox, objects, severity</td></tr>
-<tr><td><code>clean_regions</code></td><td>BBox[]</td><td>已验证无违例的区域边界列表（增量模式下尤其有价值）</td></tr>
-<tr><td><code>coverage</code></td><td>float</td><td>检查覆盖率 (0.0 ~ 1.0)，表示实际被检查的版图面积比例</td></tr>
-<tr><td><code>design_ref</code></td><td>string</td><td>关联的设计快照引用</td></tr>
+<tr><td><code>violation_count</code></td><td>int</td><td>Total violation count</td></tr>
+<tr><td><code>violations</code></td><td>Violation[]</td><td>Violation details: rule, layer, bbox, objects, severity</td></tr>
+<tr><td><code>clean_regions</code></td><td>BBox[]</td><td>Verified clean region bounds (especially useful in incremental mode)</td></tr>
+<tr><td><code>coverage</code></td><td>float</td><td>Check coverage (0.0–1.0): fraction of layout area checked</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Associated design snapshot reference</td></tr>
 </tbody>
 </table>
 </section>
 
 <!-- Section 4 -->
 <section id="flow-position">
-<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> 在流程中的位置</h2>
+<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> Role in the flow</h2>
 
-<pre class="ai-code-panel">iDRC 主要出现在Route后的物理验证阶段，但增量模式使其在 ECO 循环中也极其有用。
+<pre class="ai-code-panel">iDRC mainly runs in post-route physical verification; incremental mode makes it essential in ECO loops.
 
   RTL &#8594; iMap &#8594; iFP &#8594; iPDN &#8594; iPL &#8594; iCTS &#8594; iTO &#8594; iRT
                                                              │
-                                              Route完成后     │
+                                              After routing completes     │
                                                              &#8595;
                                                     &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;
                                                     &#8595;
@@ -307,42 +310,42 @@
                                          Yes  │   No
                                           │         │
                                           &#8595;        &#8595;
-                                       iLVS    iECO (工程变更)
-                                     (LVS 检查)  │
+                                       iLVS    iECO (ECO)
+                                     (LVS)  │
                                           │      &#8595;
-                                          &#8595;    iRT (局部重Route)
+                                          &#8595;    iRT (local re-route)
                                        GDSII     │
                                                  &#8595;
-                                               iDRC (增量再检查)
+                                               iDRC (incremental recheck)
                                                  &#8593;
                                                  └────── loop ──────┘
 </pre>
 
 <div class="ai-inline-facts">
-<div class="ai-child-card"><strong>主要阶段</strong><span>Route后 (post-route) 物理Signoff验证；ECO 后增量再验证</span></div>
-<div class="ai-child-card"><strong>上游依赖</strong><span>iRT (Route) — 提供完整版图几何；iECO — 提供变更区域信息</span></div>
-<div class="ai-child-card"><strong>下游消费者</strong><span>iLVS (版图与原理图一致性检查) — 仅在 DRC clean 后执行；Tape-out 流程</span></div>
+<div class="ai-child-card"><strong>Primary stage</strong><span>Post-route physical signoff; incremental re-verify after ECO</span></div>
+<div class="ai-child-card"><strong>Upstream dependencies</strong><span>iRT (routing) — full layout geometry; iECO — changed regions</span></div>
+<div class="ai-child-card"><strong>Downstream consumers</strong><span>iLVS (layout vs schematic) — after DRC-clean; tape-out flow</span></div>
 </div>
 </section>
 
 <!-- Section 5 -->
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
-<h3>相关论文</h3>
-<p>iDRC 采用扫描线算法与区域查询加速结构实现几何规则检查，支持多线程并行。</p>
+<h3>Related papers</h3>
+<p>iDRC uses scan-line algorithms and spatial indexes for geometric checks, with multi-threading.</p>
 <a class="ai-button" href="/en/research/papers/">Paper matrix &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>Benchmark 结果</h3>
-<p>在 open-source 版图 benchmark 上的 DRC 覆盖率、增量模式加速比、规则覆盖完整度。</p>
-<a class="ai-button" href="/en/research/bench/">Benchmark 榜单 &#8594;</a>
+<h3>Benchmark results</h3>
+<p>DRC coverage, incremental speedup, and rule completeness on open-source layout benchmarks.</p>
+<a class="ai-button" href="/en/research/bench/">Benchmark leaderboard &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>相关工具</h3>
-<p>iRT (Route引擎，DRC 的主要上游)、iECO (工程变更，触发增量 DRC)、iLVS (版图与原理图一致性)。</p>
+<h3>Related tools</h3>
+<p>iRT (routing engine, main upstream), iECO (ECO, triggers incremental DRC), iLVS (layout vs schematic).</p>
 <div class="ai-actions">
 <a class="ai-button" href="/en/tools/eda/irt.html">iRT</a>
 <a class="ai-button" href="/en/tools/eda/ieco.html">iECO</a>
@@ -350,8 +353,8 @@
 </div>
 </div>
 <div class="ai-child-card">
-<h3>GitHub 源码</h3>
-<p>iDRC 完全开源 (GPL-3.0)，源码位于 iEDA 主仓库。包含几何规则检查引擎、dirty region 追踪、增量验证框架。</p>
+<h3>GitHub source</h3>
+<p>iDRC is fully open source (GPL-3.0) in the main iEDA repo: geometry engine, dirty-region tracking, incremental verification.</p>
 <a class="ai-button primary" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub &#8599;</a>
 </div>
 </div>
@@ -360,25 +363,26 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#capabilities">核心能力</a>
-<a class="level-3" href="#cap-geometry">多规则几何检查</a>
-<a class="level-3" href="#cap-incremental">增量 DRC</a>
-<a class="level-3" href="#cap-scope">区域限定检查</a>
-<a class="level-3" href="#cap-report">分类违例报告</a>
-<a class="level-2" href="#agent-call">Agent 调用方式</a>
-<a class="level-2" href="#io-schema">输入/输出契约</a>
-<a class="level-2" href="#in-flow">在流程中的位置</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<h2>On this page</h2>
+<a class="level-2" href="#capabilities">Core capabilities</a>
+<a class="level-3" href="#cap-geometry">Multi-rule geometry checks</a>
+<a class="level-3" href="#cap-incremental">Incremental DRC</a>
+<a class="level-3" href="#cap-scope">Region-scoped checks</a>
+<a class="level-3" href="#cap-report">Typed violation reports</a>
+<a class="level-2" href="#agent-call">Agent calling patterns</a>
+<a class="level-2" href="#io-schema">Input / output contract</a>
+<a class="level-2" href="#in-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
+</div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>DRC clean 不是终点——是可自动化的起点</h2>
-<p>iDRC 的结构化违例报告让 Agent 理解几何约束，增量模式让验证成为快速反馈环而非批处理瓶颈。</p>
+<h2>DRC-clean is not the end—it is the start of automation</h2>
+<p>iDRC typed violation reports let Agents understand geometry constraints; incremental mode turns verification into a fast feedback loop.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/eda/ilvs.html">下一步：iLVS 原理图一致性 &#8594;</a>
-<a class="ai-button" href="/en/tools/eda/">全部 EDA tools</a>
+<a class="ai-button primary" href="/en/tools/eda/ilvs.html">Next: iLVS layout vs schematic &#8594;</a>
+<a class="ai-button" href="/en/tools/eda/">All EDA tools</a>
 <a class="ai-button" href="/en/aieda/">AiEDA intelligence layer</a>
 </div>
 </div></div></section>

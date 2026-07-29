@@ -8,7 +8,7 @@
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <title>API reference | iEDA.ai</title>
-<meta content="iEDA.ai Python / MCP / Tcl 三协议 API reference文档——AgentClient、工具调用、错误处理、分页与异步。" name="description"/>
+<meta content="iEDA.ai Python/MCP/Tcl API reference—AgentClient, tool invocation, error handling, pagination, and async." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,20 +89,20 @@
 <main class="ai-main" id="main">
 <section class="ai-doc-hero-lite"><div class="ai-wrap">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>API reference</span></nav>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>API reference</span></nav>
 <h1>API reference</h1>
-<p class="ai-lead">iEDA.ai 提供 Python / MCP / Tcl 三种协议的完整 API。同一份 iDB 设计状态通过三种方式访问——返回相同类型的结果、遵循相同的安全模型。</p>
+<p class="ai-lead">iEDA.ai provides full APIs for Python, MCP, and Tcl. The same iDB design state is accessed three ways—same result types and security model.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="#python">Python SDK ↓</a>
-<a class="ai-button" href="#mcp">MCP 协议</a>
-<a class="ai-button" href="#tcl">Tcl 接口</a>
+<a class="ai-button" href="#mcp">MCP protocol</a>
+<a class="ai-button" href="#tcl">Tcl interface</a>
 </div>
 </div>
 </div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-doc-layout"><div class="ai-wrap">
 <aside class="ai-toc">
-<h4>目录</h4>
+<h4>Contents</h4>
 <ul>
 <li><a href="#python">Python SDK</a><ul>
 <li><a href="#py-agentclient">AgentClient</a></li>
@@ -108,16 +110,16 @@
 <li><a href="#py-call">call</a></li>
 <li><a href="#py-list">list_tools</a></li>
 </ul></li>
-<li><a href="#mcp">MCP 协议</a></li>
-<li><a href="#tcl">Tcl 接口</a></li>
-<li><a href="#patterns">通用模式</a></li>
+<li><a href="#mcp">MCP protocol</a></li>
+<li><a href="#tcl">Tcl interface</a></li>
+<li><a href="#patterns">Common patterns</a></li>
 </ul>
 </aside>
 <article class="ai-doc">
 <h2 id="python">Python SDK</h2>
-<p>Python SDK 是面向数据科学家和 AI 工程师的主入口。所有类型都有完整的 IDE 自动补全支持。</p>
+<p>Python SDK is the main entry for data scientists and AI engineers. Full IDE autocomplete for all types.</p>
 <h3 id="py-agentclient">AgentClient</h3>
-<p>Agent 访问 iEDA 平台的入口类。管理会话、连接和配置。</p>
+<p>Entry class for Agents accessing iEDA Platform. Manages session, connection, and configuration.</p>
 <pre><code><b>class</b> AgentClient(
     host: str = <b>"localhost"</b>,
     port: int = <b>9090</b>,
@@ -125,11 +127,11 @@
     tracing: bool = <b>False</b>,
     timeout_ms: int = <b>30000</b>,
 )
-<span class="c"># host:         iEDA Platform 服务地址</span>
-<span class="c"># port:         Interface gateway 端口</span>
+<span class="c"># host:         iEDA Platform service address</span>
+<span class="c"># port:         Interface gateway port</span>
 <span class="c"># protocol:     "python" | "mcp" | "tcl"</span>
-<span class="c"># tracing:      是否启用性能追踪</span>
-<span class="c"># timeout_ms:   默认工具调用超时（毫秒）</span>
+<span class="c"># tracing:      Enable performance tracing</span>
+<span class="c"># timeout_ms:   Default tool call timeout (ms)</span>
 
 <span class="c"># Methods</span>
 <b>def</b> connect() -> <b>None</b>
@@ -140,8 +142,8 @@
 <b>def</b> snapshot(design: DesignHandle, label: Optional[str] = <b>None</b>) -> SnapshotRef</code></pre>
 <h3 id="py-load">load_design</h3>
 <pre><code><b>def</b> load_design(
-    name: str,                   <span class="c"># 设计名称, e.g. "aes_core"</span>
-    tech: str,                   <span class="c"># 工艺库, e.g. "sky130", "nangate45"</span>
+    name: str,                   <span class="c"># Design name, e.g. "aes_core"</span>
+    tech: str,                   <span class="c"># Tech library, e.g. "sky130", "nangate45"</span>
     config: Optional[DesignConfig] = <b>None</b>,
 ) -> DesignHandle
 
@@ -152,10 +154,10 @@ design = client.load_design(<b>"aes_core"</b>, tech=<b>"sky130"</b>)
 <b>print</b>(f"Loaded: {design.cell_count} cells, {design.net_count} nets")</code></pre>
 <h3 id="py-call">call</h3>
 <pre><code><b>def</b> call(
-    tool: str,                   <span class="c"># 工具名称, e.g. "iPL.place", "iSTA.analyze"</span>
+    tool: str,                   <span class="c"># Tool name, e.g. "iPL.place", "iSTA.analyze"</span>
     design: Optional[DesignHandle] = <b>None</b>,
     snap: Optional[SnapshotRef] = <b>None</b>,
-    **kwargs,                    <span class="c"># 工具特定参数</span>
+    **kwargs,                    <span class="c"># Tool-specific parameters</span>
 ) -> ToolResult
 
 <span class="c"># Example</span>
@@ -169,15 +171,15 @@ result = client.call(
 <b>print</b>(result.density)  <span class="c"># 0.78</span></code></pre>
 <h3 id="py-list">list_tools</h3>
 <pre><code><b>def</b> list_tools(
-    filter: Optional[str] = <b>None</b>,  <span class="c"># 按名称前缀过滤, e.g. "iPL.*"</span>
+    filter: Optional[str] = <b>None</b>,  <span class="c"># Filter by name prefix, e.g. "iPL.*"</span>
 ) -> List[ToolDef]
 
 <span class="c"># Example</span>
 tools = client.list_tools(filter=<b>"iDB.*"</b>)
 <b>for</b> t <b>in</b> tools:
     <b>print</b>(f"{t.name}: {t.description}")</code></pre>
-<h2 id="mcp">MCP 协议</h2>
-<p>基于 Model Context Protocol 的标准化工具调用接口。适用于 AI 平台和 LLM 框架集成。</p>
+<h2 id="mcp">MCP protocol</h2>
+<p>Standardized tool invocation via Model Context Protocol. For AI platforms and LLM framework integration.</p>
 <pre><code><span class="c">// List available tools</span>
 {
   <b>"jsonrpc"</b>: <b>"2.0"</b>,
@@ -216,8 +218,8 @@ tools = client.list_tools(filter=<b>"iDB.*"</b>)
     <b>"message"</b>: <b>"Invalid params: 'effort' must be one of: quick, standard, exhaustive"</b>
   }
 }</code></pre>
-<h2 id="tcl">Tcl 接口</h2>
-<p>面向 IC 工程师的传统 Tcl 命令行接口。与 Python SDK 和 MCP 访问同一个 iDB 实例。</p>
+<h2 id="tcl">Tcl interface</h2>
+<p>Traditional Tcl CLI for IC engineers. Shares the same iDB instance with Python SDK and MCP.</p>
 <pre><code><span class="c"># Load design</span>
 iDB::load_design aes_core sky130
 
@@ -234,8 +236,8 @@ iSTA::analyze -corners {ss_125c tt_25c}
 <b>puts</b> "WNS: [iSTA::get_wns]"
 <b>puts</b> "TNS: [iSTA::get_tns]"
 <b>puts</b> "HPWL: [iPL::get_hpwl]"</code></pre>
-<h2 id="patterns">通用模式</h2>
-<h3>错误处理</h3>
+<h2 id="patterns">Common patterns</h2>
+<h3>Error handling</h3>
 <pre><code><span class="c"># Python — structured error handling</span>
 <b>try</b>:
     result = client.call(<b>"iPL.place"</b>, design=design, effort=<b>"invalid"</b>)
@@ -247,7 +249,7 @@ iSTA::analyze -corners {ss_125c tt_25c}
     <b>print</b>(f"Evaluation gate failed: {e.failures}")
 <b>except</b> CASConflict <b>as</b> e:
     <b>print</b>(f"CAS conflict — rebase to {e.conflict_with}")</code></pre>
-<h3>重试策略</h3>
+<h3>Retry strategy</h3>
 <pre><code><b>from</b> ieda <b>import</b> retry
 
 result = retry(
@@ -256,13 +258,13 @@ result = retry(
     backoff_ms=<b>1000</b>,
     on=<b>"TimeoutError"</b>,
 )</code></pre>
-<h3>分页</h3>
+<h3>Pagination</h3>
 <pre><code><span class="c"># Large result sets are paginated</span>
 cells = client.call(<b>"iDB.query"</b>, type=<b>"cell"</b>, page_size=<b>10000</b>)
 <b>while</b> cells.has_next:
     <b>print</b>(f"Processing {len(cells.items)} cells...")
     cells = cells.next_page()</code></pre>
-<h3>异步调用</h3>
+<h3>Async invocation</h3>
 <pre><code><b>import</b> asyncio
 
 client = AgentClient()
@@ -277,8 +279,8 @@ client = AgentClient()
 </div></section>
 <section class="ai-cta"><div class="ai-wrap">
 <div class="ai-cta-box ai-reveal">
-<h2>准备好接入 iEDA Platform 了？</h2>
-<p>从 Quickstart 开始，五分钟让大模型驱动芯片Place。</p>
+<h2>Ready to connect to iEDA Platform?</h2>
+<p>Start with Quickstart—drive chip placement with an LLM in five minutes.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/developers/quickstart/">5-minute quickstart →</a>
 <a class="ai-button" href="/en/developers/sdk/">SDK guide</a>

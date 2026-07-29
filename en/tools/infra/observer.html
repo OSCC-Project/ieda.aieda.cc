@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Design Observer · 设计观察器 | iEDA.ai</title>
-<meta content="让 Agent 理解设计现在长什么样和刚才的改动影响了什么——summarize、diff、explain、root cause 四项观察原语。" name="description"/>
+<title>Design Observer · Design observer | iEDA.ai</title>
+<meta content="Helps Agents understand what the design looks like now and what the last change affected—four observation primitives: summarize, diff, explain, and root cause." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,18 +90,18 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/infra/">Agent infrastructure</a><span>/</span><span>Design Observer</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/infra/">Agent infrastructure</a><span>/</span><span>Design Observer</span></nav>
 <span class="ai-eyebrow">Agent Platform · D1 · Wave 1</span>
-<h1>Design Observer<span class="ai-gradient"> · 设计的可解释镜头</span></h1>
-<p class="ai-lead">让 Agent 理解"设计现在长什么样"和"刚才的改动影响了什么"。summarize、diff、explain、root cause——四项观察原语覆盖 Agent 对设计状态的全部信息需求。</p>
+<h1>Design Observer<span class="ai-gradient"> · An explainable lens on design</span></h1>
+<p class="ai-lead">Helps Agents understand what the design looks like now and what the last change affected. Summarize, diff, explain, and root cause—four observation primitives cover every information need Agents have about design state.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">Agent Platform</span>
 <span class="ai-pill">D1</span>
 <span class="ai-pill">Wave 1</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/en/tools/infra/">基础设施总览</a>
+<a class="ai-button primary" href="#doc-body">Read article →</a>
+<a class="ai-button" href="/en/tools/infra/">Infrastructure overview</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -121,24 +123,24 @@
 <article class="ai-doc ai-reveal">
 
 <section id="capabilities">
-<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 
 <h3 id="cap-summarize" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-summarize">#</a> 1. Summarize</h3>
-<p>对任意 snapshot 生成结构化摘要。包括 cell/net 统计、关键路径延迟分布、拥塞热点坐标、Power分布热区、Clock树深度与 skew。Agent 无需解析原始数据库即可快速获取设计的高层概览。摘要输出为结构化 JSON，可直接喂入 LLM context 或作为 Model Router 的输入特征。</p>
+<p>Generate structured summaries for any snapshot: cell/net statistics, critical-path delay distribution, congestion hotspot coordinates, power heatmaps, clock-tree depth and skew. Agents get a high-level design overview without parsing the raw database. Summary output is structured JSON for LLM context or Model Router input features.</p>
 
 <h3 id="cap-diff" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-diff">#</a> 2. Diff</h3>
-<p>比较两个 snapshot 的结构化差异。输出三类变化集：哪些 cells 变了（位置、尺寸、类型）、哪些 nets 重布了（拓扑变化、层变化）、timing 如何变化（关键路径的 slack delta、新增违例、消失违例）。Diff 结果可直接传给 Agent Planner 作为 "what changed" 信号。</p>
+<p>Compare structured differences between two snapshots. Output three change sets: which cells changed (position, size, type), which nets were rerouted (topology, layer), and how timing changed (critical-path slack delta, new and resolved violations). Diff results feed Agent Planner as a what-changed signal.</p>
 
 <h3 id="cap-explain" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-explain">#</a> 3. Explain</h3>
-<p>解释某次变更的因果链。例如：为什么 resize 这个 cell 导致那条 path 变慢？Observer 追踪电容变化 → 驱动能力 → 过渡时间 → 单元延迟的因果链条，输出可读的因果步骤。每一步附带量化数据——不只是"变慢了"，而是"+42ps，因为 fanout cap 从 0.08pF 增到 0.15pF"。</p>
+<p>Explain the causal chain of a change. For example: why did resizing this cell slow that path? Observer traces capacitance change → drive strength → transition time → cell delay, outputting readable causal steps. Each step includes quantitative data—not just slower, but +42ps because fanout cap rose from 0.08pF to 0.15pF.</p>
 
 <h3 id="cap-root-cause" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-root-cause">#</a> 4. Root Cause</h3>
-<p>从违例追溯到根因。输入一个 DRC violation 或 timing violation，Observer 回答三个问题：哪个改动引入的（改动追溯）、哪个 Agent proposal 导致的（决策追溯）、有哪些可能的修复路径（修复建议）。链路：violation → diff → change → candidate → agent intention。</p>
+<p>Trace violations to root cause. Given a DRC or timing violation, Observer answers: which change introduced it, which Agent proposal caused it, and possible fix paths. Chain: violation → diff → change → candidate → agent intention.</p>
 </section>
 
 <section id="agent-api">
-<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
-<p>Observer 提供四项原语的统一调用接口，Agent 通过一个 observe_type 参数切换不同的观察模式。</p>
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent invocation</h2>
+<p>Observer exposes a unified API for all four primitives; Agents switch modes via the observe_type parameter.</p>
 
 <div class="ai-tabs">
 <div class="ai-tab active" data-tab="python">Python</div>
@@ -214,7 +216,7 @@
 </div>
 
 <div class="ai-panel" data-panel="tcl" style="display:none">
-<h3>Tcl 命令行</h3>
+<h3>Tcl CLI</h3>
 <div class="ai-code-panel">
 <pre><span class="c1"># Summarize design state</span>
 <span class="nv">observer</span> observe -design snap_b -type summarize
@@ -235,38 +237,38 @@
 </section>
 
 <section id="io-contract">
-<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> Input/output contract</h2>
 
 <h3>ObserveRequest</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>目标设计快照引用</td></tr>
-<tr><td><code>observe_type</code></td><td>"summarize" | "diff" | "explain" | "root_cause"</td><td>是</td><td>观察原语类型</td></tr>
-<tr><td><code>reference_ref</code></td><td>string</td><td>diff 时必需</td><td>基准快照引用——用于 diff 的对比基准</td></tr>
-<tr><td><code>violation_ref</code></td><td>string</td><td>root_cause 时必需</td><td>违例引用标识</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>Target design snapshot reference</td></tr>
+<tr><td><code>observe_type</code></td><td>"summarize" | "diff" | "explain" | "root_cause"</td><td>Yes</td><td>Observation primitive type</td></tr>
+<tr><td><code>reference_ref</code></td><td>string</td><td>Required for diff</td><td>Reference snapshot—for diff comparison baseline</td></tr>
+<tr><td><code>violation_ref</code></td><td>string</td><td>Required for root_cause</td><td>Violation reference identifier</td></tr>
 </tbody>
 </table>
 
 <h3>ObserveResult</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>summary</code></td><td>DesignSummary | null</td><td>summarize 模式的结构化摘要</td></tr>
-<tr><td><code>diff</code></td><td>DesignDiff | null</td><td>diff 模式的结构化差异（cell_changes, net_changes, timing_delta）</td></tr>
-<tr><td><code>explanation</code></td><td>CausalChain | null</td><td>explain 模式的因果链——每步附量化数据</td></tr>
-<tr><td><code>root_cause</code></td><td>RootCauseAnalysis | null</td><td>root_cause 模式：introducing_change, agent_proposal, fix_suggestions</td></tr>
+<tr><td><code>summary</code></td><td>DesignSummary | null</td><td>Structured summary from summarize mode</td></tr>
+<tr><td><code>diff</code></td><td>DesignDiff | null</td><td>Structured diff from diff mode (cell_changes, net_changes, timing_delta)</td></tr>
+<tr><td><code>explanation</code></td><td>CausalChain | null</td><td>Causal chain from explain mode—quantitative data at each step</td></tr>
+<tr><td><code>root_cause</code></td><td>RootCauseAnalysis | null</td><td>Root-cause mode: introducing_change, agent_proposal, fix_suggestions</td></tr>
 </tbody>
 </table>
 </section>
 
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
-<h3>相关基础设施</h3>
-<p>Design Observer 依赖 iDB (10) 读取设计快照、依赖 Model Router (45) 在需要模型辅助判断时路由、依赖 Experience Memory (56) 存储观察结果供未来回溯、依赖 Data Oracle (47) 提供金标对比。</p>
+<h3>Related infrastructure</h3>
+<p>Design Observer depends on iDB (10) to read design snapshots, Model Router (45) for model-assisted judgment, Experience Memory (56) to store observations for later recall, and Data Oracle (47) for gold-label comparison.</p>
 <div class="ai-actions">
 <a class="ai-button" href="/en/tools/ieda-platform/">iDB (10)</a>
 <a class="ai-button" href="/en/tools/infra/router.html">Model Router (45)</a>
@@ -280,24 +282,24 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#core-capabilities">核心能力</a>
+<h2>On this page</h2>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
 <a class="level-3" href="#cap-summarize">Summarize</a>
 <a class="level-3" href="#cap-diff">Diff</a>
 <a class="level-3" href="#cap-explain">Explain</a>
 <a class="level-3" href="#cap-root-cause">Root Cause</a>
-<a class="level-2" href="#agent-call">Agent 调用方式</a>
-<a class="level-2" href="#io-schema">输入/输出契约</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<a class="level-2" href="#agent-call">Agent calling patterns</a>
+<a class="level-2" href="#io-schema">Input / output contract</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>每一项观察原语都是 Agent 理解设计的眼睛</h2>
-<p>从 summarize 到 root cause——Observer 让 Agent 对设计状态有完整的感知能力。</p>
+<h2>Every observation primitive is an eye for Agent design understanding</h2>
+<p>From summarize to root cause—Observer gives Agents full situational awareness of design state.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/infra/">基础设施总览 →</a>
+<a class="ai-button primary" href="/en/tools/infra/">Infrastructure overview →</a>
 <a class="ai-button" href="/en/tools/infra/router.html">Model Router →</a>
 </div>
 </div></div></section>

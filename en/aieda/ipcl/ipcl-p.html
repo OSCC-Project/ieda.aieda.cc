@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -90,7 +92,7 @@
 <nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/aieda/">aieda</a><span>/</span><a href="/en/aieda/ipcl/">ipcl</a><span>/</span><span>ipcl p</span></nav>
 <span class="ai-eyebrow">AIEDA · DOC</span>
 <h1>iPCL-P</h1>
-<p class="ai-lead">生成 / 预测头：在统一预训练框架下探索版图生成与补全。</p>
+<p class="ai-lead">Generation/prediction head: explore layout generation and completion under a unified pre-training framework.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="#doc-body">Read docs →</a>
 <a class="ai-button" href="/en/tools/">Toolchain</a>
@@ -112,13 +114,13 @@
 <div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>2</strong><span>Pages here</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>Open flow</span></div><div class="ai-metric"><strong>AI</strong><span>Exportable state</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
 </div></section>
 <section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>In this section</h2><a class="" href="/en/aieda/ipcl/ipcl-m.html">iPCL-M</a><a class="active" href="/en/aieda/ipcl/ipcl-p.html">iPCL-P</a><a class="" href="/en/aieda/ipcl/ipcl-r.html">iPCL-R</a></aside><div class="ai-doc-main"><div class="ai-doc-layout no-toc"><article class="ai-doc ai-reveal">
-<h2>产品定位</h2>
-<p>生成 / 预测头：在统一预训练框架下探索版图生成与补全。</p>
-<p>iPCL 是 iEDA.ai 在版图预训练上的产品化方向：同一骨干、多任务头，连接 <a href="/aieda/dataset/">Dataset</a> 与物理实现工具链。详情见研究矩阵中的 iPCL 相关论文卡片。</p>
+<h2>Product positioning</h2>
+<p>Generation/prediction head: explore layout generation and completion under a unified pre-training framework.</p>
+<p>iPCL is iEDA.ai's layout pre-training product direction: one backbone, multiple task heads, linking <a href="/en/aieda/dataset/">Dataset</a> and the physical implementation toolchain. See iPCL paper cards in the research matrix.</p>
 <ul>
-<li><a href="/aieda/ipcl/">iPCL 总览</a></li>
-<li><a href="/research/papers/items/c30.html">C30 iPCL 论文卡片</a></li>
-<li><a href="/research/papers/items/c32.html">C32 iPCL-M 论文卡片</a></li>
+<li><a href="/aieda/ipcl/">iPCL overview</a></li>
+<li><a href="/research/papers/items/c30.html">C30 iPCL paper card</a></li>
+<li><a href="/research/papers/items/c32.html">C32 iPCL-M paper card</a></li>
 </ul>
 </article></div></div></div></section>
 <section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>Nearby pages</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./ipcl-m.html"><span class="ai-pill">PAGE</span><h3>iPCL-M</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal" href="./ipcl-r.html"><span class="ai-pill">PAGE</span><h3>iPCL-R</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a></div></div></section>
@@ -133,9 +135,9 @@
 </main>
 <footer class="ai-footer"><div class="ai-wrap">
 <div class="ai-footer-grid">
-<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
 </div>
-<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
 </div></footer>
 <script defer="" src="/assets/ai-site.js"></script>
 </body>

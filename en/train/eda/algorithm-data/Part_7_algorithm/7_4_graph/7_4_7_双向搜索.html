@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-
-<html data-theme="dark" lang="en-US">
+<!DOCTYPE html> <html data-theme="dark" lang="en-US">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
-<title>7.4.7 双向搜索 | iEDA Academy</title>
+<title>7.4.7 Bidirectional search | iEDA Academy</title>
 <meta content="The basic idea of ​​two-way simultaneous search is to start wide search or deep search from the starting point and end point on the state diagram at the same time. If it is found that the two ends of the search meet, it can be considered that a feasible solution has been obtained." name="description"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <link href="/assets/academy-site.css" rel="stylesheet"/>
@@ -48,84 +46,24 @@
 </div>
 <div class="ac-nav-actions">
 <a class="ac-lang" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_7_双向搜索.html">中文</a>
+<button type="button" class="ac-theme-btn" data-theme-toggle aria-label="Toggle theme">☼</button>
 <a class="ac-back" href="/en/">iEDA.ai</a>
 <button type="button" class="ac-menu-btn" data-ac-menu aria-expanded="false" aria-label="Open menu">☰</button>
 </div>
 </div>
 </nav>
-<main class="ai-main" id="main"><section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/train/">Academy</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/algorithm-data/">算法与数据结构</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/">7 · 算法</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><span>/</span><span>4 7 双向搜索</span></nav><span class="ai-eyebrow">LESSON</span><h1>7.4.7 双向搜索</h1><p class="ai-lead">The basic idea of two-way simultaneous search is to start wide search or deep search from the starting point and end point on the state diagram at the same time. If it is found that the two ends of the search meet, it can be considered that a feasible solution has been obtained.</p><div class="ai-actions"><a class="ai-button primary" href="#doc-body">Read →</a></div></div></section><section id="doc-body"><div class="ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree"><h2>This chapter</h2><div class="group">Sibling chapters</div><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/">1 geometry</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">2 dynamic programing</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/">3 math</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><div class="group">Lessons</div><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">Chapter overview</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_10_Floyd算法求多源最短路.html">Floyd算法求多源最短路</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html">7.4.11 强连通分量和Kosaraju算法</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_12_最小费用流.html">7.4.12 最小费用流</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_1_图基础.html">7.4.1 图论基础</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_2_搜索回溯.html">7.4.2 搜索回溯</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_3_DFS算法与BFS算法.html">DFS算法</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_4_上下界网络流.html">7.4.4 上下界网络</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_5_二分图最大权匹配.html">7.4.5 二分图最大权匹配</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html">二分图的最大匹配</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_7_双向搜索.html">7.4.7 双向搜索</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html">哈密顿回路和哈密顿路径</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_9_图染色与匈牙利算法.html">图染色与匈牙利算法</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc"><h2 id="双向同时搜索" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#双向同时搜索">#</a> Two-way simultaneous search</h2><p>The basic idea of two-way simultaneous search is to start wide search or deep search from the starting point and end point on the state diagram at the same time. If it is found that the two ends of the search meet, it can be considered that a feasible solution has been obtained.</p><p>Steps for two-way wide search:</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">Add the start node and target node to the queue q
+<main class="ai-main" id="main"><section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/train/">Academy</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/algorithm-data/">Algorithms & data structures</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/">7 · Algorithms</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><span>/</span><span>4 7 Two-way search</span></nav><span class="ai-eyebrow">LESSON</span><h1>7.4.7 Bidirectional search</h1><p class="ai-lead">The basic idea of two-way simultaneous search is to start wide search or deep search from the starting point and end point on the state diagram at the same time. If it is found that the two ends of the search meet, it can be considered that a feasible solution has been obtained.</p><div class="ai-actions"><a class="ai-button primary" href="#doc-body">Read →</a></div></div></section><section id="doc-body"><div class="ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree"><h2>This chapter</h2><div class="group">Sibling chapters</div><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/">1 geometry</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">2 dynamic programing</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/">3 math</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><div class="group">Lessons</div><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">Chapter overview</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_10_Floyd算法求多源最短路.html">Floyd multi-source shortest paths</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html">7.4.11 SCCs and Kosaraju</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_12_最小费用流.html">7.4.12 Min-cost flow</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_1_图基础.html">7.4.1 Graph theory basics</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_2_搜索回溯.html">7.4.2 Search & backtracking</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_3_DFS算法与BFS算法.html">DFS</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_4_上下界网络流.html">7.4.4 Networks with lower/upper bounds</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_5_二分图最大权匹配.html">7.4.5 Maximum-weight bipartite matching</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html">Maximum bipartite matching</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_7_双向搜索.html">7.4.7 Bidirectional search</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html">Hamiltonian cycles and paths</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_9_图染色与匈牙利算法.html">Graph coloring & Hungarian algorithm</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc"><h2 id="双向同时搜索" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#双向同时搜索">#</a> Two-way simultaneous search</h2><p>The basic idea of two-way simultaneous search is to start wide search or deep search from the starting point and end point on the state diagram at the same time. If it is found that the two ends of the search meet, it can be considered that a feasible solution has been obtained.</p><p>Steps for two-way wide search:</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">Add the start node and target node to the queue q
 Mark the starting node as 1
 Mark the target node as 2
 while (queue q is not empty)
-{
-  Expand new s nodes from q.front()
-  
-  If the newly expanded node has been marked by other numbers
-    Then it means that the two ends of the search collide
-    Then the cycle ends
-  
-  If the new s nodes are extended from the starting node
-    Then mark these s nodes as 1 and put them into the queue q
-    
-  If the new s nodes are extended from the target node
-    Then mark these s nodes as 2 and put them into the queue q
+{ Expand new s nodes from q.front() If the newly expanded node has been marked by other numbers Then it means that the two ends of the search collide Then the cycle ends If the new s nodes are extended from the starting node Then mark these s nodes as 1 and put them into the queue q If the new s nodes are extended from the target node Then mark these s nodes as 2 and put them into the queue q
 }</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h2 id="meet-in-the-middle" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#meet-in-the-middle">#</a> Meet in the middle</h2><p>The Meet in the middle algorithm has no official translation. Common translations are "half search", "two-way search" or "meet in the middle". It is suitable for situations where the input data is small, but not small enough to directly use brute force search.</p><p>The main idea is to divide the entire search process into two halves, search separately, and finally merge the results of the two halves.</p><p>The complexity of brute force search is often exponential, but by switching to the meet in the middle algorithm, the complexity index can be halved, that is, the complexity is reduced from O(a^b) to O(a^(b/2)).</p><p>There are n lights, each light is connected to several lights, and there is a switch on each light. If the switch on a light is pressed, the switch state of this light and all the lights connected to it will change. All lights are turned off at the beginning. You need to turn all lights on and find the minimum number of times to press the switch.<br/> ​<br/> ​ If this question uses DFS to find the status of the light switch, the time complexity is O(2^{n}), which obviously times out. However, if we use meet in middle, the time complexity can be optimized to O(n2^{n/2}). Meet in middle means that we first find half of the states, that is, find the states that can be reached by using only switches numbered 1 to mid, and then find the states that can be reached by using only the other half of switches. If the lights on the first half and the second half are complementary, combining the two sections gives you a solution that turns on all the lights. In specific implementation, the state of the first half and the minimum number of switch presses to reach each state can be stored in the map. When searching for the second half, every time a solution is found, it is merged with the complementary first solution to update the answer.</p><div class="language-C++ line-numbers-mode" data-ext="C++"><pre class="language-C++">#include &lt;algorithm&gt;
 #include &lt;cstdio&gt;
 #include &lt;iostream&gt;
-#include &lt;map&gt;
-
-using namespace std;
-
-int n, m, ans = 0x7fffffff;
+#include &lt;map&gt; using namespace std; int n, m, ans = 0x7fffffff;
 map&lt;long long, int&gt; f;
-long long a[40];
-
-int main() {
-  cin &gt;&gt; n &gt;&gt; m;
-  a[0] = 1;
-  for (int i = 1; i &lt; n; ++i) a[i] = a[i - 1] * 2; //Preprocessing
-
-  for (int i = 1; i &lt;= m; ++i) { //Process the input side conditions
-    int u, v;
-    cin &gt;&gt; u &gt;&gt; v;
-    --u;
-    --v;
-    a[u] |= ((long long)1 &lt;&lt; v);
-    a[v] |= ((long long)1 &lt;&lt; u);
-  }
-
-  for (int i = 0; i &lt; (1 &lt;&lt; (n / 2)); ++i) { //Search for the first half
-    long long t = 0;
-    int cnt = 0;
-    for (int j = 0; j &lt; n / 2; ++j) {
-      if ((i &gt;&gt; j) &amp; 1) {
-        t ^= a[j];
-        ++cnt;
-      }
-    }
-    if (!f.count(t))
-      f[t] = cnt;
-    else
-      f[t] = min(f[t], cnt);
-  }
-
-  for (int i = 0; i &lt; (1 &lt;&lt; (n - n / 2)); ++i) { //Search for the second half
-    long long t = 0;
-    int cnt = 0;
-    for (int j = 0; j &lt; (n - n / 2); ++j) {
-      if ((i &gt;&gt; j) &amp; 1) {
-        t ^= a[n / 2 + j];
-        ++cnt;
-      }
-    }
-    if (f.count((((long long)1 &lt;&lt; n) - 1) ^ t))
-      ans = min(ans, cnt + f[(((long long)1 &lt;&lt; n) - 1) ^ t]);
-  }
-
-  cout &lt;&lt; ans;
-
-  return 0;
-}</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-2" href="#双向同时搜索">双向同时搜索</a><a class="level-2" href="#meet-in-the-middle">Meet in the middle</a></aside></div><div class="ac-pager"><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html"><span>Previous</span><strong>二分图的最大匹配</strong></a><a class="next" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html"><span>Next</span><strong>哈密顿回路和哈密顿路径</strong></a></div></div></div></section></main>
+long long a[40]; int main() { cin &gt;&gt; n &gt;&gt; m; a[0] = 1; for (int i = 1; i &lt; n; ++i) a[i] = a[i - 1] * 2; //Preprocessing for (int i = 1; i &lt;= m; ++i) { //Process the input side conditions int u, v; cin &gt;&gt; u &gt;&gt; v; --u; --v; a[u] |= ((long long)1 &lt;&lt; v); a[v] |= ((long long)1 &lt;&lt; u); } for (int i = 0; i &lt; (1 &lt;&lt; (n / 2)); ++i) { //Search for the first half long long t = 0; int cnt = 0; for (int j = 0; j &lt; n / 2; ++j) { if ((i &gt;&gt; j) &amp; 1) { t ^= a[j]; ++cnt; } } if (!f.count(t)) f[t] = cnt; else f[t] = min(f[t], cnt); } for (int i = 0; i &lt; (1 &lt;&lt; (n - n / 2)); ++i) { //Search for the second half long long t = 0; int cnt = 0; for (int j = 0; j &lt; (n - n / 2); ++j) { if ((i &gt;&gt; j) &amp; 1) { t ^= a[n / 2 + j]; ++cnt; } } if (f.count((((long long)1 &lt;&lt; n) - 1) ^ t)) ans = min(ans, cnt + f[(((long long)1 &lt;&lt; n) - 1) ^ t]); } cout &lt;&lt; ans; return 0;
+}</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-2" href="#双向同时搜索">Two-way simultaneous search</a><a class="level-2" href="#meet-in-the-middle">Meet in the middle</a></aside></div><div class="ac-pager"><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html"><span>Previous</span><strong>Maximum bipartite matching</strong></a><a class="next" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html"><span>Next</span><strong>Hamiltonian cycles and paths</strong></a></div></div></div></section></main>
 <footer class="ac-footer">
 <div class="ac-footer-inner">
 <div>
@@ -141,7 +79,5 @@ int main() {
 </div>
 </footer>
 <script defer src="/assets/academy-site.js"></script>
-<script defer src="/assets/ai-site.js"></script>
-<script defer src="/assets/academy-site.js"></script>
-</body>
+<script defer src="/assets/ai-site.js"></script> </body>
 </html>

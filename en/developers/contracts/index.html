@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>工具 Contract spec | iEDA.ai</title>
-<meta content="Contract spec——typed API 契约：request/result schema、proposal/delta/certificate、工具能力声明与语义版本控制。" name="description"/>
+<title>Tool contract spec | iEDA.ai</title>
+<meta content="Contract spec—typed API contracts: request/result schema, proposal/delta/certificate, tool capability declarations, and semantic versioning." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,65 +89,65 @@
 <main class="ai-main" id="main">
 <section class="ai-doc-hero-lite"><div class="ai-wrap">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>Contract spec</span></nav>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>Contract spec</span></nav>
 <h1>Contract spec · Typed API contracts</h1>
-<p class="ai-lead">Agent 与工具的约定——每个 request/result 都有类型化 schema、每个 proposal/delta/certificate 都有形式化定义。契约是 Agent 安全调用工具的基础。</p>
+<p class="ai-lead">The agreement between Agents and tools—every request/result has a typed schema; every proposal/delta/certificate has a formal definition. Contracts are the foundation for safe Agent tool invocation.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="#request">Request Schema ↓</a>
 <a class="ai-button" href="#result">Result Schema</a>
-<a class="ai-button" href="#versioning">版本控制</a>
+<a class="ai-button" href="#versioning">Versioning</a>
 </div>
 </div>
 </div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-doc-layout"><div class="ai-wrap">
 <aside class="ai-toc">
-<h4>目录</h4>
+<h4>Contents</h4>
 <ul>
 <li><a href="#request">Request Schema</a></li>
 <li><a href="#result">Result Schema</a></li>
 <li><a href="#proposal">Proposal / Delta / Certificate</a></li>
-<li><a href="#capability">工具能力声明</a></li>
-<li><a href="#versioning">Contract 版本控制</a></li>
+<li><a href="#capability">Tool capability declarations</a></li>
+<li><a href="#versioning">Contract versioning</a></li>
 </ul>
 </aside>
 <article class="ai-doc">
 <h2 id="request">Request Schema</h2>
-<p>所有工具调用的标准 request 字段。每个工具可以在此基础上扩展自己的特有参数。</p>
+<p>Standard request fields for all tool calls. Each tool extends with its own parameters.</p>
 <pre><code>ToolRequest {
-  design_ref: DesignRef        <span class="c">// 设计引用: "design_name@tech_lib"</span>
-  intent_ref?: IntentRef       <span class="c">// 意图引用——Agent 想解决什么问题</span>
-  scenario_ref?: ScenarioRef   <span class="c">// 场景引用——当前处于流程的哪一步</span>
-  effort?: str                 <span class="c">// 计算投入: "quick" | "standard" | "exhaustive"</span>
-  budget?: CostBudget          <span class="c">// 成本预算约束</span>
-  snap_ref?: SnapshotRef       <span class="c">// 目标快照——默认使用 main head</span>
-  dirty_hint?: DirtySetRef     <span class="c">// DirtySet 引用——增量计算的 dirty region</span>
+  design_ref: DesignRef        <span class="c">// Design reference: "design_name@tech_lib"</span>
+  intent_ref?: IntentRef       <span class="c">// Intent reference—problem the Agent solves</span>
+  scenario_ref?: ScenarioRef   <span class="c">// Scenario reference—current flow stage</span>
+  effort?: str                 <span class="c">// Compute effort: "quick" | "standard" | "exhaustive"</span>
+  budget?: CostBudget          <span class="c">// Cost budget constraint</span>
+  snap_ref?: SnapshotRef       <span class="c">// Target snapshot—defaults to main head</span>
+  dirty_hint?: DirtySetRef     <span class="c">// DirtySet reference—dirty region for incremental compute</span>
 }
 
 <span class="c">// Extended example: iPL.place request</span>
 PlaceRequest extends ToolRequest {
-  congestion_weight?: f64      <span class="c">// 拥塞Opt权重 (0.0~1.0)</span>
-  timing_weight?: f64          <span class="c">// TimingOpt权重 (0.0~1.0)</span>
-  density_target?: f64         <span class="c">// 目标密度 (0.0~1.0)</span>
-  max_iterations?: int         <span class="c">// 最大迭代次数</span>
+  congestion_weight?: f64      <span class="c">// Congestion optimization weight (0.0~1.0)</span>
+  timing_weight?: f64          <span class="c">// Timing optimization weight (0.0~1.0)</span>
+  density_target?: f64         <span class="c">// Target density (0.0~1.0)</span>
+  max_iterations?: int         <span class="c">// Maximum iterations</span>
 }</code></pre>
 <h2 id="result">Result Schema</h2>
-<p>所有工具调用的标准 result 字段。确保 Agent 收到结构化的、可比较的返回值。</p>
+<p>Standard result fields for all tool calls. Ensures Agents receive structured, comparable returns.</p>
 <pre><code>ToolResult {
-  value: Any                    <span class="c">// 工具的具体返回值</span>
-  uncertainty?: f64             <span class="c">// 结果的不确定性 (0.0~1.0), 0 = deterministic</span>
-  coverage?: f64                <span class="c">// 验证覆盖率 (0.0~1.0)</span>
-  provenance?: Provenance       <span class="c">// 结果来源追踪</span>
-  warnings?: []str              <span class="c">// 非致命警告</span>
-  elapsed_ms: int               <span class="c">// 工具执行耗时 (毫秒)</span>
+  value: Any                    <span class="c">// Tool-specific return value</span>
+  uncertainty?: f64             <span class="c">// Result uncertainty (0.0~1.0), 0 = deterministic</span>
+  coverage?: f64                <span class="c">// Verification coverage (0.0~1.0)</span>
+  provenance?: Provenance       <span class="c">// Result provenance</span>
+  warnings?: []str              <span class="c">// Non-fatal warnings</span>
+  elapsed_ms: int               <span class="c">// Tool execution time (ms)</span>
 }
 
 Provenance {
-  tool_name: str               <span class="c">// 生成此结果的工具名</span>
-  tool_version: str            <span class="c">// 工具版本号</span>
-  input_snap: SnapshotRef      <span class="c">// 输入快照</span>
-  input_params_hash: str       <span class="c">// 输入参数的哈希 (用于缓存比对)</span>
-  computed_at: Timestamp       <span class="c">// 计算时间戳</span>
+  tool_name: str               <span class="c">// Tool that produced this result</span>
+  tool_version: str            <span class="c">// Tool version</span>
+  input_snap: SnapshotRef      <span class="c">// Input snapshot</span>
+  input_params_hash: str       <span class="c">// Input parameter hash (for cache comparison)</span>
+  computed_at: Timestamp       <span class="c">// Computation timestamp</span>
 }
 
 <span class="c">// Extended example: iSTA.analyze result</span>
@@ -153,23 +155,23 @@ STAResult extends ToolResult {
   value: TimingReport {
     wns: f64                   <span class="c">// Worst Negative Slack (ns)</span>
     tns: f64                   <span class="c">// Total Negative Slack (ns)</span>
-    critical_paths: []Path     <span class="c">// 关键路径列表</span>
-    clock_domains: {}ClockSummary <span class="c">// 各Clock域的Timing摘要</span>
+    critical_paths: []Path     <span class="c">// Critical path list</span>
+    clock_domains: {}ClockSummary <span class="c">// Timing summary per clock domain</span>
   }
-  uncertainty: 0.15            <span class="c">// 15% 不确定性（STA 模型估算）</span>
-  coverage: 0.98               <span class="c">// 98% 的Timing路径已覆盖</span>
+  uncertainty: 0.15            <span class="c">// 15% uncertainty (STA model estimate)</span>
+  coverage: 0.98               <span class="c">// 98% of timing paths covered</span>
 }</code></pre>
 <h2 id="proposal">Proposal / Delta / Certificate</h2>
-<p>Agent 提案、设计变更与验证证书的核心类型定义。</p>
+<p>Core types for Agent proposals, design changes, and verification certificates.</p>
 <h3>Proposal</h3>
 <pre><code>Proposal {
-  id: str                      <span class="c">// 提案唯一标识</span>
-  intent_ref: IntentRef        <span class="c">// 意图——Agent 想达成的Opt目标</span>
-  expected_delta: DesignDelta  <span class="c">// 预期的设计变更</span>
-  expected_metrics: {}MetricGoal <span class="c">// 预期的指标变更, e.g. {"hpwl": "-5%"}</span>
-  rationale?: str              <span class="c">// Agent 的决策理由（自然语言）</span>
-  parent_snap: SnapshotRef     <span class="c">// 基于哪个快照生成的提案</span>
-  confidence?: f64             <span class="c">// Agent 对此提案的信心 (0.0~1.0)</span>
+  id: str                      <span class="c">// Unique proposal ID</span>
+  intent_ref: IntentRef        <span class="c">// Intent—optimization goal the Agent targets</span>
+  expected_delta: DesignDelta  <span class="c">// Expected design change</span>
+  expected_metrics: {}MetricGoal <span class="c">// Expected metric change, e.g. {"hpwl": "-5%"}</span>
+  rationale?: str              <span class="c">// Agent decision rationale (natural language)</span>
+  parent_snap: SnapshotRef     <span class="c">// Snapshot this proposal is based on</span>
+  confidence?: f64             <span class="c">// Agent confidence in this proposal (0.0~1.0)</span>
 }</code></pre>
 <h3>DesignDelta</h3>
 <pre><code>DesignDelta {
@@ -185,42 +187,42 @@ STAResult extends ToolResult {
   summary: DeltaSummary {
     cells_affected: int
     nets_affected: int
-    area_delta: f64           <span class="c">// 总面积变化 (um^2)</span>
+    area_delta: f64           <span class="c">// Total area change (um^2)</span>
   }
 }</code></pre>
 <h3>Certificate</h3>
 <pre><code>Certificate {
-  id: str                      <span class="c">// 证书唯一标识</span>
-  proposal_id: str             <span class="c">// 被验证的提案</span>
-  gate_result: GateJudgment    <span class="c">// 门禁判定结果</span>
-  pareto_position: ParetoRank  <span class="c">// Pareto 前沿位置</span>
-  regret: f64                  <span class="c">// 相对最优候选的 regret</span>
-  signed_by: str               <span class="c">// 签发者: "Evaluation/v0.2.0"</span>
+  id: str                      <span class="c">// Unique certificate ID</span>
+  proposal_id: str             <span class="c">// Verified proposal</span>
+  gate_result: GateJudgment    <span class="c">// Gate judgment result</span>
+  pareto_position: ParetoRank  <span class="c">// Pareto frontier position</span>
+  regret: f64                  <span class="c">// Regret vs best candidate</span>
+  signed_by: str               <span class="c">// Issuer: "Evaluation/v0.2.0"</span>
   signed_at: Timestamp
 }</code></pre>
-<h2 id="capability">工具能力声明</h2>
-<p>每个工具必须声明自己的能力范围——Agent 在Pick tools之前就能判断该工具是否适合当前场景。</p>
+<h2 id="capability">Tool capability declarations</h2>
+<p>Every tool must declare its capabilities—Agents can judge fit before picking tools.</p>
 <pre><code>ToolCapability {
-  tool_name: str               <span class="c">// 工具名称, e.g. "iPL.place"</span>
-  version: str                 <span class="c">// 工具版本</span>
-  supported_scenarios: []str   <span class="c">// 支持的场景: ["placement", "floorplan", ...]</span>
-  fidelity_levels: []str       <span class="c">// 精度等级: ["quick", "standard", "exhaustive"]</span>
-  input_constraints: {         <span class="c">// 输入约束</span>
+  tool_name: str               <span class="c">// Tool name, e.g. "iPL.place"</span>
+  version: str                 <span class="c">// Tool version</span>
+  supported_scenarios: []str   <span class="c">// Supported scenarios: ["placement", "floorplan", ...]</span>
+  fidelity_levels: []str       <span class="c">// Fidelity levels: ["quick", "standard", "exhaustive"]</span>
+  input_constraints: {         <span class="c">// Input constraints</span>
     requires_snapshot: bool
     requires_dirty_set: bool
-    max_design_cells?: int     <span class="c">// 支持的最大 cell 数</span>
-    supported_techs?: []str    <span class="c">// 支持的工艺库, null = 全部</span>
+    max_design_cells?: int     <span class="c">// Maximum supported cell count</span>
+    supported_techs?: []str    <span class="c">// Supported tech libs, null = all</span>
   }
-  output_schema: Schema        <span class="c">// 输出的 JSON Schema</span>
-  known_limitations: []str     <span class="c">// 已知限制（自然语言）</span>
-  performance_profile: {       <span class="c">// 性能画像</span>
+  output_schema: Schema        <span class="c">// Output JSON Schema</span>
+  known_limitations: []str     <span class="c">// Known limitations (natural language)</span>
+  performance_profile: {       <span class="c">// Performance profile</span>
     typical_latency_ms: int
     peak_memory_mb: int
     scaling: str               <span class="c">// "linear" | "nlogn" | "quadratic"</span>
   }
 }</code></pre>
-<h2 id="versioning">Contract 版本控制</h2>
-<p>工具契约遵循语义版本控制——Agent 可以根据版本号判断契约的兼容性。</p>
+<h2 id="versioning">Contract versioning</h2>
+<p>Tool contracts follow semantic versioning—Agents judge compatibility from version numbers.</p>
 <pre><code><span class="c"># Semantic versioning for tool contracts: MAJOR.MINOR.PATCH</span>
 
 <span class="c"># MAJOR (X.0.0): Breaking changes</span>
@@ -254,8 +256,8 @@ client.connect()  <span class="c"># Fails if platform cannot satisfy requirement
 </div></section>
 <section class="ai-cta"><div class="ai-wrap">
 <div class="ai-cta-box ai-reveal">
-<h2>契约已定义——实现你的第一个 Contract 兼容工具</h2>
-<p>查看 API reference了解如何通过三种协议调用这些契约化的工具。</p>
+<h2>Contracts defined—implement your first contract-compatible tool</h2>
+<p>See API reference for invoking these contract-based tools via all three protocols.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/developers/api/">API reference →</a>
 <a class="ai-button" href="/en/developers/sdk/">SDK guide</a>

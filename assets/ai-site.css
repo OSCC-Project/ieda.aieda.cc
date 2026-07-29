@@ -499,7 +499,11 @@ html[data-theme="light"] .ai-terminal { background: #0f172a; }
   padding: 1.35rem;
   border-right: 1px solid var(--ai-line);
   border-bottom: 1px solid var(--ai-line);
+  color: inherit;
+  text-decoration: none;
+  transition: background 180ms ease;
 }
+a.ai-flow-step:hover { background: rgba(167, 139, 250, 0.04); }
 .ai-flow-step:nth-child(4n) { border-right: 0; }
 .ai-flow-step:nth-last-child(-n + 4) { border-bottom: 0; }
 .ai-flow-step small { color: var(--ai-accent); font-family: var(--ai-font-mono); }
@@ -823,6 +827,12 @@ body.is-pointer-ready .ai-spotlight { opacity: 1; }
   grid-template-columns: minmax(0, 1fr) 15.5rem;
   align-items: start;
   padding: 2.4rem 0 4.5rem;
+}
+/* Safety: if a page forgets .ai-wrap, still constrain full-bleed layouts */
+.ai-main > .ai-doc-layout {
+  width: min(var(--ai-max), calc(100% - 2.5rem));
+  max-width: 100%;
+  margin-inline: auto;
 }
 .ai-doc-layout.no-toc { grid-template-columns: minmax(0, 1fr); }
 .ai-toc {

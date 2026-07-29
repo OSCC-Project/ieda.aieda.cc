@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iRT · Route引擎 | iEDA.ai</title>
-<meta content="Global & detailed routing引擎。Agent 可以对 frozen nets 做局部重Route、在不破坏已完成Route的前提下修复局部 DRC——把Route问题从全局灾难降级为局部修复。" name="description"/>
+<title>iRT · routing engine | iEDA.ai</title>
+<meta content="Global and detailed routing engine. Agents can locally re-route frozen nets and fix local DRC violations without disturbing completed routes—downgrading routing problems from chip-wide disasters to local repairs." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,10 +90,10 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iRT</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iRT</span></nav>
 <span class="ai-eyebrow">Route Engine · CURRENT</span>
-<h1>iRT<span class="ai-gradient"> · Route引擎</span></h1>
-<p class="ai-lead">Global & detailed routing引擎。Agent 可以对 frozen nets 做局部重Route、在不破坏已完成Route的前提下修复局部 DRC——把Route问题从全局灾难降级为局部修复。</p>
+<h1>iRT<span class="ai-gradient"> · routing engine</span></h1>
+<p class="ai-lead">Global and detailed routing engine. Agents can locally re-route frozen nets and fix local DRC violations without disturbing completed routes—downgrading routing problems from chip-wide disasters to local repairs.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">Route Engine</span>
 <span class="ai-pill">CURRENT</span>
@@ -100,9 +102,9 @@
 <span class="ai-pill">MCP</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#api-docs">API 文档 &#8595;</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
-<a class="ai-button" href="/en/research/papers/">相关论文</a>
+<a class="ai-button primary" href="#api-docs">API docs &#8595;</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub source &#8599;</a>
+<a class="ai-button" href="/en/research/papers/">Related papers</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -121,30 +123,31 @@
 
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iRT</b> routing</span><span><b>GR</b> global</span><span><b>TA</b> track assign</span><span><b>DR</b> detail</span><span><b>Maze</b> router</span><span><b>A*</b> search</span><span><b>DRC</b> clean</span><span><b>3D</b> grid</span><span><b>iRT</b> routing</span><span><b>GR</b> global</span><span><b>TA</b> track assign</span><span><b>DR</b> detail</span><span><b>Maze</b> router</span><span><b>A*</b> search</span><span><b>DRC</b> clean</span><span><b>3D</b> grid</span></div></div>
 
+<section><div class="ai-wrap">
 <div class="ai-doc-layout" id="api-docs">
 <article class="ai-doc ai-reveal">
 
 <!-- Section 1 -->
 <section id="core-capabilities">
-<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> 核心能力</h2>
+<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> Core capabilities</h2>
 
-<h3 id="cap-global" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-global">#</a> 全局Route (Global Routing)</h3>
-<p>iRT 的全局Route阶段将Route区域划分为 3D 网格 (x, y, layer)，通过迷宫算法 (Maze Routing / A* search) 为每根线网找到拥塞最小、线长可控的粗粒度路径。Agent 调用 <code>iRT.route</code> 时传入 <code>effort="estimate"</code> 可仅做全局Route获得快速拥塞评估；传入 <code>effort="standard"</code> 则走完整的全局Route + 轨道分配 + 详细Route三阶段。全局Route的输出包括每根线网在各网格边上的需求分布，这些数据可直接供 AiEDA Library 导出为拥塞特征向量。</p>
+<h3 id="cap-global" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-global">#</a> Global routing</h3>
+<p>iRT's global routing stage partitions the routing region into a 3D grid (x, y, layer) and uses maze routing (A* search) to find coarse paths with minimal congestion and controlled wirelength for each net. With <code>effort="estimate"</code>, Agents get a fast congestion assessment from global routing only; with <code>effort="standard"</code>, the full global routing + track assignment + detail routing flow runs. Global routing output includes per-net demand on each grid edge—exportable to AiEDA Library as congestion feature vectors.</p>
 
-<h3 id="cap-track" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-track">#</a> 轨道分配 (Track Assignment)</h3>
-<p>轨道分配阶段将全局Route的粗粒度路径映射到具体的制造轨道 (manufacturing tracks) 上，遵守每层的 preferred direction、最小间距等工艺规则。该阶段在保持全局Route拓扑的前提下Opt具体走线位置，为后续详细Route提供高质量初始解。Agent 可通过 <code>frozen_nets</code> 参数锁定已完成Opt的线网，仅对新增或修改的线网做轨道分配。</p>
+<h3 id="cap-track" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-track">#</a> Track assignment</h3>
+<p>Track assignment maps coarse global-routing paths onto manufacturing tracks while respecting per-layer preferred direction, minimum spacing, and other process rules. It optimizes wire positions while preserving global routing topology, providing a high-quality starting point for detail routing. Agents can lock already optimized nets via <code>frozen_nets</code> and run track assignment only on new or modified nets.</p>
 
-<h3 id="cap-detail" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-detail">#</a> 详细Route (Detail Routing)</h3>
-<p>详细Route以轨道分配结果为起点，在制造网格 (manufacturing grid) 上对每根线网做逐段走线。支持多倍宽 (multi-width) 金属线、通孔阵列 (via array)、非默认规则 (NDR) 线宽/间距。Agent 的核心超能力体现在：通过 <code>nets</code> 参数指定需要重Route的线网集合，iRT 仅对这些线网及其直接邻域做局部拆线重布 (rip-up and reroute)，已完成Route且被 <code>frozen_nets</code> 锁定的线网完全不受影响。这意味着 Agent 可以迭代式地修复局部 DRC——每次修复一根或几根线网——而不必每次都从零开始Route整个芯片。</p>
+<h3 id="cap-detail" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-detail">#</a> Detail routing</h3>
+<p>Detail routing starts from track assignment results and routes each net segment-by-segment on the manufacturing grid. It supports multi-width metal wires, via arrays, and non-default rule (NDR) width/spacing. The core Agent capability: via the <code>nets</code> parameter, iRT rip-up and reroutes only those nets and their immediate neighborhoods; completed routes locked by <code>frozen_nets</code> remain untouched. Agents can iteratively fix local DRC—one or a few nets at a time—without rerouting the entire chip from scratch.</p>
 
-<h3 id="cap-partial" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-partial">#</a> 局部重Route (Partial Rip-up &amp; Reroute)</h3>
-<p>结合 <code>nets</code> 和 <code>frozen_nets</code> 参数，Agent 实现精确的局部重Route：指定需要修复的线网列表、锁定其他所有线网，iRT 在新的约束边界内做迷宫搜索。操作完成后，<code>drc_count</code> 返回仍存在的 DRC 数量、<code>failed_nets</code> 返回无法完成Route的线网列表。Agent 可利用这些信息决定下一步动作——尝试不同的 net ordering、调整Route参数、或请求人工介入。</p>
+<h3 id="cap-partial" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-partial">#</a> Partial rip-up and reroute</h3>
+<p>Combining <code>nets</code> and <code>frozen_nets</code>, Agents get precise local re-route: specify nets to fix, lock all others, and iRT runs maze search within the new constraint boundary. After completion, <code>drc_count</code> reports remaining DRC violations and <code>failed_nets</code> lists nets that could not be routed. Agents use this to decide next steps—try different net ordering, adjust routing parameters, or escalate for human review.</p>
 </section>
 
 <!-- Section 2 -->
 <section id="agent-api">
-<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
-<p>iRT 提供三种等价的调用协议。</p>
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent calling patterns</h2>
+<p>iRT exposes three equivalent calling protocols.</p>
 
 <div class="ai-tabs">
 <div class="ai-tab active" data-tab="python">Python</div>
@@ -223,7 +226,7 @@
 </div>
 
 <div class="ai-panel" data-panel="tcl" style="display:none">
-<h3>Tcl 命令行</h3>
+<h3>Tcl CLI</h3>
 <div class="ai-code-panel">
 <pre><span class="c1"># Full routing flow</span>
 <span class="nv">iRT</span><span class="o">::</span>route -design snap_7f3a -effort standard
@@ -248,94 +251,94 @@
 
 <!-- Section 3 -->
 <section id="io-contract">
-<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> Input / output contract</h2>
 
 <h3>Request Schema — <code>iRT.route</code></h3>
 <table>
-<thead><tr><th>参数</th><th>类型</th><th>必需</th><th>默认值</th><th>说明</th></tr></thead>
+<thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>—</td><td>设计快照引用，包含Place后单元坐标、线网列表、工艺信息</td></tr>
-<tr><td><code>effort</code></td><td>"estimate" | "standard" | "in-design"</td><td>是</td><td>—</td><td>estimate: 仅全局Route估算拥塞；standard: 完整三阶段；in-design: 局部重Route</td></tr>
-<tr><td><code>nets</code></td><td>string[]</td><td>否</td><td>[] (全部)</td><td>需要Route的线网列表（用于局部重Route）</td></tr>
-<tr><td><code>frozen_nets</code></td><td>string[]</td><td>否</td><td>[]</td><td>冻结线网列表——这些线网的Route结果不会被修改</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>—</td><td>Design snapshot reference with post-placement cell coordinates, netlist, and process data</td></tr>
+<tr><td><code>effort</code></td><td>"estimate" | "standard" | "in-design"</td><td>Yes</td><td>—</td><td>estimate: global routing congestion only; standard: full three-stage flow; in-design: partial re-route</td></tr>
+<tr><td><code>nets</code></td><td>string[]</td><td>No</td><td>[] (all)</td><td>Nets to route (for partial re-route)</td></tr>
+<tr><td><code>frozen_nets</code></td><td>string[]</td><td>No</td><td>[]</td><td>Frozen net list—these nets' routing results will not be modified</td></tr>
 </tbody>
 </table>
 
 <h3>Result Schema</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>completed_nets</code></td><td>int</td><td>成功完成Route的线网数量</td></tr>
-<tr><td><code>failed_nets</code></td><td>int</td><td>无法完成Route的线网数量</td></tr>
-<tr><td><code>drc_count</code></td><td>int</td><td>残留的 DRC 违例数量</td></tr>
-<tr><td><code>wirelength</code></td><td>float</td><td>总线长 (所有完成线网的总走线长度)</td></tr>
-<tr><td><code>design_ref</code></td><td>string</td><td>新设计快照引用 (含Route结果)</td></tr>
-<tr><td><code>via_count</code></td><td>int</td><td>通孔总数量</td></tr>
+<tr><td><code>completed_nets</code></td><td>int</td><td>Number of successfully routed nets</td></tr>
+<tr><td><code>failed_nets</code></td><td>int</td><td>Number of nets that could not be routed</td></tr>
+<tr><td><code>drc_count</code></td><td>int</td><td>Remaining DRC violation count</td></tr>
+<tr><td><code>wirelength</code></td><td>float</td><td>Total wirelength (sum of all completed nets)</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>New design snapshot reference (includes routing results)</td></tr>
+<tr><td><code>via_count</code></td><td>int</td><td>Total via count</td></tr>
 </tbody>
 </table>
 </section>
 
 <!-- Section 4 -->
 <section id="flow-position">
-<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> 在流程中的位置</h2>
+<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> Role in the flow</h2>
 
 <pre class="ai-code-panel">RTL
  &#8595;
  iMap (Synth)
  &#8595;
- iFP (Floorplan规划)
+ iFP (floorplanning)
  &#8595;
- iPDN (Power网络)
+ iPDN (power grid)
  &#8595;
  iPL (Place)
  &#8595;
  iCTS (Clock tree synthesis)
  &#8595;
- iTO (TimingOpt)
+ iTO (timing optimization)
  &#8595;
 &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;
  &#8595;
-&#9670; iRT (Route引擎)      &#8592; 上游输出：Place后 DEF + Clock树 + TimingOpt后的Netlist
- │                         &#8594; 输入：LEF/DEF、工艺规则、RC 工艺文件
- │  [全局Route]              &#8592;&#8594; iSTA (Route前Timing估算)
- │  [轨道分配]
- │  [详细Route]              &#8592;&#8594; iDRC (实时 DRC 检查)
- │                         &#8592;&#8594; iRCX (寄生参数Extract, 供 iSTA Signoff)
+&#9670; iRT (routing engine)      ← upstream: post-placement DEF + clock tree + timing-optimized netlist
+ │                         → input: LEF/DEF, design rules, RC tech files
+ │  [global routing]              ↔ iSTA (pre-route timing estimation)
+ │  [track assignment]
+ │  [detail routing]              ↔ iDRC (live DRC check)
+ │                         ↔ iRCX (parasitic extraction for iSTA signoff)
  &#8595;
 &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;
  &#8595;
  iDRC (Design rule check)
  &#8595;
- iLVS (版图与原理图一致性)
+ iLVS (layout vs. schematic)
  &#8595;
  GDSII
 </pre>
 
 <div class="ai-inline-facts">
-<div class="ai-child-card"><strong>上游依赖</strong><span>iPL (Place)、iCTS (Clock树)、iTO (TimingOpt) — 需要单元坐标、Clock走线、Opt后的Netlist</span></div>
-<div class="ai-child-card"><strong>下游消费者</strong><span>iSTA (Route后带 parasitics 的SignoffTiming分析)、iDRC (Design rule check)、iRCX (寄生参数Extract)</span></div>
-<div class="ai-child-card"><strong>并发交互</strong><span>详细Route阶段与 iDRC 紧密交互——每完成一根线网Route即做 DRC 检查，DRC clean 后才写入 iDB</span></div>
+<div class="ai-child-card"><strong>Upstream dependencies</strong><span>iPL (placement), iCTS (clock tree), iTO (timing optimization)—cell coordinates, clock routes, and optimized netlist required</span></div>
+<div class="ai-child-card"><strong>Downstream consumers</strong><span>iSTA (post-route signoff timing with parasitics), iDRC (design rule check), iRCX (parasitic extraction)</span></div>
+<div class="ai-child-card"><strong>Concurrent interaction</strong><span>Detail routing interacts tightly with iDRC—each net is DRC-checked before writing to iDB; only DRC-clean routes are committed</span></div>
 </div>
 </section>
 
 <!-- Section 5 -->
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
-<h3>相关论文</h3>
-<p>iRT 的全局Route基于改进迷宫算法与多级拥塞Opt策略，详细Route采用迭代拆线重布与 DRC-aware 代价函数。</p>
+<h3>Related papers</h3>
+<p>iRT global routing uses an improved maze algorithm with multi-level congestion optimization; detail routing uses iterative rip-up and reroute with DRC-aware cost functions.</p>
 <a class="ai-button" href="/en/research/papers/">Paper matrix &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>Benchmark 结果</h3>
-<p>在 ISPD/ICCAD Route benchmark 上的完成率、线长、通孔数、运行时间对比数据。</p>
-<a class="ai-button" href="/en/research/bench/">Benchmark 榜单 &#8594;</a>
+<h3>Benchmark results</h3>
+<p>Completion rate, wirelength, via count, and runtime comparisons on ISPD/ICCAD routing benchmarks.</p>
+<a class="ai-button" href="/en/research/bench/">Benchmark leaderboard &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>相关工具</h3>
-<p>iDRC (Design rule check)、iSTA (Route后TimingSignoff)、iRCX (寄生参数Extract)。</p>
+<h3>Related tools</h3>
+<p>iDRC (design rule check), iSTA (post-route timing signoff), and iRCX (parasitic extraction).</p>
 <div class="ai-actions">
 <a class="ai-button" href="/en/tools/eda/idrc.html">iDRC</a>
 <a class="ai-button" href="/en/tools/eda/ista.html">iSTA</a>
@@ -343,8 +346,8 @@
 </div>
 </div>
 <div class="ai-child-card">
-<h3>GitHub 源码</h3>
-<p>iRT 完全开源 (GPL-3.0)，源码位于 iEDA 主仓库。包含全局Route器、轨道分配器、详细Route器、DRC 引擎。</p>
+<h3>GitHub source</h3>
+<p>iRT is fully open source (GPL-3.0) in the main iEDA repository, including global router, track assigner, detail router, and DRC engine.</p>
 <a class="ai-button primary" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub &#8599;</a>
 </div>
 </div>
@@ -353,25 +356,26 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#capabilities">核心能力</a>
-<a class="level-3" href="#cap-global">全局Route</a>
-<a class="level-3" href="#cap-track">轨道分配</a>
-<a class="level-3" href="#cap-detail">详细Route</a>
-<a class="level-3" href="#cap-partial">局部重Route</a>
-<a class="level-2" href="#agent-call">Agent 调用方式</a>
-<a class="level-2" href="#io-schema">输入/输出契约</a>
-<a class="level-2" href="#in-flow">在流程中的位置</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<h2>On this page</h2>
+<a class="level-2" href="#capabilities">Core capabilities</a>
+<a class="level-3" href="#cap-global">Global routing</a>
+<a class="level-3" href="#cap-track">Track assignment</a>
+<a class="level-3" href="#cap-detail">Detail routing</a>
+<a class="level-3" href="#cap-partial">Partial rip-up and reroute</a>
+<a class="level-2" href="#agent-call">Agent calling patterns</a>
+<a class="level-2" href="#io-schema">Input / output contract</a>
+<a class="level-2" href="#in-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
+</div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>Route结果即时可验证</h2>
-<p>iRT 完成后，设计状态自动附带Route几何数据——iDRC 可立即做增量 DRC 检查，iSTA 可用 iRCX Extract的 parasitics 做SignoffTiming分析。</p>
+<h2>Routing results, instantly verifiable</h2>
+<p>After iRT completes, design state includes routing geometry—iDRC can run incremental DRC immediately, and iSTA can use iRCX-extracted parasitics for signoff timing analysis.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/eda/idrc.html">下一步：iDRC Design rule check &#8594;</a>
-<a class="ai-button" href="/en/tools/eda/">全部 EDA tools</a>
+<a class="ai-button primary" href="/en/tools/eda/idrc.html">Next: iDRC design rule check &#8594;</a>
+<a class="ai-button" href="/en/tools/eda/">All EDA tools</a>
 <a class="ai-button" href="/en/aieda/">AiEDA intelligence layer</a>
 </div>
 </div></div></section>

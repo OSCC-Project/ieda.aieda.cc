@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>External Tool Bridge · 外部工具桥接 | iEDA.ai</title>
-<meta content="为每个商业/开源外部工具提供独立的进程沙箱、协议化结果解析、版本探测与 license 管理。让 Agent 安全地调用非 iEDA 原生的工具。" name="description"/>
+<title>External Tool Bridge · External tool bridge | iEDA.ai</title>
+<meta content="Independent process sandboxes, protocol result parsing, version detection, and license management per commercial/open-source external tool. Lets Agents safely invoke non-iEDA-native tools." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,12 +90,12 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">横向服务</a><span>/</span>External Tool Bridge</nav>
-<h1>External Tool Bridge · 安全的外部工具接入</h1>
-<p class="ai-lead">为每个商业/开源外部工具提供独立的进程沙箱、协议化结果解析、版本探测与 license 管理。让 Agent 安全地调用非 iEDA 原生的工具。</p>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">Agent services</a><span>/</span>External Tool Bridge</nav>
+<h1>External Tool Bridge · Secure external tool integration</h1>
+<p class="ai-lead">Independent process sandboxes, protocol result parsing, version detection, and license management per commercial/open-source external tool. Lets Agents safely invoke non-iEDA-native tools.</p>
 <div class="ai-doc-meta">
 <span>Agent Service · D0/DRAFT · Wave 0</span>
-<span class="ai-maturity-badge">规划中 · D0</span>
+<span class="ai-maturity-badge">Planned · D0</span>
 <span>iEDA.ai L4</span>
 </div>
 </div>
@@ -112,24 +114,24 @@
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
 
-<h2 id="core">核心能力</h2>
+<h2 id="core">Core capabilities</h2>
 
 <h3 id="sandbox">1. Process Sandbox</h3>
-<p>每个外部工具运行在独立进程沙箱中，具备资源限制（CPU 核心数、内存上限、磁盘 IO 配额、运行时间上限）。沙箱间完全隔离，一个工具的崩溃不影响其他工具或 iEDA 主进程。支持容器化（Docker/Podman）和原生 cgroups 两种模式。</p>
+<p>Each external tool runs in an isolated sandbox with resource limits (CPU cores, memory, disk I/O, runtime). Sandboxes are fully isolated—one crash does not affect others or the iEDA main process. Supports containerized (Docker/Podman) and native cgroups modes.</p>
 
 <h3 id="protocol">2. Protocol Adapter</h3>
-<p>标准化不同外部工具的输入/输出格式。每个 adapter 定义 <code>input_schema</code>（工具接受的参数与文件格式）和 <code>output_schema</code>（工具输出的结构化表示）。Adapter 负责将 iEDA 内部数据（iDB）转换为外部工具所需格式，以及将外部工具输出解析回 iEDA 内部表示。</p>
+<p>Standardize external tool I/O. Each adapter defines <code>input_schema</code> and <code>output_schema</code>. Adapters convert iDB data to external tool formats and parse outputs back to iEDA representation.</p>
 
 <h3 id="version">3. Version Detection</h3>
-<p>自动探测外部工具版本与 capability。启动时查询工具的 <code>--version</code> 输出并解析为结构化版本号。维护 capability registry：某个功能在哪个版本引入、哪些参数在哪个版本废弃。Agent 调用前自动检查版本兼容性。</p>
+<p>Auto-detect external tool version and capabilities. Parse <code>--version</code> at startup. Maintain capability registry: feature introduction and parameter deprecation by version. Pre-call version compatibility checks.</p>
 
 <h3 id="license">4. License Management</h3>
-<p>商业工具的 license 池化、租约与抢占。Agent 调用商业工具前需获取 license lease（带超时的租约）。支持优先级队列：高优先级任务可抢占低优先级 lease（需安全退出）。License 使用情况持续监控并记录审计日志。</p>
+<p>License pooling, lease, and preemption for commercial tools. Agents acquire timed license leases before invocation. Priority queue allows high-priority preemption with safe exit. Continuous license monitoring and audit logging.</p>
 
 <h3 id="parsing">5. Result Parsing</h3>
-<p>结构化解析外部工具的报告和日志。将工具原始输出（text/log/XML/JSON）解析为统一的<code>ToolResult</code> 对象，包含：<code>status</code>（success/warning/error）、<code>violations</code>（结构化违规列表）、<code>metrics</code>（数值化的度量指标）、<code>raw_log</code>（原始日志备份）。</p>
+<p>Structured parsing of external tool reports and logs into unified <code>ToolResult</code>: <code>status</code>, <code>violations</code>, <code>metrics</code>, <code>raw_log</code>.</p>
 
-<h2 id="invocation">Agent 调用方式</h2>
+<h2 id="invocation">Agent calling patterns</h2>
 
 <div class="ai-tabs">
 <button class="ai-tab active" data-tab="py">Python</button>
@@ -142,7 +144,7 @@
 
 bridge = ExternalToolBridge()
 
-# 注册外部工具 adapter
+# Register external tool adapter
 bridge.register(
     name="magic",
     binary="/usr/local/bin/magic",
@@ -153,17 +155,17 @@ bridge.register(
     )
 )
 
-# 版本探测
+# Version detection
 version = bridge.detect_version("magic")
 # version: {major: 8, minor: 3, patch: 463, capabilities: [...]}
 
-# License 获取（商业工具）
+# Acquire license (commercial tools)
 lease = bridge.acquire_license(
     tool="genus", feature="Innovus_Impl_System", timeout_sec=7200
 )
 # lease: {id: "lease-42", expires: "2025-07-30T14:00:00", priority: "normal"}
 
-# 安全调用外部工具
+# Invoke external tool safely
 result = bridge.call(
     tool="magic",
     args=["drc", "check", "-design", "top"],
@@ -176,12 +178,12 @@ result = bridge.call(
 #   metrics: {total_drc: 12, elapsed_sec: 45.3}
 # }
 
-# 释放 license
+# Release license
 bridge.release_license(lease.id)</code></pre>
 </div>
 
 <div class="ai-panel" id="panel-mcp" hidden>
-<pre><code>// MCP 协议：Agent 通过 Bridge 调用外部工具
+<pre><code>// MCP: Agent invokes external tool via Bridge
 {
   "method": "tools/call",
   "params": {
@@ -206,7 +208,7 @@ bridge.release_license(lease.id)</code></pre>
 </div>
 
 <div class="ai-panel" id="panel-tcl" hidden>
-<pre><code># Tcl 接口：外部工具桥接
+<pre><code># Tcl: external tool bridge
 ieda::bridge register -name magic -bin /usr/local/bin/magic
 
 ieda::bridge version magic
@@ -219,41 +221,41 @@ ieda::bridge license acquire -tool genus -feature Innovus_Impl_System
 # lease-42 acquired, expires 2025-07-30T14:00:00</code></pre>
 </div>
 
-<h2 id="contract">输入/输出契约</h2>
+<h2 id="contract">Input / output contract</h2>
 
 <table>
-<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>tool</code></td><td>str</td><td>已注册的外部工具名称</td></tr>
-<tr><td>输入</td><td><code>args</code></td><td>list[str]</td><td>工具命令行参数</td></tr>
-<tr><td>输入</td><td><code>sandbox</code></td><td>SandboxConfig</td><td>资源限制与隔离配置</td></tr>
-<tr><td>输入</td><td><code>input_files</code></td><td>dict[str, bytes]</td><td>传递给工具的输入文件映射</td></tr>
-<tr><td>输入</td><td><code>license_feature</code></td><td>str</td><td>需要的 license feature 名称</td></tr>
-<tr><td>输出</td><td><code>result</code></td><td>ToolResult</td><td>结构化工具执行结果</td></tr>
-<tr><td>输出</td><td><code>output_files</code></td><td>dict[str, bytes]</td><td>工具产生的输出文件</td></tr>
-<tr><td>输出</td><td><code>sandbox_stats</code></td><td>dict</td><td>沙箱资源使用统计</td></tr>
+<tr><td>Input</td><td><code>tool</code></td><td>str</td><td>Registered external tool name</td></tr>
+<tr><td>Input</td><td><code>args</code></td><td>list[str]</td><td>Tool CLI arguments</td></tr>
+<tr><td>Input</td><td><code>sandbox</code></td><td>SandboxConfig</td><td>Resource limits and isolation config</td></tr>
+<tr><td>Input</td><td><code>input_files</code></td><td>dict[str, bytes]</td><td>Input file map for the tool</td></tr>
+<tr><td>Input</td><td><code>license_feature</code></td><td>str</td><td>Required license feature name</td></tr>
+<tr><td>Output</td><td><code>result</code></td><td>ToolResult</td><td>Structured tool execution result</td></tr>
+<tr><td>Output</td><td><code>output_files</code></td><td>dict[str, bytes]</td><td>Output files produced by the tool</td></tr>
+<tr><td>Output</td><td><code>sandbox_stats</code></td><td>dict</td><td>Sandbox resource usage statistics</td></tr>
 </tbody>
 </table>
 
-<h2 id="related">相关资源</h2>
+<h2 id="related">Related resources</h2>
 <div class="ai-child-grid">
-<a class="ai-child-card" href="/en/tools/services/"><strong>Interface</strong><span>工具间接口与协议</span></a>
-<a class="ai-child-card" href="/en/tools/ieda-platform/"><strong>Platform</strong><span>统一平台与基础设施</span></a>
-<a class="ai-child-card" href="/en/tools/services/tech.html"><strong>Technology Knowledge</strong><span>PDK 语义与工艺能力</span></a>
+<a class="ai-child-card" href="/en/tools/services/"><strong>Interface</strong><span>Inter-tool interfaces & protocols</span></a>
+<a class="ai-child-card" href="/en/tools/ieda-platform/"><strong>Platform</strong><span>Unified platform & infrastructure</span></a>
+<a class="ai-child-card" href="/en/tools/services/tech.html"><strong>Technology Knowledge</strong><span>PDK semantics & process capabilities</span></a>
 </div>
 
 </article>
 <aside class="ai-toc ai-reveal">
-<h2>目录</h2>
-<a href="#core">核心能力</a>
+<h2>Contents</h2>
+<a href="#core">Core capabilities</a>
 <a class="level-3" href="#sandbox">Process Sandbox</a>
 <a class="level-3" href="#protocol">Protocol Adapter</a>
 <a class="level-3" href="#version">Version Detection</a>
 <a class="level-3" href="#license">License Management</a>
 <a class="level-3" href="#parsing">Result Parsing</a>
-<a href="#invocation">Agent 调用方式</a>
-<a href="#contract">输入/输出契约</a>
-<a href="#related">相关资源</a>
+<a href="#invocation">Agent calling patterns</a>
+<a href="#contract">Input / output contract</a>
+<a href="#related">Related resources</a>
 </aside>
 </div>
 </div></section>

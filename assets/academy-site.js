@@ -1,6 +1,40 @@
 (() => {
+  const root = document.documentElement;
   const menuBtn = document.querySelector("[data-ac-menu]");
   const links = document.querySelector(".ac-nav-links");
+  const themeButtons = [...document.querySelectorAll("[data-theme-toggle]")];
+
+  const applyTheme = (theme) => {
+    root.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === "dark" ? "#060b10" : "#f8fafc";
+    themeButtons.forEach((btn) => {
+      btn.textContent = theme === "dark" ? "☼" : "☾";
+      btn.setAttribute(
+        "aria-label",
+        theme === "dark" ? "切换到亮色模式" : "切换到暗色模式",
+      );
+      btn.title = theme === "dark" ? "亮色模式" : "暗色模式";
+    });
+  };
+
+  // Prefer shared product-site preference; fall back to system preference.
+  const savedTheme = localStorage.getItem("ieda-ai-theme");
+  const preferredTheme =
+    savedTheme ||
+    (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  applyTheme(preferredTheme);
+
+  themeButtons.forEach((btn) => {
+    if (btn.dataset.acThemeBound === "1") return;
+    btn.dataset.acThemeBound = "1";
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("ieda-ai-theme", next);
+      applyTheme(next);
+    });
+  });
 
   menuBtn?.addEventListener("click", () => {
     const open = links?.classList.toggle("open") ?? false;

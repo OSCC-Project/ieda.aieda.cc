@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iLVS · 版图与原理图一致性检查 | iEDA.ai</title>
-<meta content="iLVS 是 iEDA Signoff引擎中的 LVS 外部适配器，对扁平数字设计做版图-原理图一致性比较。Agent 提交 netlist + layout，获得 pass/fail + 不匹配报告。" name="description"/>
+<title>iLVS · Layout vs. schematic | iEDA.ai</title>
+<meta content="iLVS is iEDA's LVS external adapter for flat digital designs—layout-to-schematic comparison. Agents submit netlist + layout and get pass/fail plus mismatch reports." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,19 +89,19 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ilvs</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ilvs</span></nav>
 <span class="ai-eyebrow">Signoff Engine · ADAPTER-FIRST</span>
-<h1>iLVS · 版图与原理图一致性检查</h1>
-<p class="ai-lead">LVS 外部适配器，对扁平数字设计做版图-原理图一致性比较。Agent 提交 netlist + layout，获得 pass/fail + 不匹配报告。当前通过外部工具适配，自研内核在规划中。</p>
+<h1>iLVS · Layout vs. schematic</h1>
+<p class="ai-lead">LVS external adapter for flat digital layout-to-schematic comparison. Agents submit netlist + layout and get pass/fail plus mismatch reports. Currently via external tool adapter; in-house kernel planned.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">查看Details →</a>
+<a class="ai-button primary" href="#doc-body">View details →</a>
 <a class="ai-button" href="/en/tools/eda/">EDA tools</a>
 </div>
-<div class="ai-doc-meta"><span>D4 · Wave 4</span><span>ADAPTER-FIRST</span><span>Signoff</span><span>自研内核规划中</span></div>
+<div class="ai-doc-meta"><span>D4 · Wave 4</span><span>ADAPTER-FIRST</span><span>Signoff</span><span>In-house kernel planned</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
 <div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ilvs</span></div>
-<pre><span class="c"># LVS 外部适配器</span>
+<pre><span class="c"># LVS external adapter</span>
 <span class="p">$ agent call iLVS.compare</span>
 <span class="ok">[lvs  ] netlist vs layout      ok</span>
 <span class="ok">[match] 98.7% devices matched   ok</span>
@@ -110,15 +112,15 @@
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
-<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 <ul>
-<li><strong>版图-Netlist对比</strong>：从版图Extract器件与连接关系，与参考Netlist做逐器件、逐网络比对。</li>
-<li><strong>扁平数字设计Opt</strong>：针对无层次扁平设计做快速 LVS，适合大规模数字 SoC。</li>
-<li><strong>不匹配定位</strong>：输出器件级（missing/extra/size-mismatch）和网络级（short/open）不匹配报告。</li>
-<li><strong>多格式输入</strong>：通过适配层支持 GDS/DEF 版图与 Verilog/SPICE Netlist输入。</li>
-<li><strong>Agent 就绪</strong>：提供 Python API，Agent 可自动提交比较任务并获取结构化结果。</li>
+<li><strong>Layout–netlist comparison</strong>: Extract devices and connectivity from layout; compare against reference netlist device-by-device and net-by-net.</li>
+<li><strong>Flat digital optimization</strong>: Fast LVS for flat designs, suited to large digital SoCs.</li>
+<li><strong>Mismatch localization</strong>: Device-level (missing/extra/size-mismatch) and net-level (short/open) mismatch reports.</li>
+<li><strong>Multi-format input</strong>: Adapter supports GDS/DEF layout and Verilog/SPICE netlist inputs.</li>
+<li><strong>Agent-ready</strong>: Python API for automated compare tasks and structured results.</li>
 </ul>
-<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<h2 id="agent-calling-patterns" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-calling-patterns">#</a> Agent calling patterns</h2>
 <div class="ai-tabs">
 <button class="ai-tab active">Python</button>
 <button class="ai-tab">Tcl</button>
@@ -130,52 +132,51 @@
 
 # result.passed        → bool
 # result.mismatches    → list[Mismatch]
-# result.summary       → dict (device_count, net_count, match_rate)
-</code></pre>
-<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+# result.summary       → dict (device_count, net_count, match_rate)</code></pre>
+<h2 id="input-output-contract" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#input-output-contract">#</a> Input / output contract</h2>
 <table>
-<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>design_ref</code></td><td>str</td><td>版图快照引用（GDS/DEF 已加载至 iDB）</td></tr>
-<tr><td>输入</td><td><code>netlist_ref</code></td><td>str</td><td>参考Netlist快照引用（Verilog/SPICE）</td></tr>
-<tr><td>输入</td><td><code>options</code></td><td>dict (可选)</td><td>容差、忽略网络、器件映射规则等</td></tr>
-<tr><td>输出</td><td><code>passed</code></td><td>bool</td><td>整体 LVS 是否通过</td></tr>
-<tr><td>输出</td><td><code>mismatches</code></td><td>list</td><td>逐条不匹配详情（器件/网络级，含坐标）</td></tr>
-<tr><td>输出</td><td><code>summary</code></td><td>dict</td><td>统计摘要：器件数、网络数、匹配率</td></tr>
+<tr><td>Input</td><td><code>design_ref</code></td><td>str</td><td>Layout snapshot (GDS/DEF loaded in iDB)</td></tr>
+<tr><td>Input</td><td><code>netlist_ref</code></td><td>str</td><td>Reference netlist snapshot (Verilog/SPICE)</td></tr>
+<tr><td>Input</td><td><code>options</code></td><td>dict (optional)</td><td>Tolerance, ignored nets, device mapping rules, etc.</td></tr>
+<tr><td>Output</td><td><code>passed</code></td><td>bool</td><td>Overall LVS pass/fail</td></tr>
+<tr><td>Output</td><td><code>mismatches</code></td><td>list</td><td>Per-mismatch details (device/net level, with coordinates)</td></tr>
+<tr><td>Output</td><td><code>summary</code></td><td>dict</td><td>Summary: device count, net count, match rate</td></tr>
 </tbody>
 </table>
-<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<h2 id="role-in-the-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#role-in-the-flow">#</a> Role in the flow</h2>
 <div class="ai-flow">
 <div class="ai-flow-step"><small>01 Synth</small><h3>iMap</h3><p>Logic synthesis & tech mapping</p></div>
-<div class="ai-flow-step"><small>02 物理设计</small><h3>iFP · iPL · iCTS · iRT</h3><p>PlaceRoute全流程</p></div>
-<div class="ai-flow-step"><small>03 TimingSignoff</small><h3>iSTA · iTO</h3><p>Static timing analysis与Opt</p></div>
-<div class="ai-flow-step"><small>04 物理Signoff</small><h3>iDRC · iLVS</h3><p>Design rule check与 LVS</p></div>
+<div class="ai-flow-step"><small>02 Physical design</small><h3>iFP · iPL · iCTS · iRT</h3><p>Full place & route flow</p></div>
+<div class="ai-flow-step"><small>03 Timing signoff</small><h3>iSTA · iTO</h3><p>Static timing analysis & optimization</p></div>
+<div class="ai-flow-step"><small>04 Physical signoff</small><h3>iDRC · iLVS</h3><p>Design rule check & LVS</p></div>
 </div>
-<p>iLVS 位于物理Signoff阶段，在Route完成后对版图与参考Netlist做一致性验证。与 iDRC 并列构成Signoff双支柱。</p>
-<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<p>iLVS runs in physical signoff after routing, verifying layout against the reference netlist. Together with iDRC it forms the signoff twin pillars.</p>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 <ul>
-<li><a href="/en/tools/ieda-tools/idrc.html">iDRC — Design rule check</a>：物理Signoff的另一半，检查版图是否符合工艺规则。</li>
-<li><a href="/en/tools/eda/iformal.html">iFormal — 形式验证</a>：逻辑等价性检查，与 LVS 互补。</li>
-<li><a href="/en/tools/eda/">EDA tools总览</a>：22 款点工具能力地图。</li>
-<li><a href="/en/tools/ieda-platform/">iEDA Platform</a>：Unified DB iDB 是 LVS 比较的基础。</li>
+<li><a href="/en/tools/ieda-tools/idrc.html">iDRC — Design rule check</a>: The other half of physical signoff—layout vs. process rules.</li>
+<li><a href="/en/tools/eda/iformal.html">iFormal — Formal verification</a>: Logic equivalence; complements LVS.</li>
+<li><a href="/en/tools/eda/">EDA tools overview</a>: Map of all 22 point tools.</li>
+<li><a href="/en/tools/ieda-platform/">iEDA Platform</a>: Unified iDB is the foundation for LVS comparison.</li>
 </ul>
 </article>
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<h2>Keep building with open intermediate state</h2>
+<p>Every page links back to executable tools and AI-ready design data.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/tools/eda/">EDA tools →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

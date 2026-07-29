@@ -6,8 +6,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iFP · Floorplan规划 | iEDA.ai</title>
-<meta content="iFP Floorplan规划引擎。Agent 可 inspect 当前Floorplan、validate 约束、生成多组 floorplan candidates。" name="description"/>
+<title>iFP · Floorplanning | iEDA.ai</title>
+<meta content="iFP floorplanning engine. Agents can inspect the current floorplan, validate constraints, and generate multiple floorplan candidates." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -35,7 +35,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -86,15 +88,15 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ifp</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ifp</span></nav>
 <span class="ai-eyebrow">Floorplan Engine · CURRENT</span>
-<h1>iFP · Floorplan规划</h1>
-<p class="ai-lead">Floorplan规划引擎。Agent 可以 inspect 当前Floorplan、validate 约束、生成多组 floorplan candidates——从 Die/Core 定义到 IO 排布和宏单元放置。</p>
+<h1>iFP · Floorplanning</h1>
+<p class="ai-lead">Floorplanning engine. Agents can inspect the current floorplan, validate constraints, and generate multiple floorplan candidates—from die/core definition through IO placement and macro placement.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/en/tools/eda/">工具目录</a>
+<a class="ai-button primary" href="#doc-body">Read article →</a>
+<a class="ai-button" href="/en/tools/eda/">Tool catalog</a>
 </div>
-<div class="ai-doc-meta"><span>开源 EDA</span><span>Agent 可调用</span><span>多候选方案</span><span>GPL-3.0</span></div>
+<div class="ai-doc-meta"><span>Open-source EDA</span><span>Agent-callable</span><span>Multi-candidate</span><span>GPL-3.0</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
 <div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ifp</span></div>
@@ -107,23 +109,23 @@
 </div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
-<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>物理第一步</strong><span>Die/Core 定义</span></div><div class="ai-metric"><strong>Agent</strong><span>可调用</span></div><div class="ai-metric"><strong>多候选</strong><span>自动探索</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>First physical step</strong><span>Die & core definition</span></div><div class="ai-metric"><strong>Agent</strong><span>Callable</span></div><div class="ai-metric"><strong>Multi-candidate</strong><span>Auto exploration</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
 </div></section>
 <section><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
 
-<h2 id="核心能力">核心能力</h2>
+<h2 id="core-capabilities">Core capabilities</h2>
 
-<p>iFP 是物理设计流程的起点，负责将Synth后的门级Netlist映射为芯片的物理框架。它定义 Die 尺寸与 Core 区域、排布 IO Pad 位置、规划宏单元（Macro）的放置区域，并为后续的Power网络构建和标准单元Place提供基础。iFP 的核心是一个<strong>可探索的Floorplan规划引擎</strong>——不是简单的一次性运行，而是允许 Agent 在约束空间内生成多组候选方案并做对比选择。</p>
+<p>iFP is the starting point of the physical design flow: it maps the post-synthesis gate-level netlist onto the chip's physical framework. It defines die size and core region, places IO pads, plans macro placement regions, and sets the foundation for downstream power-network construction and standard-cell placement. At its core, iFP is an <strong>explorable floorplanning engine</strong>—not a one-shot run, but a tool that lets Agents generate multiple candidate solutions within the constraint space and compare them.</p>
 
-<p>Agent 在以下场景中深度使用 iFP：<strong>aspect ratio 搜索</strong>——在给定的面积约束下，尝试从 0.5 到 2.0 的不同长宽比，观察对Route拥塞和Timing的预估影响；<strong>宏单元PlaceOpt</strong>——对 SRAM、PLL、ADC 等硬宏尝试不同的放置角落/边缘位置，分析对标准单元区域连续性和绕线资源的影响；<strong>IO 排布验证</strong>——检查 IO Pad 与 bump/padring 的对齐、Power Pad 的均匀分布、信号 IO 与内部模块的 proximity 关系；<strong>Floorplan约束验证</strong>——检验 die/core 面积、placement blockage、halo 等约束的物理可实现性，在早期发现不可行的 floorplan 并修正。</p>
+<p>Agents use iFP heavily in these scenarios: <strong>aspect ratio search</strong>—under a fixed area budget, try aspect ratios from 0.5 to 2.0 and observe estimated impact on routing congestion and timing; <strong>macro placement optimization</strong>—try different corner/edge positions for hard macros such as SRAM, PLL, and ADC, and analyze effects on standard-cell region continuity and routing resources; <strong>IO placement validation</strong>—check IO pad alignment with bumps/pad rings, uniform distribution of power pads, and proximity between signal IOs and internal blocks; <strong>floorplan constraint validation</strong>—verify physical feasibility of die/core area, placement blockages, halos, and other constraints, catching infeasible floorplans early.</p>
 
-<p>在 AI 辅助场景下，Agent 可以使用 iFP 批量生成 floorplan candidates，然后将每个 candidate 的几何特征（die 面积、core 利用率、宏单元散布度、标准单元区域连通性）Extract为向量，输入学习模型预测最终 QoR（Timing、拥塞、可绕线性），自动筛选出 top-k 最优Floorplan方案。这种"生成→特征Extract→预测→筛选"的工作流可以将 floorplan 探索从数天的人工迭代压缩到数十分钟。</p>
+<p>In AI-assisted flows, Agents can batch-generate floorplan candidates with iFP, extract geometric features from each candidate (die area, core utilization, macro spread, standard-cell region connectivity) as vectors, feed them to learning models to predict final QoR (timing, congestion, routability), and automatically select the top-k floorplans. This generate→extract→predict→filter workflow can compress floorplan exploration from days of manual iteration to tens of minutes.</p>
 
-<p>iFP 的Floorplan算法支持基于序列对（Sequence Pair）和 B*-Tree 的表示方法，结合模拟退火或解析方法进行约束求解。Agent 可以通过调整模拟退火参数（初始温度、冷却速率、迭代次数）、改变 cost function 中各项目标（面积、线长、Timing、拥塞）的权重，来引导 floorplan 生成的方向。结果数据通过 iDB 持久化，所有下游工具（iPDN、iPL）可以直接引用 floorplan_ref 获取Place上下文。</p>
+<p>iFP floorplan algorithms support sequence-pair and B*-tree representations, combined with simulated annealing or analytical solvers for constraint resolution. Agents can steer floorplan generation by tuning simulated-annealing parameters (initial temperature, cooling rate, iteration count) and adjusting cost-function weights for area, wirelength, timing, and congestion. Results persist in iDB; downstream tools (iPDN, iPL) can reference <code>floorplan_ref</code> directly for placement context.</p>
 
-<h2 id="agent-调用方式">Agent 调用方式</h2>
+<h2 id="agent-calling-patterns">Agent calling patterns</h2>
 
 <div class="ai-tabs">
 <div class="ai-tab active">Python</div>
@@ -133,18 +135,18 @@
 
 <div class="ai-panel active">
 <div class="ai-code-panel">
-<pre><code><span class="c"># Agent 调用 iFP 生成Floorplan规划</span>
+<pre><code><span class="c"># Agent calls iFP to generate a floorplan</span>
 <span class="k">from</span> ieda_client <span class="k">import</span> IEDAClient
 
 client = IEDAClient()
 
-<span class="c"># 基础Floorplan —— 固定长宽比和利用率</span>
+<span class="c"># Basic floorplan — fixed aspect ratio and utilization</span>
 result = client.call(<span class="s">"iFP.plan"</span>,
     design_ref=<span class="s">"snap_7f3a"</span>,
     aspect_ratio=<span class="m">1.0</span>,
     utilization=<span class="m">0.7</span>)
 
-<span class="c"># Agent 遍历多个 aspect_ratio 生成 candidates</span>
+<span class="c"># Agent sweeps aspect_ratio to generate candidates</span>
 candidates = []
 <span class="k">for</span> ar <span class="k">in</span> [<span class="m">0.6</span>, <span class="m">0.8</span>, <span class="m">1.0</span>, <span class="m">1.2</span>, <span class="m">1.4</span>]:
     fp = client.call(<span class="s">"iFP.plan"</span>,
@@ -153,7 +155,7 @@ candidates = []
         utilization=<span class="m">0.7</span>)
     candidates.append(fp)
 
-<span class="c"># Agent 根据 die_area 和 core_area 评估候选</span>
+<span class="c"># Agent evaluates candidates by die_area and core_area</span>
 best = <span class="k">min</span>(candidates, key=<span class="k">lambda</span> c: c[<span class="s">'die_area'</span>])
 <span class="k">print</span>(<span class="s">f"Best floorplan: </span>{best[<span class="s">'floorplan_ref'</span>]}<span class="s">"</span>)</code></pre>
 </div>
@@ -174,7 +176,7 @@ best = <span class="k">min</span>(candidates, key=<span class="k">lambda</span> 
 
 <div class="ai-panel">
 <div class="ai-code-panel">
-<pre><code><span class="c"># Tcl 交互式Floorplan规划</span>
+<pre><code><span class="c"># Tcl interactive floorplanning</span>
 iFP::set_design snap_7f3a
 iFP::set_aspect_ratio 1.0
 iFP::set_utilization 0.7
@@ -186,94 +188,94 @@ iFP::export_def -output snap_7f3a.floorplan.def</code></pre>
 </div>
 </div>
 
-<h2 id="输入输出契约">输入 / 输出契约</h2>
+<h2 id="input-output-contract">Input / output contract</h2>
 
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>设计实例标识符（含Synth后Netlist）</td></tr>
-<tr><td><code>aspect_ratio</code></td><td>float</td><td>是</td><td>Die 长宽比（height/width），典型范围 0.5–2.0</td></tr>
-<tr><td><code>utilization</code></td><td>float</td><td>是</td><td>目标利用率，典型范围 0.5–0.85</td></tr>
-<tr><td><code>io_constraints</code></td><td>IOConstraint[]</td><td>否</td><td>IO Pad 位置约束列表（边、间距、分组）</td></tr>
-<tr><td><code>macro_placements</code></td><td>MacroPlacement[]</td><td>否</td><td>宏单元预置位置（fixed/guide 坐标）</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>Design instance ID (includes post-synthesis netlist)</td></tr>
+<tr><td><code>aspect_ratio</code></td><td>float</td><td>Yes</td><td>Die aspect ratio (height/width), typical range 0.5–2.0</td></tr>
+<tr><td><code>utilization</code></td><td>float</td><td>Yes</td><td>Target utilization, typical range 0.5–0.85</td></tr>
+<tr><td><code>io_constraints</code></td><td>IOConstraint[]</td><td>No</td><td>IO pad placement constraints (edge, spacing, grouping)</td></tr>
+<tr><td><code>macro_placements</code></td><td>MacroPlacement[]</td><td>No</td><td>Pre-placed macro coordinates (fixed/guide)</td></tr>
 </tbody>
 </table>
 
 <table style="margin-top:1.5rem">
-<thead><tr><th>返回字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Return field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>floorplan_ref</code></td><td>string</td><td>Floorplan方案在 iDB 中的引用 ID</td></tr>
-<tr><td><code>die_area</code></td><td>float</td><td>Die 总面积（μm²）</td></tr>
-<tr><td><code>core_area</code></td><td>float</td><td>Core 区域面积（μm²）</td></tr>
-<tr><td><code>io_positions</code></td><td>Point[]</td><td>每个 IO Pad 的 (x, y) 坐标列表</td></tr>
-<tr><td><code>macro_positions</code></td><td>Point[]</td><td>每个宏单元的放置坐标列表</td></tr>
-<tr><td><code>utilization</code></td><td>float</td><td>实际达成的利用率</td></tr>
+<tr><td><code>floorplan_ref</code></td><td>string</td><td>Floorplan reference ID in iDB</td></tr>
+<tr><td><code>die_area</code></td><td>float</td><td>Total die area (μm²)</td></tr>
+<tr><td><code>core_area</code></td><td>float</td><td>Core region area (μm²)</td></tr>
+<tr><td><code>io_positions</code></td><td>Point[]</td><td>(x, y) coordinates for each IO pad</td></tr>
+<tr><td><code>macro_positions</code></td><td>Point[]</td><td>Placement coordinates for each macro</td></tr>
+<tr><td><code>utilization</code></td><td>float</td><td>Achieved utilization</td></tr>
 </tbody>
 </table>
 
-<h2 id="在流程中的位置">在流程中的位置</h2>
+<h2 id="role-in-the-flow">Role in the flow</h2>
 
 <pre style="background:var(--ai-surface2);padding:1.5rem;border-radius:12px;font-family:var(--ai-mono);line-height:1.8;overflow-x:auto">
-  iMap / iNO Synth输出 (netlist)
+  iMap / iNO synthesis output (netlist)
         │
         ▼
   ┌─────────────┐
-  │   <b>iFP</b>      │  ← <span style="color:var(--ai-accent)">当前工具：Floorplan规划</span>
+  │   <b>iFP</b>      │  ← <span style="color:var(--ai-accent)">Current tool: Floorplanning</span>
   │  Floorplan   │
   └──────┬──────┘
          │  floorplan_ref
          ▼
   ┌─────────────┐
-  │   iPDN      │  Power地网络构建
+  │   iPDN      │  Power grid construction
   │  Power Grid  │
   └──────┬──────┘
          │
          ▼
   ┌─────────────┐
-  │    iPL      │  标准单元Place（全局/合法化/详细）
+  │    iPL      │  Standard-cell placement (global/legalize/detailed)
   │  Placement   │
   └──────┬──────┘
          │
-    ··· 后续步骤 ···
+    ··· Later steps ···
 </pre>
 
 <div class="ai-inline-facts" style="margin-top:1rem">
-<span><strong>上游：</strong>iMap/iNO（Synth后Netlist）</span>
-<span><strong>下游：</strong>iPDN（Power网络）→ iPL（Place）</span>
-<span><strong>协同：</strong>iNO（Netlist结构影响宏单元分组）</span>
+<span><strong>Upstream:</strong> iMap/iNO (post-synthesis netlist)</span>
+<span><strong>Downstream:</strong> iPDN (power network) → iPL (placement)</span>
+<span><strong>Collaborates with:</strong> iNO (netlist structure affects macro grouping)</span>
 </div>
 
-<h2 id="相关资源">相关资源</h2>
+<h2 id="related-resources">Related resources</h2>
 
 <div class="ai-child-grid">
 <div class="ai-child-card">
-<h4>论文</h4>
+<h4>Paper</h4>
 <p>Chen TC, Chang YW. "Modern Floorplanning Based on B*-Tree and Simulated Annealing." <em>IEEE TCAD</em>, 2006.</p>
-<a class="ai-button" href="#">查看 →</a>
+<a class="ai-button" href="#">View →</a>
 </div>
 <div class="ai-child-card">
-<h4>论文</h4>
+<h4>Paper</h4>
 <p>Murata H, et al. "VLSI Module Placement Based on Rectangle-Packing by the Sequence-Pair." <em>IEEE TCAD</em>, 1996.</p>
-<a class="ai-button" href="#">查看 →</a>
+<a class="ai-button" href="#">View →</a>
 </div>
 <div class="ai-child-card">
-<h4>关联工具</h4>
-<p>iPDN · Power网络 —— 在 floorplan 基础上构建供电网格。</p>
+<h4>Related tool</h4>
+<p>iPDN · Power network — builds the power grid on top of the floorplan.</p>
 <a class="ai-button" href="/en/tools/eda/ipdn.html">iPDN →</a>
 </div>
 <div class="ai-child-card">
-<h4>关联工具</h4>
-<p>iPL · Place —— 在确定的 floorplan 框架内进行标准单元放置。</p>
+<h4>Related tool</h4>
+<p>iPL · Placement — places standard cells within the floorplan framework.</p>
 <a class="ai-button" href="/en/tools/ieda-tools/ipl.html">iPL →</a>
 </div>
 <div class="ai-child-card">
 <h4>GitHub</h4>
-<p>iFP 源代码于 iEDA 主仓库 <code>src/iFP</code> 路径下。</p>
+<p>iFP source lives under <code>src/iFP</code> in the iEDA repository.</p>
 <a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub →</a>
 </div>
 <div class="ai-child-card">
-<h4>关联工具</h4>
-<p>iNO · NetlistOpt —— Synth后Netlist处理，影响 floorplan 中模块粒度。</p>
+<h4>Related tool</h4>
+<p>iNO · Netlist optimization — post-synthesis netlist cleanup; affects module granularity in floorplanning.</p>
 <a class="ai-button" href="/en/tools/eda/ino.html">iNO →</a>
 </div>
 </div>
@@ -282,21 +284,21 @@ iFP::export_def -output snap_7f3a.floorplan.def</code></pre>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>探索最优的芯片物理框架</h2>
-<p>批量生成 floorplan candidates，用预测模型筛选——不在单一Floorplan上反复试错。</p>
+<h2>Explore the optimal physical framework</h2>
+<p>Batch-generate floorplan candidates and filter with predictive models—stop iterating on a single floorplan by trial and error.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/aieda/">AiEDA intelligence layer →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

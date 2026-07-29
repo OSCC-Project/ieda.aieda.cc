@@ -130,15 +130,19 @@ a.ac-drop-toggle {
   cursor: pointer;
 }
 .ac-theme-btn {
-  min-width: 34px;
+  min-width: 36px;
+  height: 34px;
   padding: 0 !important;
-  font-size: 1rem !important;
+  font-size: 1.05rem !important;
   font-weight: 500 !important;
   line-height: 1;
+  border-color: var(--ai-line-strong, rgba(255, 255, 255, 0.18)) !important;
+  background: var(--ai-panel, rgba(15, 23, 42, 0.8)) !important;
 }
 .ac-theme-btn:hover {
-  border-color: var(--ai-line-strong, rgba(255, 255, 255, 0.14));
-  background: rgba(167, 139, 250, 0.08);
+  border-color: var(--ai-accent, #a78bfa) !important;
+  background: rgba(167, 139, 250, 0.12) !important;
+  color: var(--ai-text, #edf2f7);
 }
 .ac-nav-actions a.ac-back {
   background: var(--ai-accent, #a78bfa);
@@ -196,6 +200,27 @@ body.ac-body .ai-doc-meta,
 body.ac-body .ai-flow,
 body.ac-body .ai-track-board {
   display: none !important;
+}
+
+/* Match train/index.html (.ac-hero / .ac-section) spacing on catalog pages */
+body.ac-body .ai-hero {
+  padding-top: 3rem;
+  padding-bottom: 1.5rem;
+}
+body.ac-body .ai-section {
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+}
+body.ac-body .ai-hero.ai-doc-hero-lite,
+body.ac-body .ai-doc-hero-lite.ai-hero {
+  padding-top: 2.25rem;
+  padding-bottom: 1.25rem;
+}
+body.ac-body .ai-doc-hero {
+  padding: 2.5rem 0 1.25rem;
+}
+@media (max-width: 720px) {
+  body.ac-body .ai-hero { padding-top: 2.5rem; }
 }
 
 /* Compact catalog cards → reuse ai-card language */

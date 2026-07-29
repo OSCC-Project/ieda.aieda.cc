@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,22 +89,22 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/aieda/">AiEDA</a><span>/</span><span>ipcl</span></nav>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/aieda/">AiEDA</a><span>/</span><span>ipcl</span></nav>
 <span class="ai-eyebrow">iPCL</span>
-<h1>版图预训练大模型</h1>
-<p class="ai-lead">同一骨干上的表征、生成与指标评估头，把芯片版图变成可迁移的基础模型资产。</p>
-<div class="ai-actions"><a class="ai-button primary" href="/en/research/papers/items/c30.html">iPCL 论文 →</a><a class="ai-button" href="/en/research/papers/items/c32.html">iPCL-M</a></div>
+<h1>Layout pre-training foundation model</h1>
+<p class="ai-lead">Representation, generation, and metric heads on one backbone—turning chip layout into transferable foundation model assets.</p>
+<div class="ai-actions"><a class="ai-button primary" href="/en/research/papers/items/c30.html">iPCL paper →</a><a class="ai-button" href="/en/research/papers/items/c32.html">iPCL-M</a></div>
 </div></div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-section"><div class="ai-wrap">
 <article class="ai-doc ai-reveal">
-<h2>三头产品结构</h2>
-<p>iPCL 将版图学习拆成可组合能力：R 负责通用表示，P 探索生成/补全，M 面向质量度量与优化引导。它们共享预训练骨干，并回链到 Dataset 与物理实现工具。</p>
+<h2>Three-head product structure</h2>
+<p>iPCL splits layout learning into composable capabilities: R for general representation, P for generation/completion, M for quality metrics and optimization guidance. Shared pre-training backbone linked to Dataset and physical tools.</p>
 </article>
 <div class="ai-research-grid ai-reveal" style="margin-top:1.5rem">
-<a class="ai-research-card" href="/en/aieda/ipcl/ipcl-r.html"><div class="cover"><span class="id">R</span></div><div class="body"><h3>iPCL-R</h3><p>表征头：版图通用表示。</p><span class="go">详情 →</span></div></a>
-<a class="ai-research-card" href="/en/aieda/ipcl/ipcl-p.html"><div class="cover"><span class="id">P</span></div><div class="body"><h3>iPCL-P</h3><p>生成/预测头。</p><span class="go">详情 →</span></div></a>
-<a class="ai-research-card" href="/en/aieda/ipcl/ipcl-m.html"><div class="cover"><span class="id">M</span></div><div class="body"><h3>iPCL-M</h3><p>指标评估与优化引导。</p><span class="go">详情 →</span></div></a>
+<a class="ai-research-card" href="/en/aieda/ipcl/ipcl-r.html"><div class="cover"><span class="id">R</span></div><div class="body"><h3>iPCL-R</h3><p>Representation head: general layout representation.</p><span class="go">Details →</span></div></a>
+<a class="ai-research-card" href="/en/aieda/ipcl/ipcl-p.html"><div class="cover"><span class="id">P</span></div><div class="body"><h3>iPCL-P</h3><p>Generation/prediction head.</p><span class="go">Details →</span></div></a>
+<a class="ai-research-card" href="/en/aieda/ipcl/ipcl-m.html"><div class="cover"><span class="id">M</span></div><div class="body"><h3>iPCL-M</h3><p>Metric evaluation and optimization guidance.</p><span class="go">Details →</span></div></a>
 </div>
 </div></section>
 </main>

@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Performance · 可观测性 | iEDA.ai</title>
-<meta content="Performance——让每一次 Agent 调用可度量：延迟追踪、增量成本、瓶颈检测、资源计费、闭环 trace。" name="description"/>
+<title>Performance · Observability | iEDA.ai</title>
+<meta content="Performance—make every Agent call measurable: latency tracing, incremental cost, bottleneck detection, resource billing, closed-loop trace." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,18 +89,18 @@
 <main class="ai-main" id="main">
 <section class="ai-doc-hero-lite"><div class="ai-wrap">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/platform/">Unified base</a><span>/</span><span>Performance</span></nav>
-<h1>Performance · 让每一次 Agent 调用可度量</h1>
-<p class="ai-lead">Agent 调用延迟分解、增量计算 vs 全量重计算的实际成本对比、自动瓶颈检测、精细化资源计费——从 Agent proposal 到硅结果的完整性能链路追踪。</p>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/platform/">Unified base</a><span>/</span><span>Performance</span></nav>
+<h1>Performance · Make every Agent call measurable</h1>
+<p class="ai-lead">Agent call latency breakdown, incremental vs full recomputation cost, auto bottleneck detection, fine-grained resource billing—full performance trace from Agent proposal to silicon.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">OBSERVABILITY</span>
 <span class="ai-pill">P0</span>
 <span class="ai-pill">C++/Python</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#core">核心能力 ↓</a>
-<a class="ai-button" href="#trace">性能追踪</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">源码 ↗</a>
+<a class="ai-button primary" href="#core">Core capabilities ↓</a>
+<a class="ai-button" href="#trace">Performance tracing</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">Source ↗</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -114,38 +116,38 @@
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-doc-layout"><div class="ai-wrap">
 <aside class="ai-toc">
-<h4>目录</h4>
+<h4>Contents</h4>
 <ul>
-<li><a href="#core">核心能力</a></li>
-<li><a href="#trace">性能追踪示例</a></li>
-<li><a href="#related">相关页面</a></li>
+<li><a href="#core">Core capabilities</a></li>
+<li><a href="#trace">Performance tracing example</a></li>
+<li><a href="#related">Related pages</a></li>
 </ul>
 </aside>
 <article class="ai-doc" id="core">
-<h2>核心能力</h2>
+<h2>Core capabilities</h2>
 <div class="ai-child-grid">
 <div class="ai-child-card">
 <h3>Latency Tracking</h3>
-<p>Agent 每次工具调用的端到端延迟分解——schema 验证、沙箱设置、工具执行、结果序列化。每个环节的时间精确到毫秒，让平台团队快速定位性能热点。</p>
+<p>End-to-end latency breakdown per Agent tool call—schema validation, sandbox setup, tool execution, result serialization. Millisecond precision helps platform teams find hotspots.</p>
 </div>
 <div class="ai-child-card">
 <h3>Incremental Cost</h3>
-<p>增量计算 vs 全量重计算的实际成本对比。Agent 的 DirtySet 机制声称只重算被修改的区域——Performance 模块量化验证这一声明的实际收益，给 Agent Developers提供真实的性价比数据。</p>
+<p>Incremental vs full recomputation cost. DirtySet claims to recompute only changed regions—Performance quantifies actual savings for Agent developers.</p>
 </div>
 <div class="ai-child-card">
 <h3>Bottleneck Detection</h3>
-<p>自动识别流程中的性能瓶颈。统计 Agent 调用链中每个工具的平均耗时和方差，当某个工具的延迟显著高于基线时自动告警——让Opt优先级一目了然。</p>
+<p>Auto-identify performance bottlenecks. Track mean latency and variance per tool in the Agent call chain; alert when latency exceeds baseline—optimization priorities become clear.</p>
 </div>
 <div class="ai-child-card">
 <h3>Resource Accounting</h3>
-<p>CPU / 内存 / IO 的精细化计费。每个 Agent 会话消耗了多少计算资源都记录在案——既可以为成本Opt提供依据，也可以为 Agent 之间的资源竞争提供公平调度参考。</p>
+<p>Fine-grained CPU/memory/I/O billing. Every Agent session's resource use is recorded—for cost optimization and fair scheduling among Agents.</p>
 </div>
 <div class="ai-child-card">
 <h3>Closed-loop Trace</h3>
-<p>从 Agent proposal 到硅结果的完整性能链路。一条流水线从问题识别开始，经过 proposal、evaluation、commit、到最终的硅验证——Performance 追踪每个步骤的耗时和资源消耗，形成完整的闭环画像。</p>
+<p>Full performance chain from Agent proposal to silicon. Trace proposal, evaluation, commit, and silicon verification—complete closed-loop profile.</p>
 </div>
 </div>
-<h2 id="trace">性能追踪示例</h2>
+<h2 id="trace">Performance tracing example</h2>
 <div class="ai-reveal" data-tabs>
 <div class="ai-tabs">
 <button class="ai-tab active" data-tab="python" type="button">Python</button>
@@ -222,21 +224,21 @@ perf::compare -incremental snap_dirty -full snap_7f3a
 <span class="c"># Output: speedup ratio and cost breakdown</span></pre>
 </div>
 </div>
-<h2 id="related">相关页面</h2>
+<h2 id="related">Related pages</h2>
 <div class="ai-child-grid">
 <div class="ai-child-card">
-<h3>Platform 总览</h3>
-<p>了解Unified base的Five modules如何协同工作。</p>
+<h3>Platform overview</h3>
+<p>See how the five unified-base modules work together.</p>
 <a class="ai-button" href="/en/platform/">Platform →</a>
 </div>
 <div class="ai-child-card">
 <h3>Agent Runtime</h3>
-<p>Agent 在平台中如何运行完整的探索-评估-提交循环。</p>
+<p>How Agents run the full explore-evaluate-commit loop on the platform.</p>
 <a class="ai-button" href="/en/platform/">More →</a>
 </div>
 <div class="ai-child-card">
 <h3>Evaluation</h3>
-<p>每次质量门禁的计算成本追踪。</p>
+<p>Compute cost tracking for every quality gate.</p>
 <a class="ai-button" href="/en/platform/evaluation.html">Evaluation →</a>
 </div>
 </div>

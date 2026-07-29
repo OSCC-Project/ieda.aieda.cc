@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iEM/iReliability · 可靠性分析 | iEDA.ai</title>
-<meta content="电迁移、老化与可靠性分析引擎。Agent 可以对关键网络做 EM stress 评估、获取 lifetime context、生成 mitigation 方案。当前为 GREENFIELD 规划，从 adapter 起步。" name="description"/>
+<title>iEM/iReliability · Reliability analysis | iEDA.ai</title>
+<meta content="Electromigration, aging, and reliability analysis engine. Agents can assess EM stress on critical nets, get lifetime context, and generate mitigation plans. Currently GREENFIELD planned, starting from adapter." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,38 +89,38 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>iem</span></nav>
-<span class="ai-eyebrow">Reliability Engine · <strong style="color:var(--ai-accent)">规划中</strong> · GREENFIELD</span>
-<h1>iEM/iReliability · 可靠性分析</h1>
-<p class="ai-lead">电迁移、老化与可靠性分析引擎。Agent 可以对关键网络做 EM stress 评估、获取 lifetime context、生成 mitigation 方案。当前为 GREENFIELD 规划，从 adapter 起步。</p>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>iem</span></nav>
+<span class="ai-eyebrow">Reliability Engine · <strong style="color:var(--ai-accent)">PLANNED</strong> · GREENFIELD</span>
+<h1>iEM/iReliability · Reliability analysis</h1>
+<p class="ai-lead">Electromigration, aging, and reliability analysis engine. Agents can assess EM stress on critical nets, get lifetime context, and generate mitigation plans. Currently GREENFIELD planned, starting from adapter.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">查看Details →</a>
+<a class="ai-button primary" href="#doc-body">View details →</a>
 <a class="ai-button" href="/en/tools/eda/">EDA tools</a>
 </div>
-<div class="ai-doc-meta"><span>规划中 · D3</span><span>Wave 3</span><span>GREENFIELD</span><span>Adapter 起步</span></div>
+<div class="ai-doc-meta"><span>Planned · D3</span><span>Wave 3</span><span>GREENFIELD</span><span>Adapter-first</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
-<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — iem (规划中)</span></div>
-<pre><span class="c"># 可靠性分析 (规划中)</span>
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — iem (planned)</span></div>
+<pre><span class="c"># Reliability analysis (planned)</span>
 <span class="p">$ agent call iEM.check</span>
 <span class="ok">[em   ] stress analysis         planned</span>
 <span class="ok">[aging] lifetime estimation     planned</span>
-<span class="v">→ GREENFIELD · 从 adapter 起步</span></pre>
+<span class="v">→ GREENFIELD · adapter-first</span></pre>
 </div>
 </div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
-<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 <ul>
-<li><strong>电迁移 (EM) 分析</strong>：基于电流密度和线宽评估金属互连的 EM 寿命，识别高风险网络。</li>
-<li><strong>老化分析</strong>：考虑 NBTI/PBTI/HCI 等老化效应对器件阈值电压和驱动能力的影响。</li>
-<li><strong>Lifetime Context</strong>：为关键路径提供不同工作条件下的预期寿命评估，辅助设计裕量决策。</li>
-<li><strong>Mitigation 方案</strong>：针对 EM/老化热点生成缓解策略——加宽金属、增加 via、器件 sizing。</li>
-<li><strong>GREENFIELD 路线</strong>：当前从外部 EM 工具 adapter 起步，逐步建立自研分析模型。</li>
+<li><strong>Electromigration (EM) analysis</strong>: Assess metal interconnect EM lifetime from current density and wire width; identify high-risk nets.</li>
+<li><strong>Aging analysis</strong>: Model NBTI/PBTI/HCI effects on threshold voltage and drive strength.</li>
+<li><strong>Lifetime context</strong>: Expected lifetime under operating conditions for critical paths, supporting design margin decisions.</li>
+<li><strong>Mitigation plans</strong>: Strategies for EM/aging hotspots—widen metal, add vias, device sizing.</li>
+<li><strong>GREENFIELD roadmap</strong>: Start from external EM tool adapter; build in-house analysis models over time.</li>
 </ul>
-<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<h2 id="agent-calling-patterns" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-calling-patterns">#</a> Agent calling patterns</h2>
 <div class="ai-tabs">
 <button class="ai-tab active">Python</button>
 <button class="ai-tab">Tcl</button>
@@ -128,54 +130,53 @@
     scenario="worst_current"
 )
 
-# em.em_hotspots          → list[dict] (EM 风险网络列表)
-# em.lifetime_estimate    → dict (关键路径 MTF 估计)
-# em.mitigation_plan      → list[dict] (缓解建议)
-</code></pre>
-<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+# em.em_hotspots          → list[dict] (EM risk net list)
+# em.lifetime_estimate    → dict (critical-path MTF estimate)
+# em.mitigation_plan      → list[dict] (mitigation recommendations)</code></pre>
+<h2 id="input-output-contract" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#input-output-contract">#</a> Input / output contract</h2>
 <table>
-<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>design_ref</code></td><td>str</td><td>设计快照引用（Route后）</td></tr>
-<tr><td>输入</td><td><code>scenario</code></td><td>str</td><td>工作场景：worst_current | typical | high_temp</td></tr>
-<tr><td>输入</td><td><code>lifetime_target</code></td><td>float (可选)</td><td>目标寿命 (年)，默认 10 年</td></tr>
-<tr><td>输出</td><td><code>em_hotspots</code></td><td>list</td><td>EM 风险热点：net, current_density, j_max, margin</td></tr>
-<tr><td>输出</td><td><code>lifetime_estimate</code></td><td>dict</td><td>MTF 估计：最差路径、平均寿命、温度依赖系数</td></tr>
-<tr><td>输出</td><td><code>mitigation_plan</code></td><td>list</td><td>缓解方案：net, action, expected_lifetime_gain</td></tr>
+<tr><td>Input</td><td><code>design_ref</code></td><td>str</td><td>Design snapshot reference (post-route)</td></tr>
+<tr><td>Input</td><td><code>scenario</code></td><td>str</td><td>Operating scenario: worst_current | typical | high_temp</td></tr>
+<tr><td>Input</td><td><code>lifetime_target</code></td><td>float (optional)</td><td>Target lifetime (years), default 10</td></tr>
+<tr><td>Output</td><td><code>em_hotspots</code></td><td>list</td><td>EM risk hotspots: net, current_density, j_max, margin</td></tr>
+<tr><td>Output</td><td><code>lifetime_estimate</code></td><td>dict</td><td>MTF estimate: worst path, average lifetime, temperature factor</td></tr>
+<tr><td>Output</td><td><code>mitigation_plan</code></td><td>list</td><td>Mitigation plan: net, action, expected_lifetime_gain</td></tr>
 </tbody>
 </table>
-<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<h2 id="role-in-the-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#role-in-the-flow">#</a> Role in the flow</h2>
 <div class="ai-flow">
-<div class="ai-flow-step"><small>01 物理设计</small><h3>iFP · iPL · iCTS · iRT</h3><p>PlaceRoute全流程</p></div>
-<div class="ai-flow-step"><small>02 Power分析</small><h3>iPA · iIR · iPDN</h3><p>Power与 IR-drop 分析</p></div>
-<div class="ai-flow-step"><small>03 可靠性</small><h3>iEM · iThermal</h3><p>EM/老化/热联合评估</p></div>
-<div class="ai-flow-step"><small>04 Signoff</small><h3>iSTA · iDRC · iLVS</h3><p>含可靠性约束的最终Signoff</p></div>
+<div class="ai-flow-step"><small>01 Physical design</small><h3>iFP · iPL · iCTS · iRT</h3><p>Full place & route flow</p></div>
+<div class="ai-flow-step"><small>02 Power analysis</small><h3>iPA · iIR · iPDN</h3><p>Power and IR-drop analysis</p></div>
+<div class="ai-flow-step"><small>03 Reliability</small><h3>iEM · iThermal</h3><p>Joint EM/aging/thermal assessment</p></div>
+<div class="ai-flow-step"><small>04 Signoff</small><h3>iSTA · iDRC · iLVS</h3><p>Final signoff with reliability constraints</p></div>
 </div>
-<p>iEM 位于Signoff阶段，在Power分析和热分析之后介入，为最终Signoff提供可靠性维度的评估。与 iThermal 联合考虑温度依赖的 EM 加速效应。</p>
-<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<p>iEM sits in the signoff stage, after power and thermal analysis, adding a reliability dimension to final signoff. Works with iThermal for temperature-dependent EM acceleration.</p>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 <ul>
-<li><a href="/en/tools/ieda-tools/ipa.html">iPA — Power分析</a>：电流数据是 EM 分析的核心输入。</li>
-<li><a href="/en/tools/eda/ithermal.html">iThermal — 热分析</a>：温度分布直接影响 EM 寿命，联合分析更准确。</li>
-<li><a href="/en/tools/ieda-tools/ipdn.html">iPDN — Power网络规划</a>：Power网络是 EM 分析的主要对象。</li>
-<li><a href="/en/tools/eda/">EDA tools总览</a>：22 款点工具能力地图。</li>
+<li><a href="/en/tools/ieda-tools/ipa.html">iPA — Power analysis</a>: Current data is the core input for EM analysis.</li>
+<li><a href="/en/tools/eda/ithermal.html">iThermal — Thermal analysis</a>: Temperature distribution directly affects EM lifetime; joint analysis is more accurate.</li>
+<li><a href="/en/tools/ieda-tools/ipdn.html">iPDN — Power network planning</a>: Power networks are the primary subject of EM analysis.</li>
+<li><a href="/en/tools/eda/">EDA tools overview</a>: Map of all 22 point tools.</li>
 </ul>
 </article>
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<h2>Keep building with open intermediate state</h2>
+<p>Every page links back to executable tools and AI-ready design data.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/tools/eda/">EDA tools →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

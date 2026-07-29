@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iPA/iIR · Power分析 | iEDA.ai</title>
-<meta content="Power分析与 IR-Drop 分析引擎。Agent 可按Activities场景分解Power、追踪功率到 IR 的传递路径、识别热斑区域。" name="description"/>
+<title>iPA/iIR · power analysis | iEDA.ai</title>
+<meta content="Power analysis and IR-drop analysis engine. Agents can decompose power by activity scenario, trace power-to-IR propagation paths, and identify hotspot regions." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,10 +90,10 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iPA/iIR</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iPA/iIR</span></nav>
 <span class="ai-eyebrow">Power Engine · CURRENT</span>
 <h1>iPA/iIR<span class="ai-gradient"> · Power & IR-drop analysis</span></h1>
-<p class="ai-lead">支持 activity-provenance 的Power分解、功率到 IR-Drop 的因果追溯，以及热斑自动识别。Agent 可传入 VCD/SAIF Activities文件做动态Power剖析，定位顶层贡献模块，并将Power热点与 IR-Drop 热点交叉关联。</p>
+<p class="ai-lead">Activity-provenance power breakdown, causal power-to-IR-drop tracing, and automatic hotspot detection. Agents can pass VCD/SAIF activity files for dynamic power profiling, identify top contributing modules, and cross-correlate power hotspots with IR-drop hotspots.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">Power Engine</span>
 <span class="ai-pill">CURRENT</span>
@@ -100,9 +102,9 @@
 <span class="ai-pill">MCP</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#api-docs">API 文档 &#8595;</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
-<a class="ai-button" href="/en/research/papers/">相关论文</a>
+<a class="ai-button primary" href="#api-docs">API docs &#8595;</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub source &#8599;</a>
+<a class="ai-button" href="/en/research/papers/">Related papers</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -122,25 +124,26 @@
 
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iPA</b> power</span><span><b>dynamic</b> analysis</span><span><b>leakage</b> estimate</span><span><b>iIR</b> IR-drop</span><span><b>VCD</b> activity</span><span><b>hotspot</b> detect</span><span><b>power-IR</b> trace</span><span><b>iPA</b> power</span><span><b>dynamic</b> analysis</span><span><b>leakage</b> estimate</span><span><b>iIR</b> IR-drop</span><span><b>VCD</b> activity</span><span><b>hotspot</b> detect</span><span><b>power-IR</b> trace</span></div></div>
 
+<section><div class="ai-wrap">
 <div class="ai-doc-layout" id="api-docs">
 <article class="ai-doc ai-reveal">
 
 <section id="core-capabilities">
-<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> 核心能力</h2>
+<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> Core capabilities</h2>
 
-<h3 id="cap-power-breakdown" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-power-breakdown">#</a> Activity-Provenance Power分解</h3>
-<p>iPA 支持静态 (无Activities文件) 和动态 (VCD/SAIF) 两种Power计算模式。动态模式下，iPA 根据Activities文件在每个时间窗口内计算单元的开关Activities率，并按模块层级汇聚。Agent 通过 <code>iPA.analyze</code> 可获得 total_power、dynamic/leakage 分量、以及 per-module 的Power占比 breakdown——精确追溯到哪个功能场景的哪个子模块贡献了最大Power。</p>
+<h3 id="cap-power-breakdown" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-power-breakdown">#</a> Activity-provenance power breakdown</h3>
+<p>iPA supports static (no activity file) and dynamic (VCD/SAIF) power calculation. In dynamic mode, iPA computes per-cell switching activity in each time window from the activity file and aggregates by module hierarchy. Via <code>iPA.analyze</code>, Agents get total_power, dynamic/leakage components, and per-module power breakdown—tracing exactly which functional scenario and submodule contribute most power.</p>
 
-<h3 id="cap-ir-trace" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-ir-trace">#</a> 功率到 IR-Drop 因果追溯</h3>
-<p>iIR 在 iPA 功率计算基础上分析Power网络的 IR-Drop 分布，建立"高功率模块 -> 对应Power网络节点 -> IR-Drop 值"的因果映射。Agent 可查询每个 IR-Drop 热点的 root cause 模块，而非仅获得无上下文的电压降数值。这使得 Agent 能够提出有针对性的局部 P/G 加固建议，而非盲目地全局增加 stripe。</p>
+<h3 id="cap-ir-trace" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-ir-trace">#</a> Power-to-IR-drop causal tracing</h3>
+<p>iIR builds on iPA power results to analyze IR-drop across the power grid, mapping high-power modules to grid nodes and IR-drop values. Agents can query the root-cause module for each IR-drop hotspot instead of receiving context-free voltage-drop numbers. That enables targeted local P/G reinforcement rather than blindly adding stripes globally.</p>
 
-<h3 id="cap-hotspot" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-hotspot">#</a> 热斑自动识别</h3>
-<p>iPA/iIR SynthPower密度与 IR-Drop 严重程度生成 hotspot 列表，每个热点包含模块名、坐标范围、Power密度、IR-Drop 峰值和严重等级 (critical/warning/info)。Agent 可将热点列表直接传入 iPDN 作为局部 P/G 强化的目标区域，形成闭环的Power完整性Opt流程。</p>
+<h3 id="cap-hotspot" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-hotspot">#</a> Automatic hotspot detection</h3>
+<p>iPA/iIR synthesize power density and IR-drop severity into a hotspot list. Each entry includes module name, coordinate bounds, power density, peak IR-drop, and severity (critical/warning/info). Agents can pass hotspot lists directly to iPDN as target regions for local P/G reinforcement, closing the power-integrity optimization loop.</p>
 </section>
 
 <section id="agent-api">
-<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
-<p>iPA/iIR 提供三种等价的调用协议。</p>
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent calling patterns</h2>
+<p>iPA/iIR expose three equivalent calling protocols.</p>
 
 <div class="ai-tabs">
 <div class="ai-tab active" data-tab="python">Python</div>
@@ -212,7 +215,7 @@
 </div>
 
 <div class="ai-panel" data-panel="tcl" style="display:none">
-<h3>Tcl 命令行</h3>
+<h3>Tcl CLI</h3>
 <div class="ai-code-panel">
 <pre><span class="c1"># Dynamic power analysis</span>
 <span class="nv">iPA</span><span class="o">::</span>analyze_power -design snap_7f3a -scenario func_typical -mode dynamic -vcd /data/vcd/func_typical.vcd
@@ -229,43 +232,43 @@
 </section>
 
 <section id="io-contract">
-<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> Input / output contract</h2>
 
 <h3>Request Schema — <code>iPA.analyze</code></h3>
 <table>
-<thead><tr><th>参数</th><th>类型</th><th>必需</th><th>默认值</th><th>说明</th></tr></thead>
+<thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>—</td><td>设计快照引用</td></tr>
-<tr><td><code>mode</code></td><td>"static" | "dynamic"</td><td>是</td><td>—</td><td>静态 (无Activities文件) 或动态 (VCD/SAIF) Power分析</td></tr>
-<tr><td><code>scenario</code></td><td>string</td><td>是</td><td>—</td><td>工作场景名称 (如 func_typical)</td></tr>
-<tr><td><code>activity_file</code></td><td>string</td><td>否 (static 时)</td><td>""</td><td>VCD/SAIF Activities文件路径或引用 (dynamic 模式必需)</td></tr>
-<tr><td><code>intent_ref</code></td><td>string</td><td>是</td><td>—</td><td>Agent 意图引用</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>—</td><td>design snapshot reference</td></tr>
+<tr><td><code>mode</code></td><td>"static" | "dynamic"</td><td>Yes</td><td>—</td><td>Static (no activity file) or dynamic (VCD/SAIF) power analysis</td></tr>
+<tr><td><code>scenario</code></td><td>string</td><td>Yes</td><td>—</td><td>Operating scenario name (e.g. func_typical)</td></tr>
+<tr><td><code>activity_file</code></td><td>string</td><td>No (static mode)</td><td>""</td><td>VCD/SAIF activity file path or reference (required in dynamic mode)</td></tr>
+<tr><td><code>intent_ref</code></td><td>string</td><td>Yes</td><td>—</td><td>Agent intent reference</td></tr>
 </tbody>
 </table>
 
 <h3>Result Schema</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>total_power</code></td><td>float</td><td>总Power (mW)</td></tr>
-<tr><td><code>power_breakdown</code></td><td>object</td><td>{dynamic, leakage} 分量</td></tr>
-<tr><td><code>ir_drop_map</code></td><td>binary</td><td>IR-Drop 热力图网格数据</td></tr>
-<tr><td><code>hot_spots</code></td><td>object[]</td><td>热斑列表，含模块名、IR-Drop 值、严重等级</td></tr>
-<tr><td><code>warnings</code></td><td>string[]</td><td>非致命警告信息</td></tr>
+<tr><td><code>total_power</code></td><td>float</td><td>Total power (mW)</td></tr>
+<tr><td><code>power_breakdown</code></td><td>object</td><td>{dynamic, leakage} components</td></tr>
+<tr><td><code>ir_drop_map</code></td><td>binary</td><td>IR-drop heatmap grid data</td></tr>
+<tr><td><code>hot_spots</code></td><td>object[]</td><td>Hotspot list with module name, IR-drop value, and severity</td></tr>
+<tr><td><code>warnings</code></td><td>string[]</td><td>Non-fatal warning messages</td></tr>
 </tbody>
 </table>
 </section>
 
 <section id="flow-position">
-<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> 在流程中的位置</h2>
+<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> Role in the flow</h2>
 
 <pre class="ai-code-panel">                 ┌──────────┐
-                 │   iPL    │  Place完成
+                 │   iPL    │  placement complete
                  └────┬─────┘
                       │
                       ▼
                  ┌──────────┐
-                 │  iPDN    │  Power网络
+                 │  iPDN    │  power grid
                  └────┬─────┘
                       │
                       ▼
@@ -275,48 +278,48 @@
                       │
                       ▼
                  ┌──────────┐
-                 │   iRT    │  Route完成
+                 │   iRT    │  routing complete
                  └────┬─────┘
                       │
                       ▼
 ┌──────────────────────────────────────────┐
 │            iPA / iIR  &#9670;                 │
-│  Power计算 (static/dynamic)                │
-│  IR-Drop 分析 &#8594; hotspot 输出            │
-│  &#8593; 输入: Place+Route+RC寄生+Activities文件        │
-│  &#8595; 输出: power breakdown + IR map      │
+│  power calculation (static/dynamic)                │
+│  IR-drop analysis → hotspot output            │
+│  ↑ Input: placement + routing + RC parasitics + activity files │
+│  ↓ Output: power breakdown + IR map      │
 └──────────────────┬───────────────────────┘
                    │
                    ▼
           ┌──────────────┐
-          │    iPNP      │  局部 P/G 加固
+          │    iPNP      │  local P/G reinforcement
           └──────────────┘
 </pre>
 
 <div class="ai-inline-facts">
-<div class="ai-child-card"><strong>上游依赖</strong><span>iRT (Route)、iRCX (RC Extract)、iPDN (Power网络)、VCD/SAIF Activities文件</span></div>
-<div class="ai-child-card"><strong>下游消费者</strong><span>iPNP (局部 P/G 加固)、iPDN (Power网络迭代)、iThermal (热分析)</span></div>
-<div class="ai-child-card"><strong>并发交互</strong><span>iSTA 提供 clock-tree Power权重；iRCX 提供精确寄生用于动态Power计算</span></div>
+<div class="ai-child-card"><strong>Upstream dependencies</strong><span>iRT (routing), iRCX (RC extraction), iPDN (power grid), VCD/SAIF activity files</span></div>
+<div class="ai-child-card"><strong>Downstream consumers</strong><span>iPNP (local P/G reinforcement), iPDN (power grid iteration), iThermal (thermal analysis)</span></div>
+<div class="ai-child-card"><strong>Concurrent interaction</strong><span>iSTA provides clock-tree power weights; iRCX provides accurate parasitics for dynamic power calculation</span></div>
 </div>
 </section>
 
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
-<h3>相关论文</h3>
-<p>Power建模、IR-Drop 分析算法以及Power完整性Opt的最新Research成果。</p>
+<h3>Related papers</h3>
+<p>Latest research on power modeling, IR-drop analysis algorithms, and power-integrity optimization.</p>
 <a class="ai-button" href="/en/research/papers/">Paper matrix &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>Benchmark 结果</h3>
-<p>动态Power分析精度与运行时间在开源基准电路上的对比数据。</p>
-<a class="ai-button" href="/en/research/bench/">Benchmark 榜单 &#8594;</a>
+<h3>Benchmark results</h3>
+<p>Dynamic power analysis accuracy and runtime comparisons on open-source benchmark circuits.</p>
+<a class="ai-button" href="/en/research/bench/">Benchmark leaderboard &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>相关工具</h3>
-<p>iPDN (Power网络)、iPNP (P/G 加固)、iRCX (RC Extract) —— Power分析的上下游工具。</p>
+<h3>Related tools</h3>
+<p>iPDN (power grid), iPNP (P/G reinforcement), and iRCX (RC extraction)—upstream and downstream tools for power analysis.</p>
 <div class="ai-actions">
 <a class="ai-button" href="/en/tools/eda/ipdn.html">iPDN</a>
 <a class="ai-button" href="/en/tools/eda/ipnp.html">iPNP</a>
@@ -324,8 +327,8 @@
 </div>
 </div>
 <div class="ai-child-card">
-<h3>GitHub 源码</h3>
-<p>iPA/iIR 完全开源 (GPL-3.0)，源码位于 iEDA 主仓库。包含动态/静态Power计算引擎与 IR-Drop 分析实现。</p>
+<h3>GitHub source</h3>
+<p>iPA/iIR are fully open source (GPL-3.0) in the main iEDA repository, including dynamic/static power calculation engines and IR-drop analysis.</p>
 <a class="ai-button primary" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub &#8599;</a>
 </div>
 </div>
@@ -334,25 +337,26 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#capabilities">核心能力</a>
-<a class="level-3" href="#cap-power-breakdown">Activity-Provenance Power分解</a>
-<a class="level-3" href="#cap-ir-trace">功率到 IR-Drop 因果追溯</a>
-<a class="level-3" href="#cap-hotspot">热斑自动识别</a>
-<a class="level-2" href="#agent-call">Agent 调用方式</a>
-<a class="level-2" href="#io-schema">输入/输出契约</a>
-<a class="level-2" href="#in-flow">在流程中的位置</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<h2>On this page</h2>
+<a class="level-2" href="#capabilities">Core capabilities</a>
+<a class="level-3" href="#cap-power-breakdown">Activity-provenance power breakdown</a>
+<a class="level-3" href="#cap-ir-trace">Power-to-IR-drop causal tracing</a>
+<a class="level-3" href="#cap-hotspot">Automatic hotspot detection</a>
+<a class="level-2" href="#agent-call">Agent calling patterns</a>
+<a class="level-2" href="#io-schema">Input / output contract</a>
+<a class="level-2" href="#in-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
+</div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>发现 IR-Drop 热点？加固Power网络</h2>
-<p>将 iPA/iIR 的 hotspot 报告直接传入 iPDN 或 iPNP 做局部 P/G 网络强化。</p>
+<h2>Found IR-drop hotspots? Reinforce the power grid</h2>
+<p>Pass iPA/iIR hotspot reports directly to iPDN or iPNP for local P/G network reinforcement.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/eda/ipdn.html">下一步：iPDN Power网络 &#8594;</a>
-<a class="ai-button" href="/en/tools/eda/">全部 EDA tools</a>
-<a class="ai-button" href="/en/tools/eda/ipnp.html">iPNP 局部加固</a>
+<a class="ai-button primary" href="/en/tools/eda/ipdn.html">Next: iPDN power grid &#8594;</a>
+<a class="ai-button" href="/en/tools/eda/">All EDA tools</a>
+<a class="ai-button" href="/en/tools/eda/ipnp.html">iPNP local reinforcement</a>
 </div>
 </div></div></section>
 

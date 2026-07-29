@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Agent Runtime · 实验运行时 | iEDA.ai</title>
-<meta content="Agent 原生 EDA 的确定性事务协调器——把类型化的目标、计划和 proposal 变成有边界、可取消、可恢复、可审计的实验。" name="description"/>
+<title>Agent Runtime · Experiment runtime | iEDA.ai</title>
+<meta content="Deterministic transaction coordinator for Agent-native EDA—turns typed goals, plans, and proposals into bounded, cancellable, recoverable, auditable experiments." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,18 +90,18 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/infra/">Agent infrastructure</a><span>/</span><span>Agent Runtime</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/infra/">Agent infrastructure</a><span>/</span><span>Agent Runtime</span></nav>
 <span class="ai-eyebrow">Agent Platform · D0/DRAFT · Wave 0</span>
-<h1>Agent Runtime<span class="ai-gradient"> · 实验事务与决策引擎</span></h1>
-<p class="ai-lead">Agent 原生 EDA 的确定性事务协调器。不实现Place/Route/Timing算法——它把类型化的目标、计划和 proposal 变成有边界、可取消、可恢复、可审计的实验。</p>
+<h1>Agent Runtime<span class="ai-gradient"> · Experiment transactions & decision engine</span></h1>
+<p class="ai-lead">Deterministic transaction coordinator for Agent-native EDA. It does not implement place/route/timing algorithms—it turns typed goals, plans, and proposals into bounded, cancellable, recoverable, auditable experiments.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">Agent Platform</span>
 <span class="ai-pill" style="background:var(--ai-accent);color:var(--ai-bg)">D0/DRAFT</span>
 <span class="ai-pill">Wave 0</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/en/tools/infra/">基础设施总览</a>
+<a class="ai-button primary" href="#doc-body">Read article →</a>
+<a class="ai-button" href="/en/tools/infra/">Infrastructure overview</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -121,27 +123,27 @@
 <article class="ai-doc ai-reveal">
 
 <section id="capabilities">
-<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 
-<h3 id="cap-experiment" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-experiment">#</a> 1. Experiment 管理</h3>
-<p>创建 immutable-context Experiment，固定 goal/plan/capability/policy/budget。每个 Experiment 有独立的 branch lineage，所有 Candidate 的修改都发生在这个 immutable context 的派生快照上。Experiment 一旦创建，其 context 不可变——保证了实验的可复现性和审计完整性。</p>
+<h3 id="cap-experiment" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-experiment">#</a> 1. Experiment management</h3>
+<p>Create immutable-context Experiments with fixed goal/plan/capability/policy/budget. Each Experiment has its own branch lineage; all Candidate changes occur on derived snapshots of that immutable context. Once created, an Experiment's context cannot change—ensuring reproducibility and audit integrity.</p>
 
-<h3 id="cap-candidate" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-candidate">#</a> 2. Candidate 生命周期</h3>
-<p>proposal 去重 → 筛选 → 分支 → 执行 → 升级 fidelity → 验证 → 选择 → 终止。每个 Candidate 经历完整的状态流转，Runtime 保证状态转换的原子性：从 PROPOSED 到 SELECTED 或 REJECTED 的每一步都有 durable 记录。</p>
+<h3 id="cap-candidate" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-candidate">#</a> 2. Candidate lifecycle</h3>
+<p>Proposal dedup → filter → branch → execute → upgrade fidelity → verify → select → terminate. Each Candidate flows through a full state machine; Runtime guarantees atomic transitions—every step from PROPOSED to SELECTED or REJECTED is durably recorded.</p>
 
-<h3 id="cap-budget" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-budget">#</a> 3. 预算控制</h3>
-<p>reserve/debit/refund 多维预算账本——时间、步数、资源三维度独立配额。禁止通过 retry 绕过配额：每次 debit 都有唯一 nonce，重复提交被幂等拒绝。预算耗尽时 Experiment 进入 <code>BUDGET_EXHAUSTED</code> 终态。</p>
+<h3 id="cap-budget" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-budget">#</a> 3. Budget control</h3>
+<p>Multi-dimensional budget ledger with reserve/debit/refund—time, steps, and resources each have independent quotas. Retries cannot bypass quotas: every debit carries a unique nonce; duplicate submissions are idempotently rejected. When budget is exhausted, the Experiment enters the <code>BUDGET_EXHAUSTED</code> terminal state.</p>
 
-<h3 id="cap-commit" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-commit">#</a> 4. 安全提交</h3>
-<p>只通过 iDB <code>DesignStatePort.commit</code> 对 exact candidate head 发起 CAS（Compare-And-Swap）。如果 head 在 Agent 执行期间已被其他 Candidate 修改，CAS 失败并返回冲突信息——Agent 必须 rebase 后重试。</p>
+<h3 id="cap-commit" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-commit">#</a> 4. Safe commit</h3>
+<p>Commits only via iDB <code>DesignStatePort.commit</code> with CAS (Compare-And-Swap) on the exact candidate head. If the head changed while the Agent was executing, CAS fails and returns conflict info—the Agent must rebase and retry.</p>
 
-<h3 id="cap-saga" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-saga">#</a> 5. Saga 长事务</h3>
-<p>每步有 durable intent、终态、补偿和 quarantine 机制。如果 Saga 的某一步失败，已执行的步骤按逆序补偿回滚。quarantine 机制将异常 Candidate 隔离到独立域，不影响主 Experiment 的其他分支。</p>
+<h3 id="cap-saga" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-saga">#</a> 5. Saga long transactions</h3>
+<p>Each step has durable intent, terminal state, compensation, and quarantine. If a Saga step fails, completed steps are compensated in reverse order. Quarantine isolates abnormal Candidates in a separate domain without affecting other branches of the main Experiment.</p>
 </section>
 
 <section id="agent-api">
-<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
-<p>Agent Runtime 提供三种等价的调用协议——Python SDK 用于 Agent 进程内调用，MCP 用于远程工具服务，Tcl 用于命令行Experiments。</p>
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent invocation</h2>
+<p>Agent Runtime exposes three equivalent invocation protocols—Python SDK for in-process Agent calls, MCP for remote tool services, and Tcl for CLI experiments.</p>
 
 <div class="ai-tabs">
 <div class="ai-tab active" data-tab="python">Python</div>
@@ -209,7 +211,7 @@
 </div>
 
 <div class="ai-panel" data-panel="tcl" style="display:none">
-<h3>Tcl 命令行</h3>
+<h3>Tcl CLI</h3>
 <div class="ai-code-panel">
 <pre><span class="c1"># Create Experiment</span>
 <span class="nv">agent_runtime</span> start -name congestion_fix \
@@ -234,61 +236,61 @@
 </section>
 
 <section id="io-contract">
-<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> Input/output contract</h2>
 
 <h3>ExperimentRequest</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>goal_ref</code></td><td>string</td><td>是</td><td>目标引用——指向 Agent Planner 输出的 Goal 定义</td></tr>
-<tr><td><code>plan_ref</code></td><td>string</td><td>是</td><td>计划引用——指向 Planner 输出的执行计划</td></tr>
-<tr><td><code>capability_snapshot</code></td><td>string[]</td><td>是</td><td>可用工具能力快照——本次实验允许调用的工具列表</td></tr>
-<tr><td><code>policy_ref</code></td><td>string</td><td>是</td><td>策略引用——定义约束与安全边界</td></tr>
-<tr><td><code>budget</code></td><td>object</td><td>是</td><td>多维预算：time_s (秒)、steps (最大步数)、resource (资源上限)</td></tr>
+<tr><td><code>goal_ref</code></td><td>string</td><td>Yes</td><td>Goal reference—points to the Goal definition from Agent Planner</td></tr>
+<tr><td><code>plan_ref</code></td><td>string</td><td>Yes</td><td>Plan reference—points to the execution plan from Planner</td></tr>
+<tr><td><code>capability_snapshot</code></td><td>string[]</td><td>Yes</td><td>Available tool capability snapshot—tools allowed in this experiment</td></tr>
+<tr><td><code>policy_ref</code></td><td>string</td><td>Yes</td><td>Policy reference—defines constraints and safety boundaries</td></tr>
+<tr><td><code>budget</code></td><td>object</td><td>Yes</td><td>Multi-dimensional budget: time_s (seconds), steps (max steps), resource (resource cap)</td></tr>
 </tbody>
 </table>
 
 <h3>ExperimentResult</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>experiment_id</code></td><td>string</td><td>实验唯一标识</td></tr>
-<tr><td><code>candidates[]</code></td><td>CandidateRecord[]</td><td>所有 Candidate 的完整记录与状态</td></tr>
-<tr><td><code>selected_head</code></td><td>string | null</td><td>被选中的 Candidate head（可为 null 表示无优胜者）</td></tr>
-<tr><td><code>decision_record</code></td><td>object</td><td>选择决策的完整记录——包含评分、排名、决策依据</td></tr>
-<tr><td><code>evidence_manifest</code></td><td>object</td><td>所有证据文件的清单与索引</td></tr>
+<tr><td><code>experiment_id</code></td><td>string</td><td>Unique experiment identifier</td></tr>
+<tr><td><code>candidates[]</code></td><td>CandidateRecord[]</td><td>Complete records and states of all Candidates</td></tr>
+<tr><td><code>selected_head</code></td><td>string | null</td><td>Selected Candidate head (null if no winner)</td></tr>
+<tr><td><code>decision_record</code></td><td>object</td><td>Full selection decision record—scores, ranking, and rationale</td></tr>
+<tr><td><code>evidence_manifest</code></td><td>object</td><td>Manifest and index of all evidence files</td></tr>
 </tbody>
 </table>
 
-<h3>CandidateState 枚举</h3>
+<h3>CandidateState enum</h3>
 <div class="ai-code-panel">
 <pre><span class="kn">class</span> <span class="nc">CandidateState</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-    <span class="n">PROPOSED</span>   <span class="o">=</span> <span class="s2">"proposed"</span>     <span class="c1"># Agent 提交 proposal，待去重与筛选</span>
-    <span class="n">VALIDATED</span>  <span class="o">=</span> <span class="s2">"validated"</span>    <span class="c1"># 通过 policy 与 capability 校验</span>
-    <span class="n">EXECUTING</span>  <span class="o">=</span> <span class="s2">"executing"</span>    <span class="c1"># 正在 EDA tools上执行</span>
-    <span class="n">EVALUATED</span>  <span class="o">=</span> <span class="s2">"evaluated"</span>    <span class="c1"># 执行完毕，待评估</span>
-    <span class="n">SELECTED</span>   <span class="o">=</span> <span class="s2">"selected"</span>     <span class="c1"># 被选中为最优解</span>
-    <span class="n">REJECTED</span>   <span class="o">=</span> <span class="s2">"rejected"</span>     <span class="c1"># 评估未通过或被淘汰</span>
-    <span class="n">TIMED_OUT</span>  <span class="o">=</span> <span class="s2">"timed_out"</span>    <span class="c1"># 超过时间/步数预算</span>
+    <span class="n">PROPOSED</span>   <span class="o">=</span> <span class="s2">"proposed"</span>     <span class="c1"># Agent submitted proposal; pending dedup and filtering</span>
+    <span class="n">VALIDATED</span>  <span class="o">=</span> <span class="s2">"validated"</span>    <span class="c1"># Passed policy and capability validation</span>
+    <span class="n">EXECUTING</span>  <span class="o">=</span> <span class="s2">"executing"</span>    <span class="c1"># Executing on EDA tools</span>
+    <span class="n">EVALUATED</span>  <span class="o">=</span> <span class="s2">"evaluated"</span>    <span class="c1"># Execution complete; pending evaluation</span>
+    <span class="n">SELECTED</span>   <span class="o">=</span> <span class="s2">"selected"</span>     <span class="c1"># Selected as best solution</span>
+    <span class="n">REJECTED</span>   <span class="o">=</span> <span class="s2">"rejected"</span>     <span class="c1"># Failed evaluation or eliminated</span>
+    <span class="n">TIMED_OUT</span>  <span class="o">=</span> <span class="s2">"timed_out"</span>    <span class="c1"># Exceeded time/step budget</span>
 </pre>
 </div>
 </section>
 
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
-<h3>相关基础设施</h3>
-<p>Agent Runtime 依赖 iDB (10) 做状态快照与 CAS 提交、依赖 Evaluation (12) 做 Candidate 评分、依赖 Agent Planner (54) 输出 goal 与 plan、依赖 Verification Hub (49) 做安全校验。</p>
+<h3>Related infrastructure</h3>
+<p>Agent Runtime depends on iDB (10) for state snapshots and CAS commits, Evaluation (12) for Candidate scoring, Agent Planner (54) for goal and plan output, and Verification Hub (49) for safety checks.</p>
 <div class="ai-actions">
 <a class="ai-button" href="/en/tools/ieda-platform/">Platform (40)</a>
 <a class="ai-button" href="/en/tools/services/eval.html">Evaluation (12)</a>
 </div>
 </div>
 <div class="ai-child-card">
-<h3>当前状态</h3>
-<p><span class="ai-pill" style="background:var(--ai-accent);color:var(--ai-bg)">D0/DRAFT</span> 当前无 <code>src/platform/agent_runtime/</code> 实现。本页描述的是目标架构设计，具体实现将在 Wave 0 阶段启动。Saga 长事务与预算账本的详细设计见内部设计文档。</p>
+<h3>Current status</h3>
+<p><span class="ai-pill" style="background:var(--ai-accent);color:var(--ai-bg)">D0/DRAFT</span> No <code>src/platform/agent_runtime/</code> implementation yet. This page describes the target architecture; implementation starts in Wave 0. See internal design docs for Saga long transactions and budget ledger details.</p>
 </div>
 </div>
 </section>
@@ -296,26 +298,26 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#core-capabilities">核心能力</a>
-<a class="level-3" href="#cap-experiment">Experiment 管理</a>
-<a class="level-3" href="#cap-candidate">Candidate 生命周期</a>
-<a class="level-3" href="#cap-budget">预算控制</a>
-<a class="level-3" href="#cap-commit">安全提交</a>
-<a class="level-3" href="#cap-saga">Saga 长事务</a>
-<a class="level-2" href="#agent-call">Agent 调用方式</a>
-<a class="level-2" href="#io-schema">输入/输出契约</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<h2>On this page</h2>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-3" href="#cap-experiment">Experiment management</a>
+<a class="level-3" href="#cap-candidate">Candidate lifecycle</a>
+<a class="level-3" href="#cap-budget">Budget control</a>
+<a class="level-3" href="#cap-commit">Safe commit</a>
+<a class="level-3" href="#cap-saga">Saga long transactions</a>
+<a class="level-2" href="#agent-call">Agent calling patterns</a>
+<a class="level-2" href="#io-schema">Input / output contract</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>基础设施层是 Agent 可靠运行的基石</h2>
-<p>Agent Runtime 把实验变成可重放、可审计、可恢复的事务——每一步都有 durable 记录。</p>
+<h2>Infrastructure is the foundation for reliable Agent operation</h2>
+<p>Agent Runtime turns experiments into replayable, auditable, recoverable transactions—every step is durably recorded.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/infra/">基础设施总览 →</a>
-<a class="ai-button" href="/en/tools/services/">L4 横向服务层</a>
+<a class="ai-button primary" href="/en/tools/infra/">Infrastructure overview →</a>
+<a class="ai-button" href="/en/tools/services/">L4 cross-cutting services</a>
 </div>
 </div></div></section>
 

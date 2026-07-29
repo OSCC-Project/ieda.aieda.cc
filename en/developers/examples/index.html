@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>集成示例 | iEDA.ai</title>
-<meta content="端到端 Agent 集成示例——Timing修复、PlaceOpt、全流程自动化，展示 Agent 如何调用 EDA tools链完成真实 IC 设计任务。" name="description"/>
+<title>Integration examples | iEDA.ai</title>
+<meta content="End-to-end Agent integration examples—timing repair, placement optimization, full-flow automation—showing how Agents invoke the EDA toolchain for real IC design tasks." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,13 +90,13 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>集成示例</span></nav>
-<h1>集成示例<span class="ai-gradient"> · 端到端 Agent 场景</span></h1>
-<p class="ai-lead">三个完整的端到端示例，展示 Agent 如何调用 iEDA tools链完成真实的 IC 设计任务——从Timing修复到PlaceOpt再到全流程自动化。</p>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>Integration examples</span></nav>
+<h1>Integration examples<span class="ai-gradient"> · End-to-end Agent scenarios</span></h1>
+<p class="ai-lead">Three complete end-to-end examples showing how Agents invoke the iEDA toolchain—from timing repair and placement optimization to full-flow automation.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#examples">查看示例 &#8595;</a>
+<a class="ai-button primary" href="#examples">View examples &#8595;</a>
 <a class="ai-button" href="/en/developers/api/">API reference</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub source &#8599;</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -114,17 +116,17 @@
 <article class="ai-doc ai-reveal">
 
 <section id="example-1">
-<h2 id="ex1" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#ex1">#</a> Example 1: Agent 驱动Timing修复</h2>
-<p>Agent 检测到Timing违规后，自主调用 iSTA 诊断根因、iTO 生成 ECO 方案、iSTA 验证修复效果——形成完整的闭环Opt。</p>
+<h2 id="ex1" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#ex1">#</a> Example 1: Agent-driven timing repair</h2>
+<p>After detecting timing violations, the Agent calls iSTA for root-cause diagnosis, iTO for ECO proposals, and iSTA to verify fixes—a complete closed-loop optimization.</p>
 
 <div class="ai-child-grid">
 <div class="ai-child-card">
-<h3>场景描述</h3>
-<p>Post-Route 阶段发现关键路径 WNS = -0.15ns。Agent 使用 iSTA 诊断出 3 条违规路径的根因：两条 buffer delay 过大（需要 resize）、一条绕线过长（需要局部 reroute）。</p>
+<h3>Scenario</h3>
+<p>Post-route WNS = -0.15ns on critical paths. iSTA diagnoses three violating paths: two oversized buffers (resize) and one long detour (local reroute).</p>
 </div>
 <div class="ai-child-card">
-<h3>Agent 决策链</h3>
-<p><strong>Step 1:</strong> iSTA.diagnose(WNS, path) &#8594; 根因: buffer_oversized x2, route_detour x1<br><strong>Step 2:</strong> iTO.propose(resize=2, reroute=1) &#8594; 3 candidates<br><strong>Step 3:</strong> Evaluation.gate(candidates) &#8594; candidate_2 selected (best WNS+area trade-off)<br><strong>Step 4:</strong> iSTA.verify(candidate_2) &#8594; WNS=-0.02ns, PASS</p>
+<h3>Agent decision chain</h3>
+<p><strong>Step 1:</strong> iSTA.diagnose(WNS, path) &#8594; root cause: buffer_oversized x2, route_detour x1<br><strong>Step 2:</strong> iTO.propose(resize=2, reroute=1) &#8594; 3 candidates<br><strong>Step 3:</strong> Evaluation.gate(candidates) &#8594; candidate_2 selected (best WNS+area trade-off)<br><strong>Step 4:</strong> iSTA.verify(candidate_2) &#8594; WNS=-0.02ns, PASS</p>
 </div>
 </div>
 
@@ -134,7 +136,7 @@
 </div>
 
 <div class="ai-panel active" data-panel="python">
-<h3>Python 实现</h3>
+<h3>Python implementation</h3>
 <div class="ai-code-panel">
 <pre><span class="kn">from</span> <span class="nn">ieda</span> <span class="kn">import</span> <span class="n">AgentClient</span>
 <span class="kn">from</span> <span class="nn">ieda.evaluation</span> <span class="kn">import</span> <span class="n">Gate</span>
@@ -164,7 +166,7 @@
 </div>
 
 <div class="ai-panel" data-panel="mcp" style="display:none">
-<h3>MCP 流程</h3>
+<h3>MCP flow</h3>
 <div class="ai-code-panel">
 <pre><span class="c1">// MCP-based agent workflow for timing closure</span>
 <span class="c1">// Each tool/call corresponds to one MCP invocation</span>
@@ -185,17 +187,17 @@
 </section>
 
 <section id="example-2">
-<h2 id="ex2" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#ex2">#</a> Example 2: Agent 驱动PlaceOpt</h2>
-<p>Agent 在Place完成后检测到局部拥塞和Timing违规，自主迭代 iPL 局部Opt + iSTA 增量分析，形成反馈闭环。</p>
+<h2 id="ex2" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#ex2">#</a> Example 2: Agent-driven placement optimization</h2>
+<p>After placement, the Agent detects local congestion and timing violations, iterating iPL local optimization with iSTA incremental analysis in a feedback loop.</p>
 
 <div class="ai-child-grid">
 <div class="ai-child-card">
-<h3>场景描述</h3>
-<p>iPL 全局Place完成后，Agent 通过 iSTA 分析发现某区域既有高拥塞又有 setup time violation。Agent 使用 iPL 的 local move 能力进行定向Opt——在不影响全局 HPWL 的情况下，通过微调局部单元位置同时改善拥塞和Timing。</p>
+<h3>Scenario</h3>
+<p>After global iPL placement, iSTA finds a region with both congestion and setup violations. The Agent uses iPL local moves—fine-tuning cell positions to improve congestion and timing with minimal global HPWL impact.</p>
 </div>
 <div class="ai-child-card">
-<h3>Agent 决策链</h3>
-<p><strong>Step 1:</strong> iPL.place(region) + iSTA.analyze(snap) &#8594; 拥塞热点 + WNS violation<br><strong>Step 2:</strong> iPL.propose_local_move(hotspot, max_displacement=50um) &#8594; 5 candidates<br><strong>Step 3:</strong> iSTA.incremental(candidates, dirty_set) &#8594; candidate_3: WNS=-0.01ns, congestion 改善 30%<br><strong>Step 4:</strong> iDB.commit(candidate_3) &#8594; 局部Opt完成，全局 HPWL 仅增加 0.3%</p>
+<h3>Agent decision chain</h3>
+<p><strong>Step 1:</strong> iPL.place(region) + iSTA.analyze(snap) &#8594; congestion hotspot + WNS violation<br><strong>Step 2:</strong> iPL.propose_local_move(hotspot, max_displacement=50um) &#8594; 5 candidates<br><strong>Step 3:</strong> iSTA.incremental(candidates, dirty_set) &#8594; candidate_3: WNS=-0.01ns, congestion improved 30%<br><strong>Step 4:</strong> iDB.commit(candidate_3) &#8594; local optimization complete; global HPWL increased only 0.3%</p>
 </div>
 </div>
 
@@ -204,7 +206,7 @@
 </div>
 
 <div class="ai-panel active" data-panel="python2">
-<h3>Python 实现</h3>
+<h3>Python implementation</h3>
 <div class="ai-code-panel">
 <pre><span class="kn">from</span> <span class="nn">ieda</span> <span class="kn">import</span> <span class="n">AgentClient</span>
 
@@ -242,17 +244,17 @@
 </section>
 
 <section id="example-3">
-<h2 id="ex3" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#ex3">#</a> Example 3: Agent 做全流程</h2>
-<p>Agent 从 RTL 出发，驱动完整的物理设计流程——Synth、Floorplan规划、Power、Place、Clock树、Opt、Route、Timing分析、DRC——每个阶段自主决策并在 Evaluation gate 下推进。</p>
+<h2 id="ex3" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#ex3">#</a> Example 3: Agent full flow</h2>
+<p>From RTL, the Agent drives the full physical design flow—synthesis, floorplan, power, placement, clock tree, optimization, routing, timing, DRC—deciding at each stage under the Evaluation gate.</p>
 
 <div class="ai-child-grid">
 <div class="ai-child-card">
-<h3>全流程Toolchain</h3>
-<p><strong>iMap</strong> (Synth) &#8594; <strong>iFP</strong> (Floorplan) &#8594; <strong>iPDN</strong> (Power) &#8594; <strong>iPL</strong> (Place) &#8594; <strong>iCTS</strong> (Clock) &#8594; <strong>iTO</strong> (Opt) &#8594; <strong>iRT</strong> (Route) &#8594; <strong>iSTA</strong> (Timing) &#8594; <strong>iDRC</strong> (检查)<br>每个阶段之间 Agent 通过 Evaluation gate 判断是否进入下一步或回退重做。</p>
+<h3>Full-flow toolchain</h3>
+<p><strong>iMap</strong> (Synthesis) &#8594; <strong>iFP</strong> (Floorplan) &#8594; <strong>iPDN</strong> (Power) &#8594; <strong>iPL</strong> (Place) &#8594; <strong>iCTS</strong> (Clock) &#8594; <strong>iTO</strong> (Opt) &#8594; <strong>iRT</strong> (Route) &#8594; <strong>iSTA</strong> (Timing) &#8594; <strong>iDRC</strong> (Check)<br>Between stages the Agent uses the Evaluation gate to proceed or roll back.</p>
 </div>
 <div class="ai-child-card">
-<h3>Agent 在全流程中的角色</h3>
-<p>Agent 不是被动执行脚本——它在每个阶段检查中间结果、比较多个候选方案、决定是否回退到上一阶段重做、或跳过某些阶段（如设计已经满足 DRC 要求则跳过修复）。全流程由 Agent Planner 编排，Runtime 管理分支与事务。</p>
+<h3>Agent role in full flow</h3>
+<p>The Agent is not a passive script runner—it checks intermediate results, compares candidates, decides rollback or skip (e.g., skip repair if DRC is clean). Agent Planner orchestrates; Runtime manages branches and transactions.</p>
 </div>
 </div>
 
@@ -261,7 +263,7 @@
 </div>
 
 <div class="ai-panel active" data-panel="python3">
-<h3>Python 实现（全流程骨架）</h3>
+<h3>Python implementation (full-flow skeleton)</h3>
 <div class="ai-code-panel">
 <pre><span class="kn">from</span> <span class="nn">ieda</span> <span class="kn">import</span> <span class="n">AgentClient</span>
 <span class="kn">from</span> <span class="nn">ieda.planner</span> <span class="kn">import</span> <span class="n">FlowPlanner</span>
@@ -301,27 +303,27 @@
 </section>
 
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
 <h3>API reference</h3>
-<p>查看完整的 Python / MCP / Tcl API 文档——每个示例中用到的工具都有详细说明。</p>
+<p>Full Python/MCP/Tcl API docs—every tool in these examples is documented.</p>
 <a class="ai-button" href="/en/developers/api/">API reference &#8594;</a>
 </div>
 <div class="ai-child-card">
 <h3>SDK guide</h3>
-<p>了解 SDK 的安装配置、连接管理、错误处理和重试策略。</p>
+<p>Learn SDK installation, configuration, connection management, error handling, and retry strategy.</p>
 <a class="ai-button" href="/en/developers/sdk/">SDK guide &#8594;</a>
 </div>
 <div class="ai-child-card">
 <h3>Contract spec</h3>
-<p>理解 Agent 与工具之间的 Typed API contracts——Proposal、Delta、Certificate 的完整定义。</p>
+<p>Typed API contracts between Agents and tools—full Proposal, Delta, Certificate definitions.</p>
 <a class="ai-button" href="/en/developers/contracts/">Contract spec &#8594;</a>
 </div>
 <div class="ai-child-card">
 <h3>EDA tool matrix</h3>
-<p>浏览完整的 22 款 RTL-to-GDS 工具——每个工具都有独立的 Agent 调用页面。</p>
+<p>Browse all 22 RTL-to-GDS tools—each with its own Agent invocation page.</p>
 <a class="ai-button primary" href="/en/tools/eda/">EDA tool matrix &#8599;</a>
 </div>
 </div>
@@ -330,21 +332,21 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#ex1">Example 1: Timing修复</a>
+<h2>On this page</h2>
+<a class="level-2" href="#ex1">Example 1: Timing repair</a>
 <a class="level-2" href="#ex2">Example 2: PlaceOpt</a>
-<a class="level-2" href="#ex3">Example 3: 全流程</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<a class="level-2" href="#ex3">Example 3: Full flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>开始构建你的 Agent</h2>
-<p>通过这些示例理解 Agent 的工作模式——从 Quickstart 开始，5 分钟跑通第一个端到端流程。</p>
+<h2>Start building your Agent</h2>
+<p>Learn Agent patterns from these examples—start with Quickstart and run your first end-to-end flow in five minutes.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/developers/quickstart/">5 分钟 Quickstart &#8594;</a>
+<a class="ai-button primary" href="/en/developers/quickstart/">5-minute Quickstart &#8594;</a>
 <a class="ai-button" href="/en/developers/api/">API reference</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub source &#8599;</a>
 </div>
 </div></div></section>
 

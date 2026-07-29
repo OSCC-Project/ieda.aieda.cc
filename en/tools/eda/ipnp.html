@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iPNP · Power网络强化 | iEDA.ai</title>
-<meta content="Power地网络强化引擎。与 iPDN 配合，针对 IR-drop 热点做局部 P/G network reinforcement。Agent 可以在不重做完整 PDN 的前提下修补薄弱供电区域。" name="description"/>
+<title>iPNP · Power network reinforcement | iEDA.ai</title>
+<meta content="Power grid reinforcement engine. Works with iPDN to locally reinforce P/G networks at IR-drop hotspots. Agents can patch weak supply regions without redoing the full PDN." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,19 +89,19 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ipnp</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ipnp</span></nav>
 <span class="ai-eyebrow">Power Engine · CURRENT (partial)</span>
-<h1>iPNP · Power网络强化</h1>
-<p class="ai-lead">Power地网络强化引擎。与 iPDN 配合，针对 IR-drop 热点做局部 P/G network reinforcement。Agent 可以在不重做完整 PDN 的前提下修补薄弱供电区域。</p>
+<h1>iPNP · Power network reinforcement</h1>
+<p class="ai-lead">Power grid reinforcement engine. Works with iPDN to locally reinforce P/G networks at IR-drop hotspots. Agents can patch weak supply regions without redoing the full PDN.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">查看Details →</a>
+<a class="ai-button primary" href="#doc-body">View details →</a>
 <a class="ai-button" href="/en/tools/eda/">EDA tools</a>
 </div>
-<div class="ai-doc-meta"><span>CURRENT</span><span>Wave 3</span><span>在 iPDN 模块中</span><span>局部强化</span></div>
+<div class="ai-doc-meta"><span>CURRENT</span><span>Wave 3</span><span>In iPDN module</span><span>Local reinforcement</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
 <div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ipnp</span></div>
-<pre><span class="c"># Power网络局部强化</span>
+<pre><span class="c"># Local power network reinforcement</span>
 <span class="p">$ agent call iPNP.reinforce</span>
 <span class="ok">[ir   ] 5 hotspots identified    ok</span>
 <span class="ok">[pnp  ] 3 straps added           ok</span>
@@ -110,15 +112,15 @@
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
-<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 <ul>
-<li><strong>热点识别与定位</strong>：接收 iIR 的 IR-drop 分析结果，定位电压降超过阈值的供电薄弱区域。</li>
-<li><strong>局部 P/G 强化</strong>：在热点区域自动添加Power条（strap）、增宽现有金属、或增加通孔连接来降低局部电阻。</li>
-<li><strong>增量式修复</strong>：仅修改薄弱区域，不重做完整的 PDN——preserve 已完成的Power网络拓扑和Route资源分配。</li>
-<li><strong>与 iPDN 配合</strong>：作为 iPDN 的后处理步骤，在完整 PDN 合成后做局部精细修补。</li>
-<li><strong>Agent 就绪</strong>：Python API 接收 IR-drop 热点列表，返回强化后的设计快照与改善度量。</li>
+<li><strong>Hotspot identification</strong>: Consume iIR IR-drop results and locate supply weak regions exceeding voltage-drop thresholds.</li>
+<li><strong>Local P/G reinforcement</strong>: Auto-add power straps, widen existing metal, or add vias in hotspots to reduce local resistance.</li>
+<li><strong>Incremental repair</strong>: Modify weak regions only—preserve completed PDN topology and routing resource allocation.</li>
+<li><strong>Works with iPDN</strong>: Post-processing step after full PDN synthesis for local fine patching.</li>
+<li><strong>Agent-ready</strong>: Python API accepts IR-drop hotspot lists and returns reinforced design snapshots with improvement metrics.</li>
 </ul>
-<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<h2 id="agent-calling-patterns" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-calling-patterns">#</a> Agent calling patterns</h2>
 <div class="ai-tabs">
 <button class="ai-tab active">Python</button>
 <button class="ai-tab">Tcl</button>
@@ -128,53 +130,52 @@
     hot_spots=ir_result.hot_spots
 )
 
-# result.reinforced_design_ref   → str (强化后设计快照)
-# result.patch_count             → int (添加/修改的 P/G 结构数)
-# result.ir_improvement          → dict (各热点 IR-drop 改善量)
-</code></pre>
-<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+# result.reinforced_design_ref   → str (reinforced design snapshot)
+# result.patch_count             → int (P/G structures added/modified)
+# result.ir_improvement          → dict (IR-drop improvement per hotspot)</code></pre>
+<h2 id="input-output-contract" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#input-output-contract">#</a> Input / output contract</h2>
 <table>
-<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>design_ref</code></td><td>str</td><td>当前设计快照引用（含完整 PDN）</td></tr>
-<tr><td>输入</td><td><code>hot_spots</code></td><td>list[dict]</td><td>IR-drop 热点列表：x, y, layer, drop_mv, margin</td></tr>
-<tr><td>输入</td><td><code>strategy</code></td><td>str (可选)</td><td>强化策略：add_strap | widen_metal | add_via | auto</td></tr>
-<tr><td>输出</td><td><code>reinforced_design_ref</code></td><td>str</td><td>强化后的设计快照引用</td></tr>
-<tr><td>输出</td><td><code>patch_count</code></td><td>int</td><td>添加/修改的 P/G 结构数量</td></tr>
-<tr><td>输出</td><td><code>ir_improvement</code></td><td>dict</td><td>各热点改善：hotspot_id → {before_mV, after_mV, improvement_pct}</td></tr>
+<tr><td>Input</td><td><code>design_ref</code></td><td>str</td><td>Current design snapshot (includes full PDN)</td></tr>
+<tr><td>Input</td><td><code>hot_spots</code></td><td>list[dict]</td><td>IR-drop hotspots: x, y, layer, drop_mv, margin</td></tr>
+<tr><td>Input</td><td><code>strategy</code></td><td>str (optional)</td><td>Reinforcement strategy: add_strap | widen_metal | add_via | auto</td></tr>
+<tr><td>Output</td><td><code>reinforced_design_ref</code></td><td>str</td><td>Reinforced design snapshot reference</td></tr>
+<tr><td>Output</td><td><code>patch_count</code></td><td>int</td><td>Number of P/G structures added/modified</td></tr>
+<tr><td>Output</td><td><code>ir_improvement</code></td><td>dict</td><td>Per-hotspot improvement: hotspot_id → {before_mV, after_mV, improvement_pct}</td></tr>
 </tbody>
 </table>
-<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<h2 id="role-in-the-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#role-in-the-flow">#</a> Role in the flow</h2>
 <div class="ai-flow">
-<div class="ai-flow-step"><small>01 PDN 合成</small><h3>iPDN</h3><p>全局Power网络规划</p></div>
-<div class="ai-flow-step"><small>02 IR 分析</small><h3>iIR · iPA</h3><p>IR-drop 与Power分析</p></div>
-<div class="ai-flow-step"><small>03 P/G 强化</small><h3>iPNP</h3><p>局部供电网络修补</p></div>
-<div class="ai-flow-step"><small>04 Signoff</small><h3>iSTA · iEM</h3><p>电压感知的Timing与可靠性Signoff</p></div>
+<div class="ai-flow-step"><small>01 PDN synthesis</small><h3>iPDN</h3><p>Global power network planning</p></div>
+<div class="ai-flow-step"><small>02 IR analysis</small><h3>iIR · iPA</h3><p>IR-drop and power analysis</p></div>
+<div class="ai-flow-step"><small>03 P/G reinforcement</small><h3>iPNP</h3><p>Local supply network patching</p></div>
+<div class="ai-flow-step"><small>04 Signoff</small><h3>iSTA · iEM</h3><p>Voltage-aware timing and reliability signoff</p></div>
 </div>
-<p>iPNP 是 PDN 流程的闭环步骤：iPDN 合成全局Power网络，iIR 分析 IR-drop，iPNP 针对热点做局部强化。当前功能集成在 iPDN 模块中，作为其后处理子系统运行。</p>
-<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<p>iPNP closes the PDN loop: iPDN builds the global network, iIR analyzes IR-drop, iPNP reinforces hotspots locally. Currently integrated in the iPDN module as a post-processing subsystem.</p>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 <ul>
-<li><a href="/en/tools/eda/ipdn.html">iPDN — Power网络规划</a>：完整 PDN 合成引擎，iPNP 是其增量强化子系统。</li>
-<li><a href="/en/tools/eda/ipa.html">iPA/iIR — Power & IR-drop analysis</a>：IR-drop 热点来源，为 iPNP 提供输入。</li>
-<li><a href="/en/tools/eda/">EDA tools总览</a>：22 款点工具能力地图。</li>
+<li><a href="/en/tools/eda/ipdn.html">iPDN — Power network planning</a>: Full PDN synthesis; iPNP is its incremental reinforcement subsystem.</li>
+<li><a href="/en/tools/eda/ipa.html">iPA/iIR — Power & IR-drop analysis</a>: IR-drop hotspot source for iPNP input.</li>
+<li><a href="/en/tools/eda/">EDA tools overview</a>: Map of all 22 point tools.</li>
 </ul>
 </article>
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<h2>Keep building with open intermediate state</h2>
+<p>Every page links back to executable tools and AI-ready design data.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/tools/eda/">EDA tools →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

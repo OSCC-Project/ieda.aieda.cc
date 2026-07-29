@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-
-<html data-theme="dark" lang="en-US">
+<!DOCTYPE html> <html data-theme="dark" lang="en-US">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
-<title>7.2.2 整数规划 | iEDA Academy</title>
+<title>7.2.2 Integer programming | iEDA Academy</title>
 <meta content='​ Here we can directly list an equation that is a 0-1 planning. Assume the variable xi, "1" means it is selected, and "0" means it is not selected.' name="description"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <link href="/assets/academy-site.css" rel="stylesheet"/>
@@ -48,181 +46,65 @@
 </div>
 <div class="ac-nav-actions">
 <a class="ac-lang" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/整数规划.html">中文</a>
+<button type="button" class="ac-theme-btn" data-theme-toggle aria-label="Toggle theme">☼</button>
 <a class="ac-back" href="/en/">iEDA.ai</a>
 <button type="button" class="ac-menu-btn" data-ac-menu aria-expanded="false" aria-label="Open menu">☰</button>
 </div>
 </div>
 </nav>
-<main class="ai-main" id="main"><section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/train/">Academy</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/algorithm-data/">算法与数据结构</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/">7 · 算法</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">2 dynamic programing</a><span>/</span><span>整数规划</span></nav><span class="ai-eyebrow">LESSON</span><h1>7.2.2 整数规划</h1><p class="ai-lead">​ Here we can directly list an equation that is a 0-1 planning. Assume the variable xi, &quot;1&quot; means it is selected, and &quot;0&quot; means it is not selected.</p><div class="ai-actions"><a class="ai-button primary" href="#doc-body">Read →</a></div></div></section><section id="doc-body"><div class="ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree"><h2>This chapter</h2><div class="group">Sibling chapters</div><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/">1 geometry</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">2 dynamic programing</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/">3 math</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><div class="group">Lessons</div><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">Chapter overview</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/几何规划.html">几何规划</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/区间DP.html">7.2.4 区间DP</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/整数规划.html">7.2.2 整数规划</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/树形DP.html">7.2.3 树形DP</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/状态压缩DP.html">7.2.5 状态压缩DP</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/背包DP.html">7.2.1 背包问题</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc"><p>1. Definition: If some or all of the variables in the planning are defined as integers, it is called integer planning.</p><p>2. Classification: pure integer programming and mixed integer programming.</p><p>3. Features:</p><p>(1) The original linear programming has an optimal solution, when the independent variables are restricted to integers:</p><p>​ a. If the original optimal solution is all integers, then the optimal solution still holds</p><p>b. There is no feasible solution to integer programming</p><p>c. There is a feasible solution, but it is not the original optimal solution.</p><p>4. Classification of solution methods</p><p>(1) Branch and bound method</p><p>(2) Cutting plane method</p><p>(3) Implicit enumeration method</p><p>(4) Hungarian law</p><p>(5) Monte Carlo method</p><h3 id="分支定界法" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#分支定界法">#</a> branch and bound</h3><h2 id="_1、算法如下-求解整数规划最大化问题" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1、算法如下-求解整数规划最大化问题">#</a> 1. The algorithm is as follows (solve the integer programming maximization problem)</h2><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/dynamic_programming/dp_12.png" width="200"/><h4>Figure 1 Integer programming</h4></div><h2 id="matlab实现" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#matlab实现">#</a> MATLAB implementation</h2><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">function r=checkint(x)
-% Determine whether x(i) is an integer. If yes, r(i) returns 1, if not, returns 0
-
-%Input parameters: x X vector
-%Output parameters: r R vector
-
-for i=1:length(x)
-    if(min(abs(x(i)-floor(x(i))),abs(x(i)-ceil(x(i))))&lt;1e-3)
-        r(i)=1;
-    else
-        r(i)=0;
-    end
+<main class="ai-main" id="main"><section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/train/">Academy</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/algorithm-data/">Algorithms & data structures</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/">7 · Algorithms</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">2 dynamic programing</a><span>/</span><span>integer programming</span></nav><span class="ai-eyebrow">LESSON</span><h1>7.2.2 Integer programming</h1><p class="ai-lead">​ Here we can directly list an equation that is a 0-1 planning. Assume the variable xi, &quot;1&quot; means it is selected, and &quot;0&quot; means it is not selected.</p><div class="ai-actions"><a class="ai-button primary" href="#doc-body">Read →</a></div></div></section><section id="doc-body"><div class="ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree"><h2>This chapter</h2><div class="group">Sibling chapters</div><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/">1 geometry</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">2 dynamic programing</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/">3 math</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">4 graph</a><div class="group">Lessons</div><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/">Chapter overview</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/几何规划.html">Geometric programming</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/区间DP.html">7.2.4 Interval DP</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/整数规划.html">7.2.2 Integer programming</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/树形DP.html">7.2.3 Tree DP</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/状态压缩DP.html">7.2.5 State Compression DP</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/背包DP.html">7.2.1 Knapsack problem</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc"><p>1. Definition: If some or all of the variables in the planning are defined as integers, it is called integer planning.</p><p>2. Classification: pure integer programming and mixed integer programming.</p><p>3. Features:</p><p>(1) The original linear programming has an optimal solution, when the independent variables are restricted to integers:</p><p>​ a. If the original optimal solution is all integers, then the optimal solution still holds</p><p>b. There is no feasible solution to integer programming</p><p>c. There is a feasible solution, but it is not the original optimal solution.</p><p>4. Classification of solution methods</p><p>(1) Branch and bound method</p><p>(2) Cutting plane method</p><p>(3) Implicit enumeration method</p><p>(4) Hungarian law</p><p>(5) Monte Carlo method</p><h3 id="分支定界法" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#分支定界法">#</a> branch and bound</h3><h2 id="_1、算法如下-求解整数规划最大化问题" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1、算法如下-求解整数规划最大化问题">#</a> 1. The algorithm is as follows (solve the integer programming maximization problem)</h2><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/dynamic_programming/dp_12.png" width="200"/><h4>Figure 1 Integer programming</h4></div><h2 id="matlab实现" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#matlab实现">#</a> MATLAB implementation</h2><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">function r=checkint(x)
+% Determine whether x(i) is an integer. If yes, r(i) returns 1, if not, returns 0 %Input parameters: x X vector
+%Output parameters: r R vector for i=1:length(x) if(min(abs(x(i)-floor(x(i))),abs(x(i)-ceil(x(i))))&lt;1e-3) r(i)=1; else r(i)=0; end
 end</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">function val=isrowinmat(arow,mat)
-% is used to determine whether mat contains the same vector as arow
-
-%Input variable: arrow vector
+% is used to determine whether mat contains the same vector as arow %Input variable: arrow vector
 % mat matrix
 %Output variable: val 1 means yes, 0 means no
 val=0;
 rows=size(mat,1);
-for i=1:rows
-    temp=(mat(i,:)==arow);
-    if length(find(temp==0))==0
-        val=1;
-        return;
-    else
-        val=0;
-    end;
+for i=1:rows temp=(mat(i,:)==arow); if length(find(temp==0))==0 val=1; return; else val=0; end;
 end</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">function [x,fval,exitflag,output,lambda]=linprogdis(ifint,f,A,b,Aeq,beq,lb,ub,x0,options)
 % Usage
 % [x,fval,exitflag,output,lambda]=lpint(ifint.f,A,b,Aeq,beq)
 % [x,fval,exitflag,output,lambda]=lpint(ifint,f,A,b,Aeq,beq,lb)
 % [x,fval,exitflag,output,lambda]=lpint(ifint,f,A,b,Aeq,beq,lb,ub)
 % [x,fval,exitflag,output,lambda]=lpint(ifint,f,A,b,Aeq,beq,lb,ub,x0)
-% [x,fval,exitflag,output,lambda]=lpint(ifint,f,A,b,Aeq,beq,lb,ub,x0,options)
-
-if nargin&lt;10, options=[]; end
+% [x,fval,exitflag,output,lambda]=lpint(ifint,f,A,b,Aeq,beq,lb,ub,x0,options) if nargin&lt;10, options=[]; end
 if nargin&lt;9, x0=[]; end
 if nargin&lt;8, ub=inf*ones(size(f)); end
-if nargin&lt;7, lb=zeros(size(f)); end
-
-[x,fval,exitflag,output,lambda]=linprog(f,A,b,Aeq,beq,lb,ub,x0,options);
-
-if exitflag&lt;=0 % means that linear programming has no optimal solution
-    return
-end
-
-v1=find(ifint==1); %Find the subscript of the variable that requires integer programming
-
-temp=x(v1);% can be returned if integer programming is not required.
-if isempty(temp)
-    return
-end
-
-v2=find(checkint(temp)==0);
-if isempty(v2) % are all integers, get the most popular solution
-    return
-end
-
-k=v1(v2(1));
-
-temp1=zeros(1,length(f));
+if nargin&lt;7, lb=zeros(size(f)); end [x,fval,exitflag,output,lambda]=linprog(f,A,b,Aeq,beq,lb,ub,x0,options); if exitflag&lt;=0 % means that linear programming has no optimal solution return
+end v1=find(ifint==1); %Find the subscript of the variable that requires integer programming temp=x(v1);% can be returned if integer programming is not required.
+if isempty(temp) return
+end v2=find(checkint(temp)==0);
+if isempty(v2) % are all integers, get the most popular solution return
+end k=v1(v2(1)); temp1=zeros(1,length(f));
 temp1(k)=1;
 low=floor(x(k));
-if isrowinmat([temp1,low],[A,b])==1
-    thisA=A;
-    thisb=b;
-else
-    thisA=[A;temp1];
-    thisb=b;
-    thisb(end+1)=low;
-end
-
-[x1,fval1,exitflag1,output1,lambda1]=linprogdis(ifint,f,thisA,thisb,Aeq,beq,lb,ub,x0,options);
-
-
-temp2=zeros(1,length(f));
+if isrowinmat([temp1,low],[A,b])==1 thisA=A; thisb=b;
+else thisA=[A;temp1]; thisb=b; thisb(end+1)=low;
+end [x1,fval1,exitflag1,output1,lambda1]=linprogdis(ifint,f,thisA,thisb,Aeq,beq,lb,ub,x0,options); temp2=zeros(1,length(f));
 temp2(k)=-1;
 high=-ceil(x(k));
-if isrowinmat([temp2,high],[A,b])==1
-    thisA=A;
-    thisb=b;
-else
-    thisA=[A;temp2];
-    thisb=b;
-    thisb(end+1)=high;
-end
-
-[x2,fval2,exitflag2,output2,lambda2]=linprogdis(ifint,f,thisA,thisb,Aeq,beq,lb,ub,x0,options);
-
-if (isempty(v2) &amp;&amp; ((exitflag1&gt;0 &amp;&amp; exitflag2&lt;=0 &amp;&amp; fval&lt;=fval)||(exitflag2&gt;0 &amp;&amp; exitflag1&lt;=0 &amp;&amp; fval&lt;=fval2)||(exitflag1&gt;0 &amp;&amp; exitflag2&gt;0 &amp;&amp; fval&lt;=fval1 &amp;&amp; fval&lt;=fval2)))
-    disp('error call');
-    return ; % means they are all integers
-end
-
-if exitflag1&gt;0&amp;&amp;exitflag2&lt;=0
-     x=x1;
-     fval=fval1;
-     exitflag=exitflag1;
-     output=output1;
-     lambda=lambda1;
-elseif exitflag1&lt;=0&amp;&amp;exitflag2&gt;0
-     x=x2;
-     fval=fval2;
-     exitflag=exitflag2;
-     output=output2;
-     lambda=lambda2;
-elseif exitflag1&gt;0 &amp;&amp; exitflag2&gt;0
-    if fval1&lt;fval2
-        x=x1;
-        fval=fval1;
-        exitflag=exitflag1;
-        output=output1;
-        lambda=lambda1;
-    else
-         x=x2;
-         fval=fval2;
-         exitflag=exitflag2;
-         output=output2;
-         lambda=lambda2;
-    end
+if isrowinmat([temp2,high],[A,b])==1 thisA=A; thisb=b;
+else thisA=[A;temp2]; thisb=b; thisb(end+1)=high;
+end [x2,fval2,exitflag2,output2,lambda2]=linprogdis(ifint,f,thisA,thisb,Aeq,beq,lb,ub,x0,options); if (isempty(v2) &amp;&amp; ((exitflag1&gt;0 &amp;&amp; exitflag2&lt;=0 &amp;&amp; fval&lt;=fval)||(exitflag2&gt;0 &amp;&amp; exitflag1&lt;=0 &amp;&amp; fval&lt;=fval2)||(exitflag1&gt;0 &amp;&amp; exitflag2&gt;0 &amp;&amp; fval&lt;=fval1 &amp;&amp; fval&lt;=fval2))) disp('error call'); return ; % means they are all integers
+end if exitflag1&gt;0&amp;&amp;exitflag2&lt;=0 x=x1; fval=fval1; exitflag=exitflag1; output=output1; lambda=lambda1;
+elseif exitflag1&lt;=0&amp;&amp;exitflag2&gt;0 x=x2; fval=fval2; exitflag=exitflag2; output=output2; lambda=lambda2;
+elseif exitflag1&gt;0 &amp;&amp; exitflag2&gt;0 if fval1&lt;fval2 x=x1; fval=fval1; exitflag=exitflag1; output=output1; lambda=lambda1; else x=x2; fval=fval2; exitflag=exitflag2; output=output2; lambda=lambda2; end
 end</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>3. 0-1 type integer programming</p><p>1. Definition: The value of a variable can only be 0-1. In this case, we can actually convert different integer programs into 0-1 programs.</p><p>2. Practical issues:</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/dynamic_programming/dp_14.png" width="200"/><h4>Figure 2 Integer programming</h4></div><p>​ Here we can directly list an equation that is a 0-1 planning. Assume the variable xi, "1" means it is selected, and "0" means it is not selected.</p><p>3. Mutually exclusive constraints can be transformed into the same type.</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/dynamic_programming/dp_16.png" width="200"/><h4>Figure 3 Integer programming</h4></div><p>4. Three methods for solving integer programming</p><p>(1) Exhaustive method, this method is relatively simple = =, but the most effective, and in some cases it can only be done exhaustively.</p><p>(2) Transitional implicit enumeration method</p><p>a. First tentatively find a feasible solution X (arbitrarily bring it into the evaluation)</p><p>b. Then depending on whether you are seeking a maximum value or a minimum value, if you are seeking a maximum value, then any solution with a target value &lt;</p><p>c. Improve new filtering conditions</p><p>d. Then verify the target value and finally obtain it.</p><p>PS: How should I put it? This method is a disguised exhaustion. If you are unlucky, it will become an exhaustion. However, because the target value is compared first, the amount of calculation can be reduced, so it is still effective (but be careful not to make the mistake of repeated testing).</p><p>(3) Monte Carlo method (random sampling method)</p><p>It means choosing not to enumerate all points, but to randomly select samples to estimate the whole. If the sample is large enough, the credibility will be very high.</p><p>For example, to solve this problem:</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/dynamic_programming/dp_17.png" width="200"/><h4>Figure 4 Integer programming</h4></div><p>MATLAB programming solution:</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">function [ f,g ] = mengte( x )
 %MENGTE Type objective function and constraints for integer linear programming
 % f: refers to the objective function vector
-% g: refers to the constraint vector
-
-
-f=x(1)^2+x(2)^2+3*x(3)^2+4*x(4)^2+2*x(5)^2-8*x(1)-2*x(2)-3*x(3)-x(4)-2*x(5);
-
-g=[sum(x)-400
-   x(1)+2*x(2)+2*x(3)+x(4)+6*x(5)-800
-   2*x(1)+x(2)+6*x(3)-200
-   x(3)+x(4)+5*x(5)-200];
-
-end</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text"><code>rand('state',sum(clock));
+% g: refers to the constraint vector f=x(1)^2+x(2)^2+3*x(3)^2+4*x(4)^2+2*x(5)^2-8*x(1)-2*x(2)-3*x(3)-x(4)-2*x(5); g=[sum(x)-400 x(1)+2*x(2)+2*x(3)+x(4)+6*x(5)-800 2*x(1)+x(2)+6*x(3)-200 x(3)+x(4)+5*x(5)-200]; end</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text"><code>rand('state',sum(clock));
 p0=0;
 tic
-for i=1:10^6
-    x=99*rand(5,1);
-    x1=floor(x);x2=ceil(x);
-    [f,g]=mengte(x1);
-    if  sum(g&lt;=0)==4
-        if  p0&lt;=f
-            x0=x1;p0=f;
-        end
-    end
-    [f,g]=mengte(x2);
-    if  sum(g&lt;=0)==4
-        if  p0&lt;=f
-            x0=x2;p0=f;
-        end
-    end
-end
-    x0,p0
-</code></pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>5. Solution of 0-1 integer programming</p><p>For example, solve this assignment problem.</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/dynamic_programming/dp_18.png" width="200"/><h4>Figure 5 Assignment problem</h4></div><p>Since there are encapsulated functions in MATLAB - -, I don't need to write it in C++. . However, this question is still easy to write, and some competition questions will also appear.</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">c=[3,8,2,10,3;
-    8,7,2,9,7;
-    6,4,2,7,5;
-    8,4,2,3,5;
-    9,10,6,9,10]
-
-
-c=c(:);% becomes a column vector (method of extracting matrix)
+for i=1:10^6 x=99*rand(5,1); x1=floor(x);x2=ceil(x); [f,g]=mengte(x1); if sum(g&lt;=0)==4 if p0&lt;=f x0=x1;p0=f; end end [f,g]=mengte(x2); if sum(g&lt;=0)==4 if p0&lt;=f x0=x2;p0=f; end end
+end x0,p0
+</code></pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>5. Solution of 0-1 integer programming</p><p>For example, solve this assignment problem.</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/dynamic_programming/dp_18.png" width="200"/><h4>Figure 5 Assignment problem</h4></div><p>Since there are encapsulated functions in MATLAB - -, I don't need to write it in C++. . However, this question is still easy to write, and some competition questions will also appear.</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">c=[3,8,2,10,3; 8,7,2,9,7; 6,4,2,7,5; 8,4,2,3,5; 9,10,6,9,10] c=c(:);% becomes a column vector (method of extracting matrix)
 a=zeros(10,25);
-for i=1:5
-    a(i,(i-1)*5+1:1:5*i)=1;
-    a(5+i,i:5:25)=1;
+for i=1:5 a(i,(i-1)*5+1:1:5*i)=1; a(5+i,i:5:25)=1;
 end
 b=ones(10,1);
 [x,y]=bintprog(c,[],[],a,b);
-x=reshape(x,[5,5]),y</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-3" href="#分支定界法">分支定界法</a><a class="level-2" href="#_1、算法如下-求解整数规划最大化问题">1、算法如下（求解整数规划最大化问题）</a><a class="level-2" href="#matlab实现">MATLAB实现</a></aside></div><div class="ac-pager"><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/区间DP.html"><span>Previous</span><strong>7.2.4 区间DP</strong></a><a class="next" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/树形DP.html"><span>Next</span><strong>7.2.3 树形DP</strong></a></div></div></div></section></main>
+x=reshape(x,[5,5]),y</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-3" href="#分支定界法">branch and bound</a><a class="level-2" href="#_1、算法如下-求解整数规划最大化问题">1. The algorithm is as follows (solve the integer programming maximization problem)</a><a class="level-2" href="#matlab实现">MATLAB implementation</a></aside></div><div class="ac-pager"><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/区间DP.html"><span>Previous</span><strong>7.2.4 Interval DP</strong></a><a class="next" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/树形DP.html"><span>Next</span><strong>7.2.3 Tree DP</strong></a></div></div></div></section></main>
 <footer class="ac-footer">
 <div class="ac-footer-inner">
 <div>
@@ -238,7 +120,5 @@ x=reshape(x,[5,5]),y</pre><div aria-hidden="true" class="line-numbers"><div clas
 </div>
 </footer>
 <script defer src="/assets/academy-site.js"></script>
-<script defer src="/assets/ai-site.js"></script>
-<script defer src="/assets/academy-site.js"></script>
-</body>
+<script defer src="/assets/ai-site.js"></script> </body>
 </html>

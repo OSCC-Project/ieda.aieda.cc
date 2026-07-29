@@ -6,8 +6,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iNO · NetlistOpt | iEDA.ai</title>
-<meta content="iNO NetlistOpt引擎：扇出修复、缓冲插入与逻辑重构。Agent 可 diagnose 高扇出网络、生成 tree proposal。" name="description"/>
+<title>iNO · Netlist optimization | iEDA.ai</title>
+<meta content="iNO netlist optimization engine: fanout repair, buffer insertion, and logic restructuring. Agents can diagnose high-fanout nets and generate buffer-tree proposals." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -35,7 +35,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -86,15 +88,15 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ino</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ino</span></nav>
 <span class="ai-eyebrow">Netlist Engine · CURRENT</span>
-<h1>iNO · NetlistOpt</h1>
-<p class="ai-lead">NetlistOpt引擎：扇出修复、缓冲插入与逻辑重构。Agent 可以在Synth后为物理实现准备干净的Netlist——diagnose 高扇出网络、生成 tree proposal。</p>
+<h1>iNO · Netlist optimization</h1>
+<p class="ai-lead">Netlist optimization engine: fanout repair, buffer insertion, and logic restructuring. After synthesis, Agents prepare a clean netlist for physical implementation—diagnosing high-fanout nets and generating buffer-tree proposals.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/en/tools/eda/">工具目录</a>
+<a class="ai-button primary" href="#doc-body">Read article →</a>
+<a class="ai-button" href="/en/tools/eda/">Tool catalog</a>
 </div>
-<div class="ai-doc-meta"><span>开源 EDA</span><span>Agent 可调用</span><span>Synth-物理桥梁</span><span>GPL-3.0</span></div>
+<div class="ai-doc-meta"><span>Open-source EDA</span><span>Agent-callable</span><span>Synthesis–physical bridge</span><span>GPL-3.0</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
 <div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ino</span></div>
@@ -107,23 +109,23 @@
 </div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
-<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>Synth后</strong><span>物理前桥梁</span></div><div class="ai-metric"><strong>Agent</strong><span>可调用</span></div><div class="ai-metric"><strong>Fanout+Buffer</strong><span>双模式</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>Post-synthesis</strong><span>Pre-physical bridge</span></div><div class="ai-metric"><strong>Agent</strong><span>Callable</span></div><div class="ai-metric"><strong>Fanout + buffer</strong><span>Dual mode</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
 </div></section>
 <section><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
 
-<h2 id="核心能力">核心能力</h2>
+<h2 id="core-capabilities">Core capabilities</h2>
 
-<p>iNO（Netlist Optimization）是连接逻辑Synth与物理实现的关键桥梁。Synth工具（iMap）输出的门级Netlist在逻辑上是正确的，但从物理实现角度看可能存在大量需要修复的问题：高扇出网络（一条 net 驱动数百个 sink）、缺少必要的缓冲级、逻辑冗余、以及不适合后端PlaceRoute的结构。iNO 在 iMap 输出与 iFP 物理规划之间执行这些<strong>Netlist清理与物理准备</strong>工作。</p>
+<p>iNO (Netlist Optimization) is the critical bridge between logic synthesis and physical implementation. Gate-level netlists from synthesis tools (iMap) are logically correct but often need fixes before place and route: high-fanout nets (one net driving hundreds of sinks), missing buffer stages, logic redundancy, and structures ill-suited for backend placement and routing. iNO performs this <strong>netlist cleanup and physical preparation</strong> between iMap output and iFP floorplanning.</p>
 
-<p>Agent 将 iNO 用作<strong>Netlist质量诊断与自动修复</strong>的核心工具。具体场景包括：<strong>高扇出网络诊断</strong>——Agent 调用 iNO 扫描Netlist，找出所有超过 max_fanout 阈值的 net，生成每条的 fanout 分布报告；对于超过阈值的高扇出 net，iNO 自动生成缓冲树插入 proposal（N 叉缓冲树结构），Agent 评审后 apply；<strong>物理准备检查</strong>——在Netlist进入 floorplanning 前，Agent 运行 iNO 的全模式Opt（fanout+buffer+full），确保所有 net 的驱动能力、扇出、以及逻辑层级都满足后端工具的要求；<strong>面积-Timing trade-off 分析</strong>——Agent 尝试不同的 max_fanout 参数（16/32/64），比较插入的 buffer 数量和面积增长，选择最优的 trade-off 点。</p>
+<p>Agents use iNO as the core tool for <strong>netlist quality diagnosis and automatic repair</strong>. Typical scenarios include: <strong>high-fanout diagnosis</strong>—Agents call iNO to scan the netlist, find all nets exceeding the max_fanout threshold, and generate per-net fanout reports; for violators, iNO proposes N-ary buffer trees for Agent review and application; <strong>physical readiness checks</strong>—before floorplanning, Agents run iNO in full mode (fanout+buffer+full) to ensure drive strength, fanout, and logic depth meet backend requirements; <strong>area–timing trade-off analysis</strong>—Agents try different max_fanout values (16/32/64), compare buffer count and area growth, and pick the optimal trade-off.</p>
 
-<p>在 AI 辅助场景下，Agent 可以收集 iNO 修复的历史数据（哪些类型的 net 容易出现高扇出、哪种 buffer 插入策略在不同工艺下效果最优），训练预测模型在网络Synth阶段就预判需要多少 buffer 资源——在 floorplan 阶段预留足够的 buffer 放置区域，避免Place阶段因 buffer 无处放置而导致的拥塞。</p>
+<p>In AI-assisted flows, Agents can collect iNO repair history (which net types tend toward high fanout, which buffer strategies work best per process) and train models to predict buffer resources at synthesis time—reserving buffer placement regions during floorplanning to avoid congestion when buffers have nowhere to go.</p>
 
-<p>iNO 支持三种Opt模式：fanout 模式仅修复扇出违例（最小化改动）；buffer 模式在修复扇出的同时做缓冲链Opt（确保信号完整性）；full 模式执行完整的Netlist重构（包括逻辑冗余消除、反相器对合并、constant propagation 等通用NetlistOpt）。Agent 可根据流程阶段选择合适模式——Synth刚结束时用 full 做彻底清理，ECO 阶段用 fanout 做最小改动。</p>
+<p>iNO supports three optimization modes: fanout mode fixes fanout violations only (minimal change); buffer mode repairs fanout and optimizes buffer chains (signal integrity); full mode runs complete netlist restructuring (logic redundancy removal, inverter-pair merging, constant propagation, and other general optimizations). Agents pick the mode by flow stage—full cleanup right after synthesis, fanout-only for minimal ECO changes.</p>
 
-<h2 id="agent-调用方式">Agent 调用方式</h2>
+<h2 id="agent-calling-patterns">Agent calling patterns</h2>
 
 <div class="ai-tabs">
 <div class="ai-tab active">Python</div>
@@ -133,12 +135,12 @@
 
 <div class="ai-panel active">
 <div class="ai-code-panel">
-<pre><code><span class="c"># Agent 调用 iNO 做NetlistOpt</span>
+<pre><code><span class="c"># Agent calls iNO for netlist optimization</span>
 <span class="k">from</span> ieda_client <span class="k">import</span> IEDAClient
 
 client = IEDAClient()
 
-<span class="c"># 基础Opt —— 修复高扇出</span>
+<span class="c"># Basic optimization — repair high fanout</span>
 result = client.call(<span class="s">"iNO.optimize"</span>,
     design_ref=<span class="s">"snap_7f3a"</span>,
     max_fanout=<span class="m">32</span>)
@@ -147,13 +149,13 @@ result = client.call(<span class="s">"iNO.optimize"</span>,
 <span class="k">print</span>(<span class="s">f"Buffers inserted:       </span>{result[<span class="s">'buffers_inserted'</span>]}<span class="s">"</span>)
 <span class="k">print</span>(<span class="s">f"Area change:            </span>{result[<span class="s">'area_change'</span>]:+.2f}%<span class="s">"</span>)
 
-<span class="c"># Agent 可先 diagnose 再决定 optimize 参数</span>
+<span class="c"># Agent can diagnose first, then choose optimize parameters</span>
 diag = client.call(<span class="s">"iNO.diagnose"</span>,
     design_ref=<span class="s">"snap_7f3a"</span>)
 high_fanout_nets = [n <span class="k">for</span> n <span class="k">in</span> diag <span class="k">if</span> n[<span class="s">'fanout'</span>] > <span class="m">64</span>]
 <span class="k">print</span>(<span class="s">f"Critical high-fanout nets: </span>{<span class="k">len</span>(high_fanout_nets)}<span class="s">"</span>)
 
-<span class="c"># 全模式Opt —— 尽量清理Netlist</span>
+<span class="c"># Full-mode optimization — thorough netlist cleanup</span>
 result = client.call(<span class="s">"iNO.optimize"</span>,
     design_ref=<span class="s">"snap_7f3a"</span>,
     max_fanout=<span class="m">32</span>,
@@ -176,7 +178,7 @@ result = client.call(<span class="s">"iNO.optimize"</span>,
 
 <div class="ai-panel">
 <div class="ai-code-panel">
-<pre><code><span class="c"># Tcl 交互式NetlistOpt</span>
+<pre><code><span class="c"># Tcl interactive netlist optimization</span>
 iNO::set_design snap_7f3a
 iNO::set_max_fanout 32
 iNO::set_optimization_mode full
@@ -187,92 +189,92 @@ iNO::write_netlist -output snap_7f3a.opt.v</code></pre>
 </div>
 </div>
 
-<h2 id="输入输出契约">输入 / 输出契约</h2>
+<h2 id="input-output-contract">Input / output contract</h2>
 
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>设计实例标识符（含Synth后Netlist）</td></tr>
-<tr><td><code>max_fanout</code></td><td>int</td><td>是</td><td>最大允许扇出数（超过则插入缓冲树）</td></tr>
-<tr><td><code>buffer_types</code></td><td>string[]</td><td>否</td><td>可用缓冲器/反相器类型列表</td></tr>
-<tr><td><code>optimization_mode</code></td><td>"fanout"|"buffer"|"full"</td><td>否</td><td>Opt模式（默认 fanout）</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>Design instance ID (includes post-synthesis netlist)</td></tr>
+<tr><td><code>max_fanout</code></td><td>int</td><td>Yes</td><td>Maximum allowed fanout (buffer trees inserted when exceeded)</td></tr>
+<tr><td><code>buffer_types</code></td><td>string[]</td><td>No</td><td>Available buffer/inverter cell types</td></tr>
+<tr><td><code>optimization_mode</code></td><td>"fanout"|"buffer"|"full"</td><td>No</td><td>Optimization mode (default: fanout)</td></tr>
 </tbody>
 </table>
 
 <table style="margin-top:1.5rem">
-<thead><tr><th>返回字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Return field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>optimized_netlist_ref</code></td><td>string</td><td>Opt后Netlist在 iDB 中的引用 ID</td></tr>
-<tr><td><code>fanout_violations_fixed</code></td><td>int</td><td>修复的扇出违例数量</td></tr>
-<tr><td><code>buffers_inserted</code></td><td>int</td><td>插入的缓冲器/反相器总数</td></tr>
-<tr><td><code>area_change</code></td><td>float</td><td>面积变化百分比（正值表示增加）</td></tr>
+<tr><td><code>optimized_netlist_ref</code></td><td>string</td><td>Optimized netlist reference ID in iDB</td></tr>
+<tr><td><code>fanout_violations_fixed</code></td><td>int</td><td>Number of fanout violations repaired</td></tr>
+<tr><td><code>buffers_inserted</code></td><td>int</td><td>Total buffers/inverters inserted</td></tr>
+<tr><td><code>area_change</code></td><td>float</td><td>Area change percentage (positive = increase)</td></tr>
 </tbody>
 </table>
 
-<h2 id="在流程中的位置">在流程中的位置</h2>
+<h2 id="role-in-the-flow">Role in the flow</h2>
 
 <pre style="background:var(--ai-surface2);padding:1.5rem;border-radius:12px;font-family:var(--ai-mono);line-height:1.8;overflow-x:auto">
   RTL Source
         │
         ▼
   ┌─────────────┐
-  │    iMap     │  逻辑Synth（RTL → Gate Netlist）
+  │    iMap     │  Logic synthesis (RTL → gate netlist)
   │  Synthesis   │
   └──────┬──────┘
          │  raw netlist (may have high fanout)
          ▼
   ┌─────────────┐
-  │   <b>iNO</b>      │  ← <span style="color:var(--ai-accent)">当前工具：NetlistOpt</span>
+  │   <b>iNO</b>      │  ← <span style="color:var(--ai-accent)">Current tool: Netlist optimization</span>
   │ Netlist Opt  │
   └──────┬──────┘
          │  cleaned netlist
          ▼
   ┌─────────────┐
-  │    iFP      │  Floorplan规划（物理实现第一步）
+  │    iFP      │  Floorplanning (first physical step)
   │  Floorplan   │
   └──────┬──────┘
          │
-    ... 后续步骤 ...
+    ... Later steps ...
 </pre>
 
 <div class="ai-inline-facts" style="margin-top:1rem">
-<span><strong>上游：</strong>iMap（逻辑Synth输出门级Netlist）</span>
-<span><strong>下游：</strong>iFP（Floorplan规划，需要干净Netlist做物理规划）</span>
-<span><strong>协同：</strong>iMap（Synth质量影响 iNO 修复量）· iFP（buffer 插入量影响 floorplan 面积预留）</span>
+<span><strong>Upstream:</strong> iMap (logic synthesis gate-level netlist)</span>
+<span><strong>Downstream:</strong> iFP (floorplanning; requires a clean netlist)</span>
+<span><strong>Collaborates with:</strong> iMap (synthesis quality drives iNO repair volume) · iFP (buffer count affects floorplan area budget)</span>
 </div>
 
-<h2 id="相关资源">相关资源</h2>
+<h2 id="related-resources">Related resources</h2>
 
 <div class="ai-child-grid">
 <div class="ai-child-card">
-<h4>论文</h4>
+<h4>Paper</h4>
 <p>Bartlett KA, et al. "Synthesis and Optimization of Multilevel Logic under Timing Constraints." <em>IEEE TCAD</em>, 1986.</p>
-<a class="ai-button" href="#">查看 →</a>
+<a class="ai-button" href="#">View →</a>
 </div>
 <div class="ai-child-card">
-<h4>论文</h4>
+<h4>Paper</h4>
 <p>Alpert CJ, et al. "Buffer Insertion for Noise and Delay Optimization." <em>IEEE TCAD</em>, 1999.</p>
-<a class="ai-button" href="#">查看 →</a>
+<a class="ai-button" href="#">View →</a>
 </div>
 <div class="ai-child-card">
-<h4>关联工具</h4>
-<p>iMap · 逻辑Synth —— iNO 的上游，Synth质量决定了 iNO 需要修复的问题数量。</p>
+<h4>Related tool</h4>
+<p>iMap · Logic synthesis — upstream; synthesis quality determines how much iNO must repair.</p>
 <a class="ai-button" href="/en/tools/eda/imap.html">iMap →</a>
 </div>
 <div class="ai-child-card">
-<h4>关联工具</h4>
-<p>iFP · Floorplan规划 —— iNO 输出的干净Netlist是 floorplanning 的必备输入。</p>
+<h4>Related tool</h4>
+<p>iFP · Floorplanning — iNO's clean netlist is the required input for floorplanning.</p>
 <a class="ai-button" href="/en/tools/eda/ifp.html">iFP →</a>
 </div>
 <div class="ai-child-card">
 <h4>GitHub</h4>
-<p>iNO 源代码于 iEDA 仓库相关NetlistOpt模块路径下。</p>
+<p>iNO source lives in the iEDA repository netlist-optimization modules.</p>
 <a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub →</a>
 </div>
 <div class="ai-child-card">
 <h4>Team</h4>
-<p>iNO 由 iEDA Community维护，欢迎贡献 buffer insertion 和 logic restructuring 相关算法。</p>
-<a class="ai-button" href="/en/publicity/connection.html">联系 →</a>
+<p>iNO is maintained by the iEDA community; contributions welcome for buffer insertion and logic restructuring algorithms.</p>
+<a class="ai-button" href="/en/publicity/connection.html">Contact →</a>
 </div>
 </div>
 
@@ -280,21 +282,21 @@ iNO::write_netlist -output snap_7f3a.opt.v</code></pre>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>从Synth到物理——架一座干净的桥梁</h2>
-<p>自动诊断高扇出网络，智能插入缓冲树，让Netlist以最佳状态进入物理实现。</p>
+<h2>From synthesis to physical—a clean bridge</h2>
+<p>Automatically diagnose high-fanout nets, insert buffer trees intelligently, and deliver netlists ready for physical implementation.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/aieda/">AiEDA intelligence layer →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

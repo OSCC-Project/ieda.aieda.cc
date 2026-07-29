@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>设计流程 | iEDA.ai</title>
-<meta content="用 iFlow 把设计输入、配置和点工具组织成可复现的自动化流程。" name="description"/>
+<title>iFlow 流程 | iEDA.ai</title>
+<meta content="iFlow：RTL→GDS 自动化入口。直接打开运行脚本与后端流程说明，无需多层目录下钻。" name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">跳到主要内容</a>
@@ -36,7 +36,9 @@
 <a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
 <a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
 <a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
-<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 总览</strong><span>RTL→GDS 自动化入口</span></a>
+<a href="/tools/auto-scripts/iEDA_script.html"><strong>iFlow 脚本</strong><span>run_iEDA · 模块脚本</span></a>
+<a href="/tools/auto-scripts/iflow.html"><strong>流程说明</strong><span>后端设计流程介绍</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/tools/infra/">Agent 平台</a>
 <div class="ai-drop-panel">
@@ -87,46 +89,82 @@
 <main class="ai-main" id="main">
 <section class="ai-hero"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<span class="ai-eyebrow">AUTO SCRIPTS · iFLOW</span>
-<h1>一条脚本，<br/><span class="ai-gradient">跑通 RTL 到 GDS</span></h1>
-<p class="ai-lead">用 iFlow 把设计输入、配置和点工具组织成可复现的自动化流程。</p>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/eda/">工具链</a><span>/</span><span>iFlow</span></nav>
+<span class="ai-eyebrow">IFLOW · RTL → GDS</span>
+<h1>iFlow 流程<br/><span class="ai-gradient">一页进入，两步直达</span></h1>
+<p class="ai-lead">不必再绕多层目录：从这里直接打开运行脚本或后端流程说明，或去 GitHub 克隆后一键跑通示例设计。</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/tools/ieda-tools/">返回点工具 →</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub ↗</a>
+<a class="ai-button primary" href="/tools/auto-scripts/iEDA_script.html">打开运行脚本 →</a>
+<a class="ai-button" href="/tools/auto-scripts/iflow.html">流程说明</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub ↗</a>
 </div>
-<div class="ai-inline-facts"><span>一键运行</span><span>示例设计</span><span>Sky130 支持</span><span>结果可复现</span></div>
+<div class="ai-inline-facts"><span>扁平入口</span><span>Sky130 示例</span><span>可独立跑阶段</span><span>结果可复现</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
-<div class="ai-terminal-bar"><i></i><i></i><i></i><span>iEDA.ai — rtl2gds</span></div>
-<pre><span class="c"># iEDA 开放设计栈</span>
-<span class="p">$ ./iEDA -script iFlow/run_iEDA.tcl</span>
-<span class="ok">[iDB ] 载入统一设计状态      ok</span>
-<span class="ok">[iPL ] 完成布局              ok</span>
-<span class="ok">[iRT ] 完成布线              ok</span>
-<span class="ok">[iSTA] 时序分析              ok</span>
-<span class="v">→ design state ready for AI</span></pre>
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>iEDA.ai — iFlow</span></div>
+<pre><span class="c"># one-command RTL → GDS</span>
+<span class="p">$ </span>python3 run_iEDA.py
+<span class="ok">[iMap] synthesis              ok</span>
+<span class="ok">[iPL ] placement              ok</span>
+<span class="ok">[iRT ] routing                ok</span>
+<span class="ok">[iSTA] timing                 ok</span>
+<span class="v">→ open docs next door</span></pre>
 </div>
 </div></section>
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-section"><div class="ai-wrap">
-<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>01</strong><span>一键运行</span></div><div class="ai-metric"><strong>02</strong><span>示例设计</span></div><div class="ai-metric"><strong>03</strong><span>Sky130 支持</span></div><div class="ai-metric"><strong>04</strong><span>结果可复现</span></div></div>
-<div class="ai-section-heading ai-reveal" style="margin-top:5rem">
-<span class="ai-eyebrow">能力地图</span>
-<h2>自动化能力</h2>
-<p>从示例设计开始，再替换为你自己的 RTL。</p>
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">直达文档</span>
+<h2>两个入口，覆盖流程与脚本</h2>
+<p>总览页只负责分流；正文都在同级页面，无需再下钻。</p>
 </div>
-<div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="/tools/auto-scripts/"><span class="ai-pill">IFLOW</span><h3>流程脚本</h3><p>组织综合到签核的完整命令与配置。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-platform/"><span class="ai-pill">INPUT</span><h3>设计输入</h3><p>网表、约束、工艺库与设计参数统一接入。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/"><span class="ai-pill">ENGINE</span><h3>点工具调度</h3><p>按阶段调用 iPL、iCTS、iRT、iSTA 等引擎。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="/aieda/library/"><span class="ai-pill">EXPORT</span><h3>状态导出</h3><p>把中间设计状态交给 AiEDA 做特征提取。</p><span class="ai-card-link">了解更多</span></a></div>
+<div class="ai-bento">
+<a class="ai-card ai-reveal wide accent" href="/tools/auto-scripts/iEDA_script.html">
+<span class="ai-pill">01 · SCRIPTS</span>
+<h3>iFlow 运行脚本</h3>
+<p>模块划分、目录结构、run_iEDA 顶层调用，以及各阶段脚本如何独立运行。</p>
+<span class="ai-card-link">打开脚本说明 →</span>
+</a>
+<a class="ai-card ai-reveal wide accent" href="/tools/auto-scripts/iflow.html">
+<span class="ai-pill">02 · FLOW</span>
+<h3>后端设计流程说明</h3>
+<p>从综合到签核的后端流程概念：约束、库文件、路径时序与形式验证要点。</p>
+<span class="ai-card-link">打开流程说明 →</span>
+</a>
+<a class="ai-card ai-reveal" href="/tools/eda/">
+<span class="ai-pill">TOOLS</span>
+<h3>点工具矩阵</h3>
+<p>需要查某个引擎 API 时，从这里进入 iMap / iPL / iRT / iSTA 等页面。</p>
+<span class="ai-card-link">查看工具 →</span>
+</a>
+<a class="ai-card ai-reveal" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">
+<span class="ai-pill">GITHUB</span>
+<h3>仓库与示例设计</h3>
+<p>克隆源码、构建后直接跑 Sky130 示例；文档与脚本同仓维护。</p>
+<span class="ai-card-link">打开仓库 ↗</span>
+</a>
+</div>
 </div></section>
 <section class="ai-section tint"><div class="ai-wrap">
-<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">RTL → GDSII</span><h2>一套数据库，贯穿整个流程</h2></div>
-<div class="ai-flow ai-reveal"><div class="ai-flow-step"><small>01</small><h3>iMap</h3><p>逻辑综合</p></div><div class="ai-flow-step"><small>02</small><h3>iFP</h3><p>布图规划</p></div><div class="ai-flow-step"><small>03</small><h3>iPDN</h3><p>电源网络</p></div><div class="ai-flow-step"><small>04</small><h3>iPL</h3><p>布局</p></div><div class="ai-flow-step"><small>05</small><h3>iCTS</h3><p>时钟树</p></div><div class="ai-flow-step"><small>06</small><h3>iTO</h3><p>优化</p></div><div class="ai-flow-step"><small>07</small><h3>iRT</h3><p>布线</p></div><div class="ai-flow-step"><small>08</small><h3>iDRC</h3><p>规则检查</p></div></div></div></section>
+<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">RTL → GDSII</span><h2>脚本串联的阶段</h2><p>点击阶段可跳到对应点工具页（可选深入）。</p></div>
+<div class="ai-flow ai-reveal">
+<a class="ai-flow-step" href="/tools/eda/imap.html"><small>01</small><h3>iMap</h3><p>逻辑综合</p></a>
+<a class="ai-flow-step" href="/tools/eda/ifp.html"><small>02</small><h3>iFP</h3><p>布图规划</p></a>
+<a class="ai-flow-step" href="/tools/eda/ipdn.html"><small>03</small><h3>iPDN</h3><p>电源网络</p></a>
+<a class="ai-flow-step" href="/tools/eda/ipl.html"><small>04</small><h3>iPL</h3><p>布局</p></a>
+<a class="ai-flow-step" href="/tools/eda/icts.html"><small>05</small><h3>iCTS</h3><p>时钟树</p></a>
+<a class="ai-flow-step" href="/tools/eda/ito.html"><small>06</small><h3>iTO</h3><p>优化</p></a>
+<a class="ai-flow-step" href="/tools/eda/irt.html"><small>07</small><h3>iRT</h3><p>布线</p></a>
+<a class="ai-flow-step" href="/tools/eda/idrc.html"><small>08</small><h3>iDRC</h3><p>规则检查</p></a>
+</div>
+</div></section>
 <section class="ai-cta"><div class="ai-wrap">
 <div class="ai-cta-box ai-reveal">
-<h2>马上跑通示例设计</h2>
-<p>克隆仓库、构建工具，然后执行 iFlow 脚本。</p>
+<h2>从脚本页开始跑通示例</h2>
+<p>推荐路径：总览 → 运行脚本 → GitHub 示例设计。</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/tools/ieda-tools/">返回点工具 →</a>
-<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+<a class="ai-button primary" href="/tools/auto-scripts/iEDA_script.html">运行脚本 →</a>
+<a class="ai-button" href="/tools/auto-scripts/iflow.html">流程说明</a>
 </div>
 </div></div></section>
 </main>

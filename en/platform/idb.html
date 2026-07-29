@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iDB � 统一设计数据库 | iEDA.ai</title>
-<meta content="iDB——设计状态的唯一真值：snapshot、typed delta、DirtySet、CAS commit、Stable ID。所有工具和Agent共享同一份内存数据。" name="description"/>
+<title>iDB · Unified design database | iEDA.ai</title>
+<meta content="iDB—the single source of truth for design state: snapshot, typed delta, DirtySet, CAS commit, Stable ID. All tools and Agents share the same in-memory data." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,18 +89,18 @@
 <main class="ai-main" id="main">
 <section class="ai-doc-hero-lite"><div class="ai-wrap">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/platform/">Unified base</a><span>/</span><span>iDB</span></nav>
-<h1>iDB � 设计状态的唯一真值</h1>
-<p class="ai-lead">iDB 是 iEDA.ai Unified base的核心——所有工具和 Agent 共享同一份内存设计状态。不是文件交换，不是 IPC 协议，而是直接读写同一块内存中的 DesignState。</p>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/platform/">Unified base</a><span>/</span><span>iDB</span></nav>
+<h1>iDB · Single source of truth for design state</h1>
+<p class="ai-lead">iDB is the core of the iEDA.ai unified base—all tools and Agents share one in-memory design state. Not file handoff or IPC—direct read/write of DesignState in shared memory.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">CORE</span>
 <span class="ai-pill">CURRENT</span>
 <span class="ai-pill">C++20</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#core">核心能力 ↓</a>
-<a class="ai-button" href="#agent-usage">Agent 调用</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">源码 ↗</a>
+<a class="ai-button primary" href="#core">Core capabilities ↓</a>
+<a class="ai-button" href="#agent-usage">Agent usage</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">Source ↗</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -113,40 +115,40 @@
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-doc-layout"><div class="ai-wrap">
 <aside class="ai-toc">
-<h4>目录</h4>
+<h4>Contents</h4>
 <ul>
-<li><a href="#core">核心能力</a></li>
-<li><a href="#agent-usage">Agent 调用方式</a></li>
-<li><a href="#contract">输入/输出契约</a></li>
-<li><a href="#arch">在架构中的位置</a></li>
-<li><a href="#related">相关页面</a></li>
+<li><a href="#core">Core capabilities</a></li>
+<li><a href="#agent-usage">Agent calling patterns</a></li>
+<li><a href="#contract">Input / output contract</a></li>
+<li><a href="#arch">Place in architecture</a></li>
+<li><a href="#related">Related pages</a></li>
 </ul>
 </aside>
 <article class="ai-doc" id="core">
-<h2>核心能力</h2>
+<h2>Core capabilities</h2>
 <div class="ai-child-grid">
 <div class="ai-child-card">
 <h3>Snapshot</h3>
-<p>任意时刻的完整设计状态快照。Agent 在实验不同Opt策略时可以快速回滚到任意 snapshot，对比不同分支的结果差异——snapshot 是整个 Agent 实验循环的基础。</p>
+<p>Full design-state snapshot at any moment. Agents roll back to any snapshot when exploring optimization strategies and compare branch outcomes—snapshots anchor the Agent experiment loop.</p>
 </div>
 <div class="ai-child-card">
 <h3>Typed Delta</h3>
-<p>两次 snapshot 之间的结构化差异描述。不是简单的 diff，而是类型化的变更记录——知道哪些 cell 被移动、哪些 net 被重连、哪些Timing路径受影响。Agent 通过 delta 理解每次变更的精确影响范围。</p>
+<p>Structured difference between snapshots—not a raw diff but typed change records: which cells moved, nets rewired, timing paths affected. Agents use delta to understand precise change impact.</p>
 </div>
 <div class="ai-child-card">
 <h3>DirtySet</h3>
-<p>追踪自上次 oracle 验证后被修改的对象集合。Agent 做增量分析时不需要扫描整个设计——只关注 dirty region 中的对象，将增量计算的成本降到最低。</p>
+<p>Tracks objects modified since last oracle verification. Incremental analysis scans only the dirty region, minimizing incremental compute cost.</p>
 </div>
 <div class="ai-child-card">
 <h3>CAS Commit</h3>
-<p>compare-and-swap 提交语义。Agent 的多个候选计划不能同时修改 main head——CAS 确保只有一个 plan 能够成功提交，其余需要 rebase 到最新 snapshot 后重新验证。</p>
+<p>Compare-and-swap commit semantics. Multiple candidate plans cannot modify main head concurrently—CAS ensures one successful commit; others rebase to the latest snapshot and re-verify.</p>
 </div>
 <div class="ai-child-card">
 <h3>Stable ID</h3>
-<p>跨 snapshot 稳定的对象标识。Agent 可以追踪同一个 cell/net 在不同版本中的变化轨迹——这个 cell 在 snap_0001 中的位置、在 snap_0007 中被移动到哪里、在 snap_0012 中的Timing slack 又是多少。</p>
+<p>Stable object IDs across snapshots. Agents track the same cell/net across versions—position in snap_0001, move in snap_0007, timing slack in snap_0012.</p>
 </div>
 </div>
-<h2 id="agent-usage">Agent 调用方式</h2>
+<h2 id="agent-usage">Agent calling patterns</h2>
 <div class="ai-reveal" data-tabs>
 <div class="ai-tabs">
 <button class="ai-tab active" data-tab="python" type="button">Python</button>
@@ -213,50 +215,50 @@ iDB::delta -from snap_7f3a -to snap_8b2c
 iDB::commit -proposal prop_a3k9 -expected_head snap_7f3a</pre>
 </div>
 </div>
-<h2 id="contract">输入/输出契约</h2>
+<h2 id="contract">Input / output contract</h2>
 <h3>SnapshotRequest → SnapshotRef</h3>
 <pre><code>SnapshotRequest {
-  design_ref: DesignRef        // 设计引用
-  label?: str                  // 可选的快照标签
+  design_ref: DesignRef        // Design reference
+  label?: str                  // Optional snapshot label
 }
 
 SnapshotRef {
-  id: str                      // 快照唯一标识, e.g. "snap_7f3a"
-  time: Timestamp              // ISO 8601 时间戳
-  cell_count: int              // 快照时的 cell 总数
-  net_count: int               // 快照时的 net 总数
-  label?: str                  // 快照标签
+  id: str                      // Unique snapshot ID, e.g. "snap_7f3a"
+  time: Timestamp              // ISO 8601 timestamp
+  cell_count: int              // Cell count at snapshot
+  net_count: int               // Net count at snapshot
+  label?: str                  // Snapshot label
 }</code></pre>
 <h3>DeltaRequest → DesignDelta</h3>
 <pre><code>DeltaRequest {
-  from: SnapshotRef            // 起始快照
-  to: SnapshotRef              // 结束快照
-  scope?: DeltaScope           // 可选的范围筛选 (CELL | NET | TIMING | ALL)
+  from: SnapshotRef            // Source snapshot
+  to: SnapshotRef              // Target snapshot
+  scope?: DeltaScope           // Optional scope filter (CELL | NET | TIMING | ALL)
 }
 
 DesignDelta {
-  moved_cells: []CellMove      // 被移动的 cell 列表
-  new_nets: []NetChange        // 新增或变更的 net
-  timing_changes: []TimingDelta // Timing变化
-  drc_changes: []DRCDelta      // DRC 违例变化
+  moved_cells: []CellMove      // Moved cells
+  new_nets: []NetChange        // New or changed nets
+  timing_changes: []TimingDelta // Timing changes
+  drc_changes: []DRCDelta      // DRC violation changes
 }</code></pre>
 <h3>CommitRequest (CAS) → CommitResult</h3>
 <pre><code>CommitRequest {
-  proposal_id: str             // 提议标识
-  expected_head: str           // CAS 期望的 head snapshot
-  delta: DesignDelta           // 提议的变更 delta
+  proposal_id: str             // Proposal identifier
+  expected_head: str           // Expected head snapshot for CAS
+  delta: DesignDelta           // Proposed change delta
 }
 
 CommitResult {
-  committed: bool              // CAS 是否成功
-  new_head?: str               // 成功时的新 head snapshot id
-  conflict_with?: str          // 失败时冲突的 head snapshot id
-  reason?: str                 // 失败原因
+  committed: bool              // Whether CAS succeeded
+  new_head?: str               // New head snapshot ID on success
+  conflict_with?: str          // Conflicting head snapshot ID on failure
+  reason?: str                 // Failure reason
 }</code></pre>
-<h2 id="arch">在架构中的位置</h2>
+<h2 id="arch">Place in architecture</h2>
 <pre><code>                    ┌──────────────────────────────────────┐
                     │              iDB                      │
-                    │      (统一设计数据库——唯一真值)         │
+                    │      (Unified design database—single source of truth)         │
                     │                                      │
                     │  ┌─────────┐  ┌──────────┐           │
                     │  │Snapshot │  │  Delta   │           │
@@ -281,21 +283,21 @@ CommitResult {
                                              └──────┬──────┘
                                                     │
                                               LLM Agent</code></pre>
-<h2 id="related">相关页面</h2>
+<h2 id="related">Related pages</h2>
 <div class="ai-child-grid">
 <div class="ai-child-card">
-<h3>Platform 总览</h3>
-<p>了解Unified base的Five modules如何协同工作。</p>
+<h3>Platform overview</h3>
+<p>See how the five unified-base modules work together.</p>
 <a class="ai-button" href="/en/platform/">Platform →</a>
 </div>
 <div class="ai-child-card">
 <h3>Interface</h3>
-<p>Agent 如何通过多协议网关安全访问 iDB。</p>
+<p>How Agents access iDB securely via the multi-protocol gateway.</p>
 <a class="ai-button" href="/en/platform/interface.html">Interface →</a>
 </div>
 <div class="ai-child-card">
 <h3>Evaluation</h3>
-<p>每次修改的质量门禁——iDB commit 的前提。</p>
+<p>Quality gate for every change—a prerequisite for iDB commit.</p>
 <a class="ai-button" href="/en/platform/evaluation.html">Evaluation →</a>
 </div>
 </div>

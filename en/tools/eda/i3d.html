@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>i3D-iPKG · 3D 与封装 | iEDA.ai</title>
-<meta content="i3D-iPKG 是多 die 坐标管理、bump/接口规划、package 早期分析引擎。Agent 可以管理 multi-die state、做早期 bump assignment 和跨 die Timing契约。当前为孵化期 (Wave 4)，从 adapter 起步。" name="description"/>
+<title>i3D-iPKG · 3D IC & packaging | iEDA.ai</title>
+<meta content="i3D-iPKG manages multi-die coordinates, bump/interface planning, and early package analysis. Agents manage multi-die state, run early bump assignment, and define cross-die timing contracts. Incubating (Wave 4), adapter-first." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,19 +89,19 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>i3d</span></nav>
-<span class="ai-eyebrow">3D/Package Engine · <strong style="color:var(--ai-accent)">孵化中</strong> · GREENFIELD</span>
-<h1>i3D-iPKG · 3D 与封装</h1>
-<p class="ai-lead">多 die 坐标管理、bump/接口规划、package 早期分析引擎。Agent 可以管理 multi-die state、做早期 bump assignment 和跨 die Timing契约。当前为孵化期 (Wave 4)，从 adapter 起步。</p>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>i3d</span></nav>
+<span class="ai-eyebrow">3D/Package Engine · <strong style="color:var(--ai-accent)">Incubating</strong> · GREENFIELD</span>
+<h1>i3D-iPKG · 3D IC & packaging</h1>
+<p class="ai-lead">Multi-die coordinate management, bump/interface planning, and early package analysis. Agents manage multi-die state, run early bump assignment, and define cross-die timing contracts. Incubating (Wave 4), adapter-first.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">查看Details →</a>
+<a class="ai-button primary" href="#doc-body">View details →</a>
 <a class="ai-button" href="/en/tools/eda/">EDA tools</a>
 </div>
-<div class="ai-doc-meta"><span>孵化中 · D4</span><span>Wave 4</span><span>GREENFIELD</span><span>Adapter 起步</span></div>
+<div class="ai-doc-meta"><span>Incubating · D4</span><span>Wave 4</span><span>GREENFIELD</span><span>Adapter-first</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
-<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — i3d (孵化中)</span></div>
-<pre><span class="c"># 3D 封装分析 (孵化中)</span>
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — i3d (incubating)</span></div>
+<pre><span class="c"># 3D packaging analysis (incubating)</span>
 <span class="p">$ agent call i3D.analyze</span>
 <span class="ok">[3d   ] die_a ↔ die_b mapped    ok</span>
 <span class="ok">[bump ] 240 bumps assigned       ok</span>
@@ -110,15 +112,15 @@
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
-<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 <ul>
-<li><strong>多 Die 坐标管理</strong>：管理 2.5D/3D 封装中多个 die 在 interposer/package 上的相对位置与旋转状态。</li>
-<li><strong>Bump/接口规划</strong>：早期 bump assignment——规划 die-to-die 和 die-to-package 的物理连接点与信号映射。</li>
-<li><strong>跨 Die Timing契约</strong>：建立跨 die 接口的Timing预算与约束，为各 die 的独立物理设计提供边界条件。</li>
-<li><strong>Package 早期分析</strong>：封装层面的Power/热/信号完整性早期评估，在 die 级设计完成前识别风险。</li>
-<li><strong>孵化路线</strong>：Wave 4 孵化期，从外部 3D-IC 工具 adapter 起步，逐步建立自研多 die 管理能力。</li>
+<li><strong>Multi-die coordinate management</strong>: Track relative position and rotation of dies on the interposer/package in 2.5D/3D packages.</li>
+<li><strong>Bump / interface planning</strong>: Early bump assignment—map die-to-die and die-to-package connections and signals.</li>
+<li><strong>Cross-die timing contracts</strong>: Set timing budgets and constraints at die interfaces as boundaries for independent physical design.</li>
+<li><strong>Early package analysis</strong>: Package-level power/thermal/SI screening before die-level design completes.</li>
+<li><strong>Incubation roadmap</strong>: Wave 4—start from external 3D-IC adapters, then build native multi-die management.</li>
 </ul>
-<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<h2 id="agent-calling-patterns" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-calling-patterns">#</a> Agent calling patterns</h2>
 <div class="ai-tabs">
 <button class="ai-tab active">Python</button>
 <button class="ai-tab">Tcl</button>
@@ -128,54 +130,54 @@
     interfaces=[...]
 )
 
-# pkg.bump_assignment              → dict (bump → die_pin 映射)
-# pkg.cross_die_timing_contracts   → list[dict] (跨 die Timing预算)
-# pkg.placement_guide              → dict (推荐 die Place/旋转)
+# pkg.bump_assignment              → dict (bump → die_pin map)
+# pkg.cross_die_timing_contracts   → list[dict] (cross-die timing budgets)
+# pkg.placement_guide              → dict (recommended die placement/rotation)
 </code></pre>
-<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+<h2 id="input-output-contract" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#input-output-contract">#</a> Input / output contract</h2>
 <table>
-<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>parameter</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>dies</code></td><td>list[str]</td><td>参与封装的 die 标识列表</td></tr>
-<tr><td>输入</td><td><code>interfaces</code></td><td>list[dict]</td><td>跨 die 接口定义：{from_die, to_die, signals, proto}</td></tr>
-<tr><td>输入</td><td><code>package_config</code></td><td>dict (可选)</td><td>封装参数：interposer_size, bump_pitch, stack_type</td></tr>
-<tr><td>输出</td><td><code>bump_assignment</code></td><td>dict</td><td>Bump 分配方案：bump_id → {die, pin, x, y, type}</td></tr>
-<tr><td>输出</td><td><code>cross_die_timing_contracts</code></td><td>list</td><td>跨 die Timing契约：{interface, max_delay, skew_budget, margin}</td></tr>
-<tr><td>输出</td><td><code>placement_guide</code></td><td>dict</td><td>Die Place指导：每个 die 的推荐位置、旋转、翻转</td></tr>
+<tr><td>Input</td><td><code>dies</code></td><td>list[str]</td><td>Die IDs in the package</td></tr>
+<tr><td>Input</td><td><code>interfaces</code></td><td>list[dict]</td><td>Cross-die interface: {from_die, to_die, signals, proto}</td></tr>
+<tr><td>Input</td><td><code>package_config</code></td><td>dict (optional)</td><td>Package params: interposer_size, bump_pitch, stack_type</td></tr>
+<tr><td>Output</td><td><code>bump_assignment</code></td><td>dict</td><td>Bump assignment: bump_id → {die, pin, x, y, type}</td></tr>
+<tr><td>Output</td><td><code>cross_die_timing_contracts</code></td><td>list</td><td>Cross-die timing contract: {interface, max_delay, skew_budget, margin}</td></tr>
+<tr><td>Output</td><td><code>placement_guide</code></td><td>dict</td><td>Die placement guide: recommended position, rotation, flip</td></tr>
 </tbody>
 </table>
-<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<h2 id="role-in-the-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#role-in-the-flow">#</a> Role in the flow</h2>
 <div class="ai-flow">
-<div class="ai-flow-step"><small>01 架构规划</small><h3>i3D · iFP</h3><p>Die 划分与接口定义</p></div>
-<div class="ai-flow-step"><small>02 物理设计</small><h3>iPL · iCTS · iRT</h3><p>各 Die 独立物理实现</p></div>
-<div class="ai-flow-step"><small>03 跨 Die 验证</small><h3>iSTA · i3D</h3><p>接口Timing与 SI 验证</p></div>
-<div class="ai-flow-step"><small>04 Signoff</small><h3>iLVS · iDRC · iThermal</h3><p>全系统物理Signoff</p></div>
+<div class="ai-flow-step"><small>01 Architecture</small><h3>i3D · iFP</h3><p>Die partitioning & interfaces</p></div>
+<div class="ai-flow-step"><small>02 Physical design</small><h3>iPL · iCTS · iRT</h3><p>Independent physical implementation per die</p></div>
+<div class="ai-flow-step"><small>03 Cross-die verification</small><h3>iSTA · i3D</h3><p>Interface timing & SI verification</p></div>
+<div class="ai-flow-step"><small>04 Signoff</small><h3>iLVS · iDRC · iThermal</h3><p>Full-system physical signoff</p></div>
 </div>
-<p>i3D-iPKG 在流程最早期介入——在单个 die 的物理设计开始之前，确定 die 间接口契约。各 die 以契约约束为边界独立开发，最终在Signoff阶段做全系统验证。</p>
-<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<p>i3D-iPKG enters earliest—before single-die physical design—to set inter-die interface contracts. Each die develops independently under those boundaries, then verifies at system signoff.</p>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 <ul>
-<li><a href="/en/tools/eda/ifp.html">iFP — Floorplan规划</a>：单 die Floorplan规划，与 i3D 的多 die 规划互补。</li>
-<li><a href="/en/tools/eda/ipdn.html">iPDN — Power网络规划</a>：跨 die Power分配是 3D 封装的关键挑战。</li>
-<li><a href="/en/tools/eda/ithermal.html">iThermal — 热分析</a>：3D 堆叠的热管理是核心难点。</li>
-<li><a href="/en/tools/eda/">EDA tools总览</a>：22 款点工具能力地图。</li>
+<li><a href="/en/tools/eda/ifp.html">iFP — Floorplanning</a>: Single-die floorplanning; complements i3D multi-die planning.</li>
+<li><a href="/en/tools/eda/ipdn.html">iPDN — Power network planning</a>: Cross-die power delivery is a key 3D packaging challenge.</li>
+<li><a href="/en/tools/eda/ithermal.html">iThermal — Thermal analysis</a>: Thermal management in 3D stacks is a core challenge.</li>
+<li><a href="/en/tools/eda/">EDA tools overview</a>: Map of all 22 point tools.</li>
 </ul>
 </article>
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<h2>Keep building with open intermediate state</h2>
+<p>Every page links back to executable tools and AI-ready design data.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/tools/eda/">EDA tools →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

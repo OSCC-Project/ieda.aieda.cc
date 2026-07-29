@@ -7,7 +7,7 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iEDA.ai-Script | iEDA.ai</title>
+<title>运行脚本 · iFlow | iEDA.ai</title>
 <meta content="script目录包含物理后端设计需要的所有流程脚本和结果分析评估脚本，并且按流程、功能划分好模块；流程脚本可支持顶层自动化运行脚本run_iEDA.py的调用，也可以支持独立运行。" name="description"/>
 </head>
 <body>
@@ -36,7 +36,9 @@
 <a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
 <a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
 <a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
-<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 总览</strong><span>RTL→GDS 自动化入口</span></a>
+<a href="/tools/auto-scripts/iEDA_script.html"><strong>iFlow 脚本</strong><span>run_iEDA · 模块脚本</span></a>
+<a href="/tools/auto-scripts/iflow.html"><strong>流程说明</strong><span>后端设计流程介绍</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/tools/infra/">Agent 平台</a>
 <div class="ai-drop-panel">
@@ -87,13 +89,13 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">tools</a><span>/</span><a href="/tools/auto-scripts/">auto scripts</a><span>/</span><span>iEDA script</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/eda/">工具链</a><span>/</span><a href="/tools/auto-scripts/">iFlow</a><span>/</span><span>运行脚本</span></nav>
 <span class="ai-eyebrow">工具链 · DOC</span>
-<h1>iEDA-Script</h1>
+<h1>iFlow 运行脚本</h1>
 <p class="ai-lead">script目录包含物理后端设计需要的所有流程脚本和结果分析评估脚本，并且按流程、功能划分好模块；流程脚本可支持顶层自动化运行脚本run_iEDA.py的调用，也可以支持独立运行。</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/tools/">工具链</a>
+<a class="ai-button" href="/tools/auto-scripts/">iFlow 总览</a>
 </div>
 <div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
 </div>
@@ -111,7 +113,7 @@
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>1</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
 </div></section>
-<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><a class="active" href="/tools/auto-scripts/iEDA_script.html">iEDA-Script</a><a class="" href="/tools/auto-scripts/iflow.html">1. 后端设计流程介绍</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h2 id="_1-模块划分与说明" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-模块划分与说明">#</a> 1 模块划分与说明</h2><p>iEDA-Script：一个iEDA专用执行脚本，用于测试、评估和解析数据。其主要工具流程如下：</p> <img src="/res/images/tools/script/iflow_1.png"/> <p>图1 iEDA工具流程</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text"><code>scripts
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>iFlow</h2><a href="/tools/auto-scripts/">总览</a><a class="active" href="/tools/auto-scripts/iEDA_script.html">运行脚本</a><a href="/tools/auto-scripts/iflow.html">流程说明</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h2 id="_1-模块划分与说明" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-模块划分与说明">#</a> 1 模块划分与说明</h2><p>iEDA-Script：一个iEDA专用执行脚本，用于测试、评估和解析数据。其主要工具流程如下：</p> <img src="/res/images/tools/script/iflow_1.png"/> <p>图1 iEDA工具流程</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text"><code>scripts
 ├── design                   #iEDA flows for different designs
 │   ├── ispd18               #tbd
 │   └── sky130_gcd           #flow of gcd in sky130

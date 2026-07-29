@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Technology Knowledge · Tech库 | iEDA.ai</title>
-<meta content="LEF/Liberty/RC tech/rule deck/layer purpose 的集中语义管理。工具不再各自解析工艺文件——通过统一 TechContext 查询能力、coverage 和约束。" name="description"/>
+<title>Technology Knowledge · Technology library | iEDA.ai</title>
+<meta content="Centralized semantics for LEF/Liberty/RC tech/rule deck/layer purpose. Tools no longer parse process files individually—query capabilities, coverage, and constraints via unified TechContext." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,12 +90,12 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">横向服务</a><span>/</span>Technology Knowledge</nav>
-<h1>Technology Knowledge · PDK 语义与工艺能力</h1>
-<p class="ai-lead">LEF/Liberty/RC tech/rule deck/layer purpose 的集中语义管理。工具不再各自解析工艺文件——通过统一 TechContext 查询能力、coverage 和约束。</p>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">Agent services</a><span>/</span>Technology Knowledge</nav>
+<h1>Technology Knowledge · PDK semantics & process capabilities</h1>
+<p class="ai-lead">Centralized semantics for LEF/Liberty/RC tech/rule deck/layer purpose. Tools no longer parse process files individually—query capabilities, coverage, and constraints via unified TechContext.</p>
 <div class="ai-doc-meta">
 <span>Agent Service · D0/DRAFT · Wave 0</span>
-<span class="ai-maturity-badge">规划中 · D0</span>
+<span class="ai-maturity-badge">Planned · D0</span>
 <span>iEDA.ai L4</span>
 </div>
 </div>
@@ -112,24 +114,24 @@
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
 
-<h2 id="core">核心能力</h2>
+<h2 id="core">Core capabilities</h2>
 
 <h3 id="tech-context">1. TechContext</h3>
-<p>统一的工艺上下文对象，聚合 LEF（physical）、Liberty（timing/power）、RC tech（extraction）、rule deck（DRC/LVS）的所有信息。每个工具通过单一 <code>TechContext</code> 查询工艺参数，不再各自解析原始文件。Context 支持<code>lazy-load</code> 和按层/按 corner 的增量更新。</p>
+<p>Unified process context aggregating LEF (physical), Liberty (timing/power), RC tech (extraction), and rule deck (DRC/LVS). Every tool queries via a single <code>TechContext</code> with <code>lazy-load</code> and per-layer/per-corner incremental updates.</p>
 
 <h3 id="capability">2. Capability Query</h3>
-<p>查询某工艺节点支持的 layers、vias、rules。示例查询：<code>available_layers()</code> 返回金属层列表及 pitch/width；<code>supported_vias(from_layer, to_layer)</code> 返回可用通孔类型；<code>max_routing_capacity(net_class)</code> 返回Route资源上限。</p>
+<p>Query supported layers, vias, and rules for a process node. E.g. <code>available_layers()</code> returns metal layers with pitch/width; <code>supported_vias(from_layer, to_layer)</code> returns via types; <code>max_routing_capacity(net_class)</code> returns routing capacity cap.</p>
 
 <h3 id="semantic">3. Semantic Mapping</h3>
-<p>layer purpose（drawing/pin/obstruction/blockage）、via type（square/bar/stack）、unit（microns/db_units）的统一语义映射。消除不同 PDK 格式间的歧义：SKY130 的 <code>li1</code> 和 Nangate45 的 <code>metal1</code> 统一映射为 <code>m1</code> 语义层。</p>
+<p>Unified semantic mapping for layer purpose (drawing/pin/obstruction/blockage), via type (square/bar/stack), and units (microns/db_units). Resolves PDK naming ambiguity—SKY130 <code>li1</code> and Nangate45 <code>metal1</code> map to semantic <code>m1</code>.</p>
 
 <h3 id="qualification">4. Qualification</h3>
-<p>工艺库的资格认证和数据完整性检查。验证 LEF/Liberty/RC tech 之间的一致性（如 LEF 中的 layer 是否在 RC tech 中有对应 model），检查缺失文件、版本不匹配、参数越界。生成<code>qualification_report</code>。</p>
+<p>PDK qualification and data integrity checks. Verify LEF/Liberty/RC tech consistency (e.g., LEF layers have RC models), missing files, version mismatch, out-of-range parameters. Produces <code>qualification_report</code>.</p>
 
 <h3 id="pdk-adapter">5. PDK Adapter</h3>
-<p>为不同 PDK 格式生成统一 adapter：支持 OpenPDK（SKY130/GF180）、ASAP7、Nangate45、以及商业 PDK（需自定义 parser plugin）。Adapter 将原生格式统一转换为 <code>TechContext</code> 内部表示。</p>
+<p>Unified adapters for PDK formats: OpenPDK (SKY130/GF180), ASAP7, Nangate45, and commercial PDKs (custom parser plugins). Adapters convert native formats to internal <code>TechContext</code> representation.</p>
 
-<h2 id="invocation">Agent 调用方式</h2>
+<h2 id="invocation">Agent calling patterns</h2>
 
 <div class="ai-tabs">
 <button class="ai-tab active" data-tab="py">Python</button>
@@ -142,35 +144,35 @@
 
 tech = TechKnowledge()
 
-# 加载工艺并获取统一 context
+# Load process and get unified context
 ctx = tech.load(
     pdk="sky130",
     format="open_pdk",
     corner="typical"
 )
 
-# Capability 查询
+# Capability query
 layers = ctx.available_layers()
 # layers: [{name: "m1", pitch: 0.30, width: 0.15, purpose: "drawing"}, ...]
 
 vias = ctx.supported_vias("m2", "m3")
 # vias: ["via2", "via2_stack"]
 
-# 语义映射——统一不同 PDK 的命名
+# Semantic mapping—unify PDK naming
 mapped = ctx.semantic_map("li1")  # sky130 local interconnect
 # → canonical: "m0", purpose: "drawing"
 
-# 资格认证
+# Qualification
 report = tech.qualify(ctx)
 # report: {"consistency": "pass", "missing_files": [], "warnings": 3}
 
-# 不同 PDK adapter
+# PDK adapters
 ctx_asap7 = tech.load("asap7", format="asap7")
 ctx_nangate = tech.load("nangate45", format="nangate")</code></pre>
 </div>
 
 <div class="ai-panel" id="panel-mcp" hidden>
-<pre><code>// MCP 协议：Agent 查询工艺能力
+<pre><code>// MCP: Agent queries process capabilities
 {
   "method": "tools/call",
   "params": {
@@ -184,7 +186,7 @@ ctx_nangate = tech.load("nangate45", format="nangate")</code></pre>
   }
 }
 
-// 返回统一语义
+// Returns unified semantics
 {
   "layer": "m3",
   "canonical_name": "m3",
@@ -196,7 +198,7 @@ ctx_nangate = tech.load("nangate45", format="nangate")</code></pre>
 </div>
 
 <div class="ai-panel" id="panel-tcl" hidden>
-<pre><code># Tcl 接口：Tech查询
+<pre><code># Tcl: technology query
 ieda::tech load -pdk sky130 -format open_pdk
 
 ieda::tech query -type layers
@@ -211,40 +213,40 @@ ieda::tech qualify
 # qualification: PASS (consistency:ok, warnings:1)</code></pre>
 </div>
 
-<h2 id="contract">输入/输出契约</h2>
+<h2 id="contract">Input / output contract</h2>
 
 <table>
-<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>pdk</code></td><td>str</td><td>PDK 标识（sky130/gf180/asap7/nangate45）</td></tr>
-<tr><td>输入</td><td><code>format</code></td><td>str</td><td>PDK 格式（open_pdk/asap7/nangate/custom）</td></tr>
-<tr><td>输入</td><td><code>corner</code></td><td>str</td><td>Timing corner（typical/slow/fast）</td></tr>
-<tr><td>输入</td><td><code>query</code></td><td>TechQuery</td><td>capability 查询对象</td></tr>
-<tr><td>输出</td><td><code>context</code></td><td>TechContext</td><td>统一的工艺上下文</td></tr>
-<tr><td>输出</td><td><code>query_result</code></td><td>dict</td><td>capability 查询结果</td></tr>
-<tr><td>输出</td><td><code>qualification_report</code></td><td>dict</td><td>完整性/一致性检查报告</td></tr>
+<tr><td>Input</td><td><code>pdk</code></td><td>str</td><td>PDK identifier (sky130/gf180/asap7/nangate45)</td></tr>
+<tr><td>Input</td><td><code>format</code></td><td>str</td><td>PDK format (open_pdk/asap7/nangate/custom)</td></tr>
+<tr><td>Input</td><td><code>corner</code></td><td>str</td><td>Timing corner (typical/slow/fast)</td></tr>
+<tr><td>Input</td><td><code>query</code></td><td>TechQuery</td><td>Capability query object</td></tr>
+<tr><td>Output</td><td><code>context</code></td><td>TechContext</td><td>Unified process context</td></tr>
+<tr><td>Output</td><td><code>query_result</code></td><td>dict</td><td>Capability query result</td></tr>
+<tr><td>Output</td><td><code>qualification_report</code></td><td>dict</td><td>Integrity/consistency check report</td></tr>
 </tbody>
 </table>
 
-<h2 id="related">相关资源</h2>
+<h2 id="related">Related resources</h2>
 <div class="ai-child-grid">
-<a class="ai-child-card" href="/en/tools/ieda-platform/"><strong>iDB</strong><span>统一设计数据库</span></a>
-<a class="ai-child-card" href="/en/tools/services/"><strong>Interface</strong><span>工具间接口与协议</span></a>
-<a class="ai-child-card" href="/en/tools/services/bridge.html"><strong>External Tool Bridge</strong><span>外部工具安全接入</span></a>
+<a class="ai-child-card" href="/en/tools/ieda-platform/"><strong>iDB</strong><span>Unified design database</span></a>
+<a class="ai-child-card" href="/en/tools/services/"><strong>Interface</strong><span>Inter-tool interfaces & protocols</span></a>
+<a class="ai-child-card" href="/en/tools/services/bridge.html"><strong>External Tool Bridge</strong><span>Secure external tool integration</span></a>
 </div>
 
 </article>
 <aside class="ai-toc ai-reveal">
-<h2>目录</h2>
-<a href="#core">核心能力</a>
+<h2>Contents</h2>
+<a href="#core">Core capabilities</a>
 <a class="level-3" href="#tech-context">TechContext</a>
 <a class="level-3" href="#capability">Capability Query</a>
 <a class="level-3" href="#semantic">Semantic Mapping</a>
 <a class="level-3" href="#qualification">Qualification</a>
 <a class="level-3" href="#pdk-adapter">PDK Adapter</a>
-<a href="#invocation">Agent 调用方式</a>
-<a href="#contract">输入/输出契约</a>
-<a href="#related">相关资源</a>
+<a href="#invocation">Agent calling patterns</a>
+<a href="#contract">Input / output contract</a>
+<a href="#related">Related resources</a>
 </aside>
 </div>
 </div></section>

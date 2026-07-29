@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Experience Memory · 经验记忆库 | iEDA.ai</title>
-<meta content="存储 Agent 运行的历史轨迹，支持按设计特征检索相似案例。经验只能产生先验/proposal——不是 oracle，不能替代确定性验证。" name="description"/>
+<title>Experience Memory · Experience memory | iEDA.ai</title>
+<meta content="Stores Agent run trajectories and retrieves similar cases by design features. Experience yields priors/proposals only—not an oracle and not a substitute for deterministic verification." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,12 +90,12 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">横向服务</a><span>/</span>Experience Memory</nav>
-<h1>Experience Memory · 可检索的设计经验</h1>
-<p class="ai-lead">存储 Agent 运行的历史轨迹，支持按设计特征检索相似案例。经验只能产生先验/proposal——不是 oracle，不能替代确定性验证。</p>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">Agent services</a><span>/</span>Experience Memory</nav>
+<h1>Experience Memory · Retrievable design experience</h1>
+<p class="ai-lead">Stores Agent run trajectories and retrieves similar cases by design features. Experience yields priors/proposals only—not an oracle and not a substitute for deterministic verification.</p>
 <div class="ai-doc-meta">
 <span>Agent Service · D1 · Wave 1</span>
-<span class="ai-maturity-badge">开发中 · D1</span>
+<span class="ai-maturity-badge">In development · D1</span>
 <span>iEDA.ai L4</span>
 </div>
 </div>
@@ -112,24 +114,24 @@
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
 
-<h2 id="core">核心能力</h2>
+<h2 id="core">Core capabilities</h2>
 
 <h3 id="trajectory">1. Trajectory Storage</h3>
-<p>完整记录 Agent 的运行轨迹：包括 <code>goal</code>、<code>plan</code>、每个 step 的输入/输出/耗时/结果、critic 报告、recovery 事件。轨迹以结构化 JSON 存储，关联 <code>design_hash</code> 和 <code>design_features</code>（单元数、宏数、利用率、Clock频率等）。</p>
+<p>Record full Agent trajectories: goal, plan, per-step I/O/runtime/result, critic reports, recovery events. Stored as structured JSON linked to <code>design_hash</code> and <code>design_features</code> (cell count, macros, utilization, clock frequency, etc.).</p>
 
 <h3 id="similarity">2. Similarity Search</h3>
-<p>按设计特征检索相似历史案例。将当前设计的 feature vector（单元数、面积、利用率、Clock域数、拥塞热点）与历史案例进行余弦相似度匹配。返回 top-k 相似案例及其完整轨迹和执行结果。</p>
+<p>Retrieve similar historical cases by design features. Cosine similarity between current feature vector (cells, area, utilization, clock domains, congestion hotspots) and history. Returns top-k cases with full trajectories and outcomes.</p>
 
 <h3 id="failure-base">3. Failure Case Base</h3>
-<p>失败案例库与已知修复方案。每次 Agent 执行失败/触发 recovery 后，自动归类失败模式（如 timing-violation/routing-congestion/drc-hotspot）并关联最终成功的修复步骤。检索时优先返回同类失败的成功修复方案。</p>
+<p>Failure library with known fixes. After failure/recovery, auto-classify failure modes (timing-violation/routing-congestion/drc-hotspot) and link successful repair steps. Retrieval prioritizes successful fixes for the same failure class.</p>
 
 <h3 id="applicability">4. Applicability</h3>
-<p>历史经验对当前设计的适用性评估。相似度匹配后，对候选案例评估适用性：工艺节点是否一致、设计规模是否可比、约束条件差异。输出<code>applicability_score</code>（0-1），低于阈值（如 0.6）的经验标记为<code>low_confidence</code>。</p>
+<p>Assess applicability of historical experience. After similarity match, check PDK node, design scale, constraint differences. Output <code>applicability_score</code> (0–1); below threshold (e.g. 0.6) marks <code>low_confidence</code>.</p>
 
 <h3 id="forgetting">5. Forgetting</h3>
-<p>过时/不适用经验的淘汰策略。基于时间衰减、适用性变化和冗余度执行 forgetting：超过 N 个月未被检索的经验降低权重；新工艺节点的经验积累后淘汰旧节点的 low-confidence 案例；重复/冗余轨迹进行合并去重。</p>
+<p>Forgetting stale or inapplicable experience. Time decay, applicability drift, redundancy: unused cases lose weight after N months; new PDK experience supersedes old low-confidence cases; duplicate trajectories merge.</p>
 
-<h2 id="invocation">Agent 调用方式</h2>
+<h2 id="invocation">Agent calling patterns</h2>
 
 <div class="ai-tabs">
 <button class="ai-tab active" data-tab="py">Python</button>
@@ -142,7 +144,7 @@
 
 memory = ExperienceMemory()
 
-# 存储运行轨迹
+# Store run trajectory
 trajectory = planner.execution_trace  # from Agent Planner
 memory.store(
     trajectory=trajectory,
@@ -157,7 +159,7 @@ memory.store(
     tags=["timing-closure", "post-route", "hold-fix"]
 )
 
-# 相似案例检索
+# Similar case retrieval
 features = DesignFeatures(cells=1_350_000, macros=52, utilization=0.74)
 cases = memory.search(features, k=5, mode="similarity")
 # cases[0]: {
@@ -165,19 +167,19 @@ cases = memory.search(features, k=5, mode="similarity")
 #   "plan_summary": "...", "success": true, "steps": 12
 # }
 
-# 失败案例检索
+# Failure case retrieval
 failures = memory.search_failures(
     features=features,
     failure_mode="timing-violation",
     min_applicability=0.6
 )
 
-# 淘汰过时经验
+# Forget stale experience
 memory.forget(older_than_months=12, min_applicability=0.3)</code></pre>
 </div>
 
 <div class="ai-panel" id="panel-mcp" hidden>
-<pre><code>// MCP 协议：Agent 查询历史经验
+<pre><code>// MCP: Agent queries historical experience
 {
   "method": "tools/call",
   "params": {
@@ -201,7 +203,7 @@ memory.forget(older_than_months=12, min_applicability=0.3)</code></pre>
 </div>
 
 <div class="ai-panel" id="panel-tcl" hidden>
-<pre><code># Tcl 接口：经验记忆查询
+<pre><code># Tcl: experience memory query
 ieda::memory store -trajectory $trace \
   -cells 1200000 -macros 48 -util 0.72
 
@@ -214,40 +216,40 @@ ieda::memory failures -mode timing-violation
 # f-case-1: sim=0.91  fix=resize+buffer  steps=8</code></pre>
 </div>
 
-<h2 id="contract">输入/输出契约</h2>
+<h2 id="contract">Input / output contract</h2>
 
 <table>
-<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>trajectory</code></td><td>Trace</td><td>Agent 完整运行轨迹</td></tr>
-<tr><td>输入</td><td><code>design_features</code></td><td>DesignFeatures</td><td>设计特征向量（规模、利用率、频率等）</td></tr>
-<tr><td>输入</td><td><code>k</code></td><td>int</td><td>返回的相似案例数量</td></tr>
-<tr><td>输入</td><td><code>filters</code></td><td>dict</td><td>过滤条件（成功/失败、failure_mode、日期范围）</td></tr>
-<tr><td>输出</td><td><code>cases</code></td><td>list[MemoryCase]</td><td>相似案例列表，含 similarity/ applicability 评分</td></tr>
-<tr><td>输出</td><td><code>recommendation</code></td><td>PriorProposal</td><td>基于经验的先验建议（仅作参考）</td></tr>
-<tr><td>输出</td><td><code>forget_report</code></td><td>dict</td><td>淘汰操作的统计摘要</td></tr>
+<tr><td>Input</td><td><code>trajectory</code></td><td>Trace</td><td>Full Agent run trajectory</td></tr>
+<tr><td>Input</td><td><code>design_features</code></td><td>DesignFeatures</td><td>Design feature vector (scale, utilization, frequency, etc.)</td></tr>
+<tr><td>Input</td><td><code>k</code></td><td>int</td><td>Number of similar cases to return</td></tr>
+<tr><td>Input</td><td><code>filters</code></td><td>dict</td><td>Filters (success/failure, failure_mode, date range)</td></tr>
+<tr><td>Output</td><td><code>cases</code></td><td>list[MemoryCase]</td><td>Similar cases with similarity/applicability scores</td></tr>
+<tr><td>Output</td><td><code>recommendation</code></td><td>PriorProposal</td><td>Experience-based prior suggestion (reference only)</td></tr>
+<tr><td>Output</td><td><code>forget_report</code></td><td>dict</td><td>Statistics summary of forget operation</td></tr>
 </tbody>
 </table>
 
-<h2 id="related">相关资源</h2>
+<h2 id="related">Related resources</h2>
 <div class="ai-child-grid">
-<a class="ai-child-card" href="/en/tools/services/"><strong>Design Observer</strong><span>设计Observe与特征Extract</span></a>
-<a class="ai-child-card" href="/en/tools/services/"><strong>Data Oracle</strong><span>数据查询与标注</span></a>
+<a class="ai-child-card" href="/en/tools/services/"><strong>Design Observer</strong><span>Design observation & feature extraction</span></a>
+<a class="ai-child-card" href="/en/tools/services/"><strong>Data Oracle</strong><span>Data query & labeling</span></a>
 <a class="ai-child-card" href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
 </div>
 
 </article>
 <aside class="ai-toc ai-reveal">
-<h2>目录</h2>
-<a href="#core">核心能力</a>
+<h2>Contents</h2>
+<a href="#core">Core capabilities</a>
 <a class="level-3" href="#trajectory">Trajectory Storage</a>
 <a class="level-3" href="#similarity">Similarity Search</a>
 <a class="level-3" href="#failure-base">Failure Case Base</a>
 <a class="level-3" href="#applicability">Applicability</a>
 <a class="level-3" href="#forgetting">Forgetting</a>
-<a href="#invocation">Agent 调用方式</a>
-<a href="#contract">输入/输出契约</a>
-<a href="#related">相关资源</a>
+<a href="#invocation">Agent calling patterns</a>
+<a href="#contract">Input / output contract</a>
+<a href="#related">Related resources</a>
 </aside>
 </div>
 </div></section>

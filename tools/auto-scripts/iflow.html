@@ -8,7 +8,7 @@
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
-<title>1. 后端设计流程介绍 | iEDA.ai</title>
+<title>流程说明 · iFlow | iEDA.ai</title>
 <meta content="通过逻辑抽象的方法将两个设计进行对比，保证功能一致（只比较逻辑，不检查时序）。如图9所示，形式化验证包括RTL vs netlist（综合后），netlist（综合后） vs netlist（PR后），由于yosys综合后缺少商业工具formality需要的svf文件，因此无法进行RTL vs netlist（综合后）的对比。" name="description"/>
 </head>
 <body>
@@ -37,7 +37,9 @@
 <a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
 <a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
 <a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
-<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 总览</strong><span>RTL→GDS 自动化入口</span></a>
+<a href="/tools/auto-scripts/iEDA_script.html"><strong>iFlow 脚本</strong><span>run_iEDA · 模块脚本</span></a>
+<a href="/tools/auto-scripts/iflow.html"><strong>流程说明</strong><span>后端设计流程介绍</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/tools/infra/">Agent 平台</a>
 <div class="ai-drop-panel">
@@ -88,13 +90,13 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">tools</a><span>/</span><a href="/tools/auto-scripts/">auto scripts</a><span>/</span><span>iflow</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/eda/">工具链</a><span>/</span><a href="/tools/auto-scripts/">iFlow</a><span>/</span><span>流程说明</span></nav>
 <span class="ai-eyebrow">工具链 · DOC</span>
-<h1>1. 后端设计流程介绍</h1>
+<h1>后端设计流程说明</h1>
 <p class="ai-lead">通过逻辑抽象的方法将两个设计进行对比，保证功能一致（只比较逻辑，不检查时序）。如图9所示，形式化验证包括RTL vs netlist（综合后），netlist（综合后） vs netlist（PR后），由于yosys综合后缺少商业工具formality需要的svf文件，因此无法进行RTL vs netlist（综合后）的对比。</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/tools/">工具链</a>
+<a class="ai-button" href="/tools/auto-scripts/">iFlow 总览</a>
 </div>
 <div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
 </div>
@@ -112,7 +114,7 @@
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>1</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
 </div></section>
-<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><a class="" href="/tools/auto-scripts/iEDA_script.html">iEDA-Script</a><a class="active" href="/tools/auto-scripts/iflow.html">1. 后端设计流程介绍</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h2 id="_1-1-芯片设计流程-从功能定义到回片" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-1-芯片设计流程-从功能定义到回片">#</a> 1.1 芯片设计流程（从功能定义到回片）</h2><blockquote><p>芯片设计基本流程入下图所示：</p></blockquote> <p>数字IC后端设计流程：（从综合后的网表到GDS）</p> <h2 id="_1-2-逻辑综合-synthesis" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-2-逻辑综合-synthesis">#</a> 1.2 逻辑综合（Synthesis）</h2><h3 id="_1-2-1-逻辑基础" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-2-1-逻辑基础">#</a> 1.2.1 逻辑基础</h3><p>将前端的RTL代码映射到特定的工艺库上，添加约束信息，对RTL代码进行逻辑优化生成门级网表。</p><ul><li><p>综合工具：yosys</p></li><li><p>综合过程：Translation + Optimization + Mapping</p><ul><li>Translation：yosys利用其内部的IP库对RTL代码进行结构级和逻辑级的优化，生成GTECH格式的网表。（与工艺库无关）</li><li>Optimization：根据约束信息（时序、面积、功耗约束）对单元进行结构优化。</li><li>Mapping：将单元映射成工艺库中对应的门级电路。</li></ul></li></ul> <blockquote><p>综合的基本策略：</p></blockquote><ul><li>Top-down：以顶层模块为当前设计模块，一次性完成整个设计的综合。 <ul><li>优点：中规模设计优化效果好，模块边界不需额外处理。</li><li>缺点：对于超大规模设计综合速度慢，甚至无法收敛。</li></ul></li><li>Bottom-up：先综合底层模块，顶层模块再调用综合生成的子模块，进而完成整个综合过程。 <ul><li>优点：降低对内存的需求，适合超大规模设计。</li><li>缺点：模块边界需额外处理。</li></ul></li></ul><h3 id="_1-2-2-输入文件" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-2-2-输入文件">#</a> 1.2.2 输入文件</h3><ul><li>RTL代码（包括Verilog、VHDL）。</li><li>库文件（.lib文件），包含所有标准单元和宏单元的信息： <ul><li>cell 的信息：功能、面积、功耗等。</li><li>连线负载模型：电阻、电容。</li><li>工作环境：工艺、电压、温度。</li><li>涉及约束规则：最大最小电容、最大最小转换时间、最大最小扇出。</li></ul></li><li>约束文件（.sdc文件），包含设计中所有的时序约束：PVT（选worst case）、Input drives（驱动能力）、Transition times（转换时间）、Capacitive output loads（驱动电容负载）、内部寄生的RC（线负载模型）： <ul><li>环境条件PVT（process、voltage、temperature）：工艺、电压和温度等周围环境对器件延迟的影响。（fast、typical、slow）温度越高，速度越慢；电压越高，速度越快。</li></ul></li></ul>   * 线负载模型：为了精确计算路径延迟，除了门单元延迟还有连线延迟。 * 驱动强度：添加了驱动单元，输入会有一个斜率，也就是告诉DC这个输入端口是由一个真实的外部单元驱动的，不是理想的，DC就知道到达输入端口的转换时间，可以精确计算输入电路的延迟。 * 电容负载：指定端口上的外部电容负载，可以精确计算输出电路的延迟。 * 最大转换时间（Max transition）：信号从0-&gt;1或1-&gt;0变化的时间。    * 最大扇出（Max fanout）：单个逻辑门直接驱动的最大数目，图6中BUF1的扇出为3。    * 最大电容（Max capacitance）：输出可以驱动的最大负载值，图7中BUF2的capacitance值为0.05+0.03+0.02+0.07=0.17。    * 时序约束：时序路径是点到点的数据通路，数据沿着时序路径进行传递。   <pre><code>&gt; Path1：输入端口到寄存器
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>iFlow</h2><a href="/tools/auto-scripts/">总览</a><a href="/tools/auto-scripts/iEDA_script.html">运行脚本</a><a class="active" href="/tools/auto-scripts/iflow.html">流程说明</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h2 id="_1-1-芯片设计流程-从功能定义到回片" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-1-芯片设计流程-从功能定义到回片">#</a> 1.1 芯片设计流程（从功能定义到回片）</h2><blockquote><p>芯片设计基本流程入下图所示：</p></blockquote> <p>数字IC后端设计流程：（从综合后的网表到GDS）</p> <h2 id="_1-2-逻辑综合-synthesis" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-2-逻辑综合-synthesis">#</a> 1.2 逻辑综合（Synthesis）</h2><h3 id="_1-2-1-逻辑基础" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-2-1-逻辑基础">#</a> 1.2.1 逻辑基础</h3><p>将前端的RTL代码映射到特定的工艺库上，添加约束信息，对RTL代码进行逻辑优化生成门级网表。</p><ul><li><p>综合工具：yosys</p></li><li><p>综合过程：Translation + Optimization + Mapping</p><ul><li>Translation：yosys利用其内部的IP库对RTL代码进行结构级和逻辑级的优化，生成GTECH格式的网表。（与工艺库无关）</li><li>Optimization：根据约束信息（时序、面积、功耗约束）对单元进行结构优化。</li><li>Mapping：将单元映射成工艺库中对应的门级电路。</li></ul></li></ul> <blockquote><p>综合的基本策略：</p></blockquote><ul><li>Top-down：以顶层模块为当前设计模块，一次性完成整个设计的综合。 <ul><li>优点：中规模设计优化效果好，模块边界不需额外处理。</li><li>缺点：对于超大规模设计综合速度慢，甚至无法收敛。</li></ul></li><li>Bottom-up：先综合底层模块，顶层模块再调用综合生成的子模块，进而完成整个综合过程。 <ul><li>优点：降低对内存的需求，适合超大规模设计。</li><li>缺点：模块边界需额外处理。</li></ul></li></ul><h3 id="_1-2-2-输入文件" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-2-2-输入文件">#</a> 1.2.2 输入文件</h3><ul><li>RTL代码（包括Verilog、VHDL）。</li><li>库文件（.lib文件），包含所有标准单元和宏单元的信息： <ul><li>cell 的信息：功能、面积、功耗等。</li><li>连线负载模型：电阻、电容。</li><li>工作环境：工艺、电压、温度。</li><li>涉及约束规则：最大最小电容、最大最小转换时间、最大最小扇出。</li></ul></li><li>约束文件（.sdc文件），包含设计中所有的时序约束：PVT（选worst case）、Input drives（驱动能力）、Transition times（转换时间）、Capacitive output loads（驱动电容负载）、内部寄生的RC（线负载模型）： <ul><li>环境条件PVT（process、voltage、temperature）：工艺、电压和温度等周围环境对器件延迟的影响。（fast、typical、slow）温度越高，速度越慢；电压越高，速度越快。</li></ul></li></ul>   * 线负载模型：为了精确计算路径延迟，除了门单元延迟还有连线延迟。 * 驱动强度：添加了驱动单元，输入会有一个斜率，也就是告诉DC这个输入端口是由一个真实的外部单元驱动的，不是理想的，DC就知道到达输入端口的转换时间，可以精确计算输入电路的延迟。 * 电容负载：指定端口上的外部电容负载，可以精确计算输出电路的延迟。 * 最大转换时间（Max transition）：信号从0-&gt;1或1-&gt;0变化的时间。    * 最大扇出（Max fanout）：单个逻辑门直接驱动的最大数目，图6中BUF1的扇出为3。    * 最大电容（Max capacitance）：输出可以驱动的最大负载值，图7中BUF2的capacitance值为0.05+0.03+0.02+0.07=0.17。    * 时序约束：时序路径是点到点的数据通路，数据沿着时序路径进行传递。   <pre><code>&gt; Path1：输入端口到寄存器
 
 假设外部输入电路延迟为4ns, 时钟周期$T_{clk}$为10ns，则输入端到寄存器（内部逻辑）最大延迟为10 - 4 - $T_{setup}$(ns)，式中$T_{setup}$为建立时间。
 

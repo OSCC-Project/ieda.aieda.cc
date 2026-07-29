@@ -8,7 +8,7 @@
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <title>iSTA · Static timing analysis | iEDA.ai</title>
-<meta content="Static timing analysis引擎，支持 NLDM/Elmore/CCS 延迟模型。Agent 可以按需对 dirty cone 做增量分析、获取 typed timing report、识别关键路径。" name="description"/>
+<meta content="Static timing analysis engine supporting NLDM/Elmore/CCS delay models. Agents can run incremental dirty-cone analysis on demand, fetch typed timing reports, and identify critical paths." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,10 +90,10 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iSTA</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iSTA</span></nav>
 <span class="ai-eyebrow">Timing Engine · CURRENT</span>
 <h1>iSTA<span class="ai-gradient"> · Static timing analysis</span></h1>
-<p class="ai-lead">Static timing analysis引擎，支持 NLDM/Elmore/CCS 延迟模型。Agent 可以按需对 dirty cone 做增量分析、获取 typed timing report、识别关键路径——不会被无关路径的细节淹没。</p>
+<p class="ai-lead">Static timing analysis engine supporting NLDM/Elmore/CCS delay models. Agents can run incremental dirty-cone analysis on demand, fetch typed timing reports, and identify critical paths—without drowning in irrelevant path detail.</p>
 <div class="ai-doc-meta">
 <span class="ai-pill">Timing Engine</span>
 <span class="ai-pill">CURRENT</span>
@@ -100,9 +102,9 @@
 <span class="ai-pill">MCP</span>
 </div>
 <div class="ai-actions">
-<a class="ai-button primary" href="#api-docs">API 文档 &#8595;</a>
-<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
-<a class="ai-button" href="/en/research/papers/">相关论文</a>
+<a class="ai-button primary" href="#api-docs">API docs &#8595;</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub source &#8599;</a>
+<a class="ai-button" href="/en/research/papers/">Related papers</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
@@ -121,30 +123,31 @@
 
 <div class="ai-marquee"><div class="ai-marquee-track"><span><b>iSTA</b> timing</span><span><b>NLDM</b> delay</span><span><b>Elmore</b> model</span><span><b>CCS</b> current</span><span><b>WNS</b> slack</span><span><b>TNS</b> total</span><span><b>SDC</b> constraint</span><span><b>SPEF</b> parasitics</span><span><b>iSTA</b> timing</span><span><b>NLDM</b> delay</span><span><b>Elmore</b> model</span><span><b>CCS</b> current</span><span><b>WNS</b> slack</span><span><b>TNS</b> total</span><span><b>SDC</b> constraint</span><span><b>SPEF</b> parasitics</span></div></div>
 
+<section><div class="ai-wrap">
 <div class="ai-doc-layout" id="api-docs">
 <article class="ai-doc ai-reveal">
 
 <!-- Section 1 -->
 <section id="core-capabilities">
-<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> 核心能力</h2>
+<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> Core capabilities</h2>
 
-<h3 id="cap-delay" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-delay">#</a> 多模型延迟计算</h3>
-<p>iSTA 支持业界三种标准延迟模型：NLDM (Non-Linear Delay Model) 用于快速估算、Elmore 模型用于 RC 树的一阶矩延迟计算、CCS (Composite Current Source) 用于高精度 signoff 级延迟。Agent 可在不同流程阶段选择不同模型——在早期Place探索中用 NLDM 快速扫参，在 signoff 阶段切换到 CCS 做精确验证。延迟计算的所有中间结果（单元延迟、线延迟、slew 值）均可通过 AiEDA Library 导出为结构化向量。</p>
+<h3 id="cap-delay" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-delay">#</a> Multi-model delay calculation</h3>
+<p>iSTA supports three industry-standard delay models: NLDM (Non-Linear Delay Model) for fast estimation, Elmore for first-moment delay on RC trees, and CCS (Composite Current Source) for signoff-level accuracy. Agents pick models by flow stage—NLDM for early placement exploration, CCS for signoff verification. All intermediate results (cell delay, net delay, slew) export as structured vectors via AiEDA Library.</p>
 
-<h3 id="cap-incremental" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-incremental">#</a> 增量Timing分析 (Dirty Cone)</h3>
-<p>这是 iSTA 对 Agent 工作流最有价值的能力。当上游工具 (如 iPL) 修改了部分单元的Place或 iTO Opt了局部路径后，Agent 无需对整个设计重新做全芯片 STA。设置 <code>dirty_only=true</code>，iSTA 仅追踪被标记为 dirty 的单元和网络的扇入扇出锥 (fan-in/fan-out cone)，只在这些受限区域内更新延迟并重新计算 slack。典型场景下，增量分析的运行时间仅为全芯片分析的 5% 到 15%，使 Agent 可以在秒级延迟内获得Timing反馈。</p>
+<h3 id="cap-incremental" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-incremental">#</a> Incremental timing analysis (dirty cone)</h3>
+<p>This is iSTA's most valuable capability for Agent workflows. When upstream tools (e.g. iPL) move cells or iTO optimizes local paths, Agents need not rerun full-chip STA. With <code>dirty_only=true</code>, iSTA tracks dirty cells and nets in their fan-in/fan-out cones only, updating delay and slack in that region. Incremental runs typically take 5–15% of full-chip time, giving second-scale timing feedback.</p>
 
 <h3 id="cap-report" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-report">#</a> Typed Timing Report</h3>
-<p>iSTA 生成结构化、分类的Timing报告，而非传统工具中的文本 dump。Agent 通过 <code>paths</code> 参数指定返回的关键路径数量，结果按照 endpoint 分组并附带每条路径的详细 stage 信息（单元、延迟、slew、slack）。报告还包含 <code>coverage</code> 字段说明被分析的端点比例，以及 <code>provenance</code> 字段记录分析的上下文——使用了哪个 corner、哪些 parasitics 文件、哪些约束。这让 Agent 能在不解析日志文件的前提下理解Timing状态。</p>
+<p>iSTA produces structured, typed timing reports—not text dumps. Agents set the number of critical paths via the <code>paths</code> parameter; results group by endpoint with per-stage detail (cell, delay, slew, slack). Reports include <code>coverage</code> (share of endpoints analyzed) and <code>provenance</code> (corner, parasitics files, constraints)—so Agents understand timing state without parsing logs.</p>
 
-<h3 id="cap-scenarios" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-scenarios">#</a> 多场景并行分析</h3>
-<p>一次 <code>iSTA.analyze</code> 调用可同时分析多个 PVT 场景 (Process, Voltage, Temperature)，如 <code>["func_typical", "func_worst", "func_best"]</code>。结果按场景分组返回，Agent 可以直接对比不同 corner 下的 WNS/TNS 和最差路径。多场景分析在引擎内部通过并行线程执行，充分利用多核 CPU。</p>
+<h3 id="cap-scenarios" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-scenarios">#</a> Multi-scenario parallel analysis</h3>
+<p>A single <code>iSTA.analyze</code> call can analyze multiple PVT scenarios (Process, Voltage, Temperature), e.g. <code>["func_typical", "func_worst", "func_best"]</code>. Results return grouped by scenario so Agents can compare WNS/TNS and worst paths across corners. Multi-scenario analysis runs in parallel threads inside the engine.</p>
 </section>
 
 <!-- Section 2 -->
 <section id="agent-api">
-<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
-<p>iSTA 提供三种等价的调用协议。</p>
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent calling patterns</h2>
+<p>iSTA exposes three equivalent calling protocols.</p>
 
 <div class="ai-tabs">
 <div class="ai-tab active" data-tab="python">Python</div>
@@ -220,7 +223,7 @@
 </div>
 
 <div class="ai-panel" data-panel="tcl" style="display:none">
-<h3>Tcl 命令行</h3>
+<h3>Tcl CLI</h3>
 <div class="ai-code-panel">
 <pre><span class="c1"># Full timing analysis</span>
 <span class="nv">iSTA</span><span class="o">::</span>analyze -design snap_7f3a -scenarios <span class="o">{</span>func_worst<span class="o">}</span> -paths <span class="nv">100</span>
@@ -242,86 +245,86 @@
 
 <!-- Section 3 -->
 <section id="io-contract">
-<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> Input / output contract</h2>
 
 <h3>Request Schema — <code>iSTA.analyze</code></h3>
 <table>
-<thead><tr><th>参数</th><th>类型</th><th>必需</th><th>默认值</th><th>说明</th></tr></thead>
+<thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>—</td><td>设计快照引用，包含Netlist、parasitics、约束</td></tr>
-<tr><td><code>scenarios</code></td><td>string[]</td><td>是</td><td>—</td><td>PVT 场景列表，如 ["func_typical", "func_worst"]</td></tr>
-<tr><td><code>paths</code></td><td>int</td><td>否</td><td>100</td><td>返回的最差关键路径数量</td></tr>
-<tr><td><code>endpoints</code></td><td>string[]</td><td>否</td><td>[] (全部)</td><td>限定分析的端点列表，用于聚焦特定路径</td></tr>
-<tr><td><code>dirty_only</code></td><td>bool</td><td>否</td><td>true</td><td>是否仅对 dirty cone 做增量分析</td></tr>
+<tr><td><code>design_ref</code></td><td>string</td><td>Yes</td><td>—</td><td>Design snapshot reference with netlist, parasitics, and constraints</td></tr>
+<tr><td><code>scenarios</code></td><td>string[]</td><td>Yes</td><td>—</td><td>List of PVT scenarios, e.g. ["func_typical", "func_worst"]</td></tr>
+<tr><td><code>paths</code></td><td>int</td><td>No</td><td>100</td><td>Number of worst critical paths to return</td></tr>
+<tr><td><code>endpoints</code></td><td>string[]</td><td>No</td><td>[] (all)</td><td>Endpoint list to scope analysis to specific paths</td></tr>
+<tr><td><code>dirty_only</code></td><td>bool</td><td>No</td><td>true</td><td>Run incremental analysis on dirty cone only</td></tr>
 </tbody>
 </table>
 
 <h3>Result Schema</h3>
 <table>
-<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>wns</code></td><td>float</td><td>最差负 slack (Worst Negative Slack)，正值为无违例</td></tr>
-<tr><td><code>tns</code></td><td>float</td><td>总负 slack (Total Negative Slack)</td></tr>
-<tr><td><code>critical_paths</code></td><td>Path[]</td><td>关键路径列表，每条含 startpoint、endpoint、slack、stage 详情</td></tr>
-<tr><td><code>endpoint_slacks</code></td><td>map[string]float</td><td>所有被分析端点的 slack 映射表</td></tr>
-<tr><td><code>coverage</code></td><td>CoverageReport</td><td>覆盖率报告：被分析端点数/总端点、跳过原因</td></tr>
-<tr><td><code>provenance</code></td><td>ProvenanceInfo</td><td>分析来源信息：使用的 corner、parasitics 文件版本、约束文件</td></tr>
+<tr><td><code>wns</code></td><td>float</td><td>Worst negative slack; positive means no violation</td></tr>
+<tr><td><code>tns</code></td><td>float</td><td>Total negative slack (TNS)</td></tr>
+<tr><td><code>critical_paths</code></td><td>Path[]</td><td>Critical path list with startpoint, endpoint, slack, and stage detail</td></tr>
+<tr><td><code>endpoint_slacks</code></td><td>map[string]float</td><td>Slack map for all analyzed endpoints</td></tr>
+<tr><td><code>coverage</code></td><td>CoverageReport</td><td>Coverage report: analyzed vs. total endpoints and skip reasons</td></tr>
+<tr><td><code>provenance</code></td><td>ProvenanceInfo</td><td>Provenance: corner, parasitics file version, constraint files</td></tr>
 </tbody>
 </table>
 </section>
 
 <!-- Section 4 -->
 <section id="flow-position">
-<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> 在流程中的位置</h2>
+<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> Role in the flow</h2>
 
-<pre class="ai-code-panel">iSTA 是贯穿全流程的基础设施——它不只在TimingSignoff阶段出现。
+<pre class="ai-code-panel">iSTA is flow-wide infrastructure—not only at timing signoff.
 
   RTL
    &#8595;
- iMap (Synth)      &#8592;&#8594; iSTA (Synth后Timing检查)
+ iMap (Synth)      &#8592;&#8594; iSTA (post-synth timing check)
    &#8595;
- iFP (Floorplan规划)    &#8592;&#8594; iSTA (早期Timing估算)
+ iFP (Floorplan)         &#8592;&#8594; iSTA (early timing estimate)
    &#8595;
- iPDN (Power网络)   &#8592;&#8594; iSTA (IR-drop 感知Timing)
+ iPDN (Power grid)  &#8592;&#8594; iSTA (IR-drop-aware timing)
    &#8595;
- iPL (Place)       &#8592;&#8594; iSTA (Place后Timing标注 &#8594; 增量分析)
+ iPL (Place)       &#8592;&#8594; iSTA (post-place annotation &#8594; incremental)
    &#8595;
- iCTS (Clock树)    &#8592;&#8594; iSTA (Clock延迟分析 + skew)
+ iCTS (Clock tree) &#8592;&#8594; iSTA (clock delay + skew)
    &#8595;
- iTO (TimingOpt)   &#8592;&#8594; iSTA (每步Opt后增量验证)
+ iTO (Timing opt)  &#8592;&#8594; iSTA (incremental verify after each opt step)
    &#8595;
- iRT (Route)       &#8592;&#8594; iSTA (Route后带 parasitics Signoff)
+ iRT (Route)       &#8592;&#8594; iSTA (post-route signoff with parasitics)
    &#8595;
- iECO (工程变更)   &#8592;&#8594; iSTA (局部增量验证)
+ iECO (ECO)        &#8592;&#8594; iSTA (local incremental verify)
    &#8595;
- Signoff         &#8592;&#8594; iSTA (多 corner 全芯片Signoff)
+ Signoff         &#8592;&#8594; iSTA (multi-corner full-chip signoff)
 </pre>
 
 <div class="ai-inline-facts">
-<div class="ai-child-card"><strong>贯穿全流程</strong><span>iSTA 是唯一从 RTL 到 signoff 全程参与的基础设施。每步物理实现工具 (iPL、iCTS、iRT) 都会触发增量Timing分析。</span></div>
-<div class="ai-child-card"><strong>上游依赖</strong><span>iRCX (寄生参数Extract)、Liberty (.lib) 工艺库、SDC 约束文件</span></div>
-<div class="ai-child-card"><strong>下游消费者</strong><span>iTO (TimingOpt引擎) 直接消费 iSTA 的关键路径报告来指导 buffer sizing、gate sizing、VT swap 等Opt操作</span></div>
+<div class="ai-child-card"><strong>End-to-end</strong><span>iSTA is the only infrastructure active from RTL through signoff. Each physical step (iPL, iCTS, iRT) triggers incremental timing analysis.</span></div>
+<div class="ai-child-card"><strong>Upstream dependencies</strong><span>iRCX (parasitic extraction), Liberty (.lib) libraries, SDC constraints</span></div>
+<div class="ai-child-card"><strong>Downstream consumers</strong><span>iTO consumes iSTA critical-path reports for buffer sizing, gate sizing, VT swap, and other optimizations</span></div>
 </div>
 </section>
 
 <!-- Section 5 -->
 <section id="resources">
-<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 
 <div class="ai-related">
 <div class="ai-child-card">
-<h3>相关论文</h3>
-<p>AiSTA：面向 AI 的Timing学习与预测模型。基于图神经网络预测Timing路径的 slack，无需完整 STA 即可快速扫参。</p>
-<a class="ai-button" href="/en/aieda/model/aista.html">AiSTA 模型详情 &#8594;</a>
+<h3>Related papers</h3>
+<p>AiSTA: AI-oriented timing learning and prediction. Graph neural networks predict path slack for fast sweeps without full STA.</p>
+<a class="ai-button" href="/en/aieda/model/aista.html">AiSTA model details &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>Benchmark 结果</h3>
-<p>在多个 open-source benchmark 上的Timing分析精度（与 PrimeTime 对比）、增量模式加速比。</p>
-<a class="ai-button" href="/en/research/bench/">Benchmark 榜单 &#8594;</a>
+<h3>Benchmark results</h3>
+<p>Timing accuracy vs PrimeTime and incremental speedups on open-source benchmarks.</p>
+<a class="ai-button" href="/en/research/bench/">Benchmark leaderboard &#8594;</a>
 </div>
 <div class="ai-child-card">
-<h3>相关工具</h3>
-<p>iTO (TimingOpt)、iCTS (Clock tree synthesis)、iRCX (寄生参数Extract)——均与 iSTA 密切交互。</p>
+<h3>Related tools</h3>
+<p>iTO, iCTS, and iRCX—all tightly integrated with iSTA.</p>
 <div class="ai-actions">
 <a class="ai-button" href="/en/tools/eda/ito.html">iTO</a>
 <a class="ai-button" href="/en/tools/eda/icts.html">iCTS</a>
@@ -329,8 +332,8 @@
 </div>
 </div>
 <div class="ai-child-card">
-<h3>GitHub 源码</h3>
-<p>iSTA 完全开源 (GPL-3.0)，源码位于 iEDA 主仓库。包含 NLDM/Elmore/CCS 延迟计算、Timing图构建、路径枚举等核心实现。</p>
+<h3>GitHub source</h3>
+<p>iSTA is fully open source (GPL-3.0) in the main iEDA repo: NLDM/Elmore/CCS delay, timing graph build, path enumeration, and more.</p>
 <a class="ai-button primary" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub &#8599;</a>
 </div>
 </div>
@@ -339,25 +342,26 @@
 </article>
 
 <aside aria-label="On this page" class="ai-toc ai-reveal">
-<h2>本页目录</h2>
-<a class="level-2" href="#capabilities">核心能力</a>
-<a class="level-3" href="#cap-delay">多模型延迟计算</a>
-<a class="level-3" href="#cap-incremental">增量Timing分析</a>
+<h2>On this page</h2>
+<a class="level-2" href="#capabilities">Core capabilities</a>
+<a class="level-3" href="#cap-delay">Multi-model delay calculation</a>
+<a class="level-3" href="#cap-incremental">Incremental timing analysis</a>
 <a class="level-3" href="#cap-report">Typed Timing Report</a>
-<a class="level-3" href="#cap-scenarios">多场景并行分析</a>
-<a class="level-2" href="#agent-call">Agent 调用方式</a>
-<a class="level-2" href="#io-schema">输入/输出契约</a>
-<a class="level-2" href="#in-flow">在流程中的位置</a>
-<a class="level-2" href="#related-resources">相关资源</a>
+<a class="level-3" href="#cap-scenarios">Multi-scenario parallel analysis</a>
+<a class="level-2" href="#agent-call">Agent calling patterns</a>
+<a class="level-2" href="#io-schema">Input / output contract</a>
+<a class="level-2" href="#in-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
+</div></section>
 
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>Timing数据即时可学习</h2>
-<p>iSTA 的每份Timing报告均通过 AiEDA Library 导出为结构化张量，供 AiSTA 模型训练与推理。</p>
+<h2>Timing data ready for learning</h2>
+<p>Every iSTA timing report exports as structured tensors via AiEDA Library for AiSTA model training and inference.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/aieda/model/aista.html">AiSTA Timing模型 &#8594;</a>
-<a class="ai-button" href="/en/tools/eda/">全部 EDA tools</a>
+<a class="ai-button primary" href="/en/aieda/model/aista.html">AiSTA timing model &#8594;</a>
+<a class="ai-button" href="/en/tools/eda/">All EDA tools</a>
 <a class="ai-button" href="/en/aieda/">AiEDA intelligence layer</a>
 </div>
 </div></div></section>

@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iECO · 工程变更指令 | iEDA.ai</title>
-<meta content="iECO 是 iEDA 的工程变更指令引擎，可以在不重新跑全流程的前提下，对局部设计做最小化修改来修复违例，preserve 已完成的工作。" name="description"/>
+<title>iECO · Engineering change order | iEDA.ai</title>
+<meta content="iECO is iEDA's engineering change order engine. Agents apply minimal local edits to fix violations without rerunning the full flow, preserving completed work." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,19 +89,19 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ieco</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ieco</span></nav>
 <span class="ai-eyebrow">ECO Engine · CURRENT</span>
-<h1>iECO · 工程变更指令</h1>
-<p class="ai-lead">Timing与Route DRC 领域 ECO 工作流引擎。Agent 可以在不重新跑全流程的前提下，对局部设计做最小化修改来修复违例——preserve 已完成的工作。</p>
+<h1>iECO · Engineering change order</h1>
+<p class="ai-lead">Timing and route-DRC ECO workflow engine. Agents apply minimal local changes to fix violations without rerunning the full flow—preserving completed work.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">查看Details →</a>
+<a class="ai-button primary" href="#doc-body">View details →</a>
 <a class="ai-button" href="/en/tools/eda/">EDA tools</a>
 </div>
-<div class="ai-doc-meta"><span>D2 · Wave 2</span><span>CURRENT</span><span>ECO</span><span>最小化修改</span></div>
+<div class="ai-doc-meta"><span>D2 · Wave 2</span><span>CURRENT</span><span>ECO</span><span>Minimal change</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
 <div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ieco</span></div>
-<pre><span class="c"># 局部 ECO 修复</span>
+<pre><span class="c"># Local ECO fix</span>
 <span class="p">$ agent call iECO.fix</span>
 <span class="ok">[eco  ] 3 violations detected     ok</span>
 <span class="ok">[fix  ] 2 buffered, 1 sized       ok</span>
@@ -110,15 +112,15 @@
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
-<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 <ul>
-<li><strong>最小化修复</strong>：仅修改违例路径相关的局部逻辑/物理单元，保留其余已完成工作的完整性。</li>
-<li><strong>Timing ECO</strong>：针对 setup/hold 违例自动插入 buffer、调整 cell size、重组逻辑。</li>
-<li><strong>DRC ECO</strong>：针对Route后 DRC 违例做局部重Route或金属填充修补。</li>
-<li><strong>工作流集成</strong>：与 iSTA、iTO、iDRC 联动，接收违例列表并生成修复方案。</li>
-<li><strong>Agent 就绪</strong>：Python API 直接接收违例列表，返回修复后的设计快照引用。</li>
+<li><strong>Minimal fix</strong>: Change only logic/physical cells on violating paths while preserving completed work elsewhere.</li>
+<li><strong>Timing ECO</strong>: Auto-fix setup/hold violations with buffer insertion, cell sizing, and local logic restructuring.</li>
+<li><strong>DRC ECO</strong>: Local re-route or metal fill for post-route DRC violations.</li>
+<li><strong>Workflow integration</strong>: Works with iSTA, iTO, and iDRC—ingests violations and emits fix proposals.</li>
+<li><strong>Agent-ready</strong>: Python API accepts violation lists and returns a fixed design snapshot reference.</li>
 </ul>
-<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<h2 id="agent-calling-patterns" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-calling-patterns">#</a> Agent calling patterns</h2>
 <div class="ai-tabs">
 <button class="ai-tab active">Python</button>
 <button class="ai-tab">Tcl</button>
@@ -128,54 +130,54 @@
     violations=timing_violations
 )
 
-# eco.modified_design_ref  → str (新快照引用)
-# eco.patch_count          → int (修改的单元/网络数)
-# eco.preserved_stats      → dict (保留率统计)
+# eco.modified_design_ref  → str (new snapshot reference)
+# eco.patch_count          → int (cells/nets changed)
+# eco.preserved_stats      → dict (preservation stats)
 </code></pre>
-<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+<h2 id="input-output-contract" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#input-output-contract">#</a> Input / output contract</h2>
 <table>
-<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>parameter</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>design_ref</code></td><td>str</td><td>当前设计快照引用</td></tr>
-<tr><td>输入</td><td><code>violations</code></td><td>list</td><td>违例列表（来自 iSTA/iDRC），含路径/坐标/类型</td></tr>
-<tr><td>输入</td><td><code>strategy</code></td><td>str (可选)</td><td>修复策略：buffer_insert | cell_swap | reroute_local</td></tr>
-<tr><td>输出</td><td><code>modified_design_ref</code></td><td>str</td><td>修复后的设计快照引用</td></tr>
-<tr><td>输出</td><td><code>patch_count</code></td><td>int</td><td>实际修改的单元/网络数量</td></tr>
-<tr><td>输出</td><td><code>preserved_stats</code></td><td>dict</td><td>各阶段的保留率（placement, routing, timing）</td></tr>
+<tr><td>Input</td><td><code>design_ref</code></td><td>str</td><td>Current design snapshot reference</td></tr>
+<tr><td>Input</td><td><code>violations</code></td><td>list</td><td>Violation list from iSTA/iDRC with path/coords/type</td></tr>
+<tr><td>Input</td><td><code>strategy</code></td><td>str (optional)</td><td>Fix strategy: buffer_insert | cell_swap | reroute_local</td></tr>
+<tr><td>Output</td><td><code>modified_design_ref</code></td><td>str</td><td>Fixed design snapshot reference</td></tr>
+<tr><td>Output</td><td><code>patch_count</code></td><td>int</td><td>Cells/nets actually modified</td></tr>
+<tr><td>Output</td><td><code>preserved_stats</code></td><td>dict</td><td>Preservation rate by stage (placement, routing, timing)</td></tr>
 </tbody>
 </table>
-<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<h2 id="role-in-the-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#role-in-the-flow">#</a> Role in the flow</h2>
 <div class="ai-flow">
 <div class="ai-flow-step"><small>01 Synth</small><h3>iMap</h3><p>Logic synthesis & tech mapping</p></div>
-<div class="ai-flow-step"><small>02 物理设计</small><h3>iFP · iPL · iCTS · iRT</h3><p>PlaceRoute全流程</p></div>
-<div class="ai-flow-step"><small>03 分析</small><h3>iSTA · iDRC</h3><p>Timing与Design rule check</p></div>
-<div class="ai-flow-step"><small>04 ECO 修复</small><h3>iECO · iTO</h3><p>局部工程变更与Opt</p></div>
+<div class="ai-flow-step"><small>02 Physical design</small><h3>iFP · iPL · iCTS · iRT</h3><p>Full place & route flow</p></div>
+<div class="ai-flow-step"><small>03 Analysis</small><h3>iSTA · iDRC</h3><p>Timing & design rule check</p></div>
+<div class="ai-flow-step"><small>04 ECO fix</small><h3>iECO · iTO</h3><p>Localized ECO & optimization</p></div>
 </div>
-<p>iECO 位于流程的修复闭环中，在 iSTA/iDRC 发现违例后介入，以最小代价修复问题而不触发完整的重新PlaceRoute。</p>
-<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<p>iECO closes the fix loop after iSTA/iDRC report violations—repairing with minimal change instead of full re-place & route.</p>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 <ul>
-<li><a href="/en/tools/ieda-tools/ito.html">iTO — TimingOpt</a>：全量TimingOpt引擎，ECO 是其局部修复模式的补充。</li>
-<li><a href="/en/tools/ieda-tools/ista.html">iSTA — Static timing analysis</a>：违例来源，ECO 的输入提供者。</li>
-<li><a href="/en/tools/ieda-tools/idrc.html">iDRC — Design rule check</a>：DRC 违例来源。</li>
-<li><a href="/en/tools/eda/">EDA tools总览</a>：22 款点工具能力地图。</li>
+<li><a href="/en/tools/ieda-tools/ito.html">iTO — Timing optimization</a>: Full timing optimization; ECO is its localized fix mode.</li>
+<li><a href="/en/tools/ieda-tools/ista.html">iSTA — Static timing analysis</a>: Violation source and primary ECO input.</li>
+<li><a href="/en/tools/ieda-tools/idrc.html">iDRC — Design rule check</a>: Source of DRC violations.</li>
+<li><a href="/en/tools/eda/">EDA tools overview</a>: Map of all 22 point tools.</li>
 </ul>
 </article>
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<h2>Keep building with open intermediate state</h2>
+<p>Every page links back to executable tools and AI-ready design data.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/tools/eda/">EDA tools →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

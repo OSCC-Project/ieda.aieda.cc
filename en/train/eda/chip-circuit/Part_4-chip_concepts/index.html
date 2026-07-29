@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-
-<html data-theme="dark" lang="en-US">
+<!DOCTYPE html> <html data-theme="dark" lang="en-US">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
-<title>芯片设计概念open documentation | iEDA Academy</title>
+<title>Chip design concepts | iEDA Academy</title>
 <meta content="Chip design concepts — learning path connecting EDA fundamentals to open practice." name="description"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
 <link href="/assets/academy-site.css" rel="stylesheet"/>
@@ -48,12 +46,13 @@
 </div>
 <div class="ac-nav-actions">
 <a class="ac-lang" href="/train/eda/chip-circuit/Part_4-chip_concepts/">中文</a>
+<button type="button" class="ac-theme-btn" data-theme-toggle aria-label="Toggle theme">☼</button>
 <a class="ac-back" href="/en/">iEDA.ai</a>
 <button type="button" class="ac-menu-btn" data-ac-menu aria-expanded="false" aria-label="Open menu">☰</button>
 </div>
 </div>
 </nav>
-<main class="ai-main" id="main"><section class="ai-hero"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/train/">Academy</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/chip-circuit/">芯片与电路</a><span>/</span><a href="/en/train/eda/chip-circuit/Part_4-chip_concepts/">4 · 关键概念</a><span>/</span><span>4 · 关键概念</span></nav><span class="ai-eyebrow">CATALOG</span><h1>芯片设计概念open documentation</h1><p class="ai-lead">Chip design concepts — learning path connecting EDA fundamentals to open practice.</p></div></section><section class="ai-section"><div class="ai-wrap"><h2 style="font-family:var(--ac-font-display);letter-spacing:-0.02em;margin:0 0 1rem">In this section</h2><div class="ac-catalog-grid"><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_1_闩锁效应.html"><em>01</em><h3>1 预备知识：三极管</h3><p>In one sentence, the latch-up effect means: if a certain parasitic structure appears in t…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_2_IR降压分析.html"><em>02</em><h3>4.2 IR压降分析</h3><p>In this article, we will discuss what IR drop is in ASIC design, why IR drop problems occ…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_3_天线效应.html"><em>03</em><h3>4.3 天线效应</h3><p>The gate oxide of a MOS transistor is the most sensitive part of the MOS device. Special …</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_4_VLSI设计中的电迁移效应.html"><em>04</em><h3>4.4 电迁移效应</h3><p>Electromigration is a very critical issue in integrated circuit design, especially at low…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_5_VLSI中的信号完整性和串扰效应.html"><em>05</em><h3>4.5 信号完整性与串扰效应</h3><p>According to research from Collett International Research Inc., about one in five chips f…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_6_交叉干扰噪声和交叉干扰延迟.html"><em>06</em><h3>4.6 Crosstalk</h3><p>In a previous article, we have discussed signal integrity, crosstalk, crosstalk mechanism…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_7_物理设计中的OCV.html"><em>07</em><h3>4.7 理解和应对OCV</h3><p>In physical design, OCV refers to the difference between the actual performance of the ch…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_8_在VLSI中的OCV、AOCV和POCV：一项比较分析.html"><em>08</em><h3>4.8 OCV、AOCV和POCV对比</h3><p>In this paper, a comparative study of OCV (On-Chip Variation), AOCV (Advanced On-Chip Var…</p></a></div></div></section></main>
+<main class="ai-main" id="main"><section class="ai-hero"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/train/">Academy</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/chip-circuit/">Chip & circuits</a><span>/</span><a href="/en/train/eda/chip-circuit/Part_4-chip_concepts/">4 · Key concepts</a><span>/</span><span>4 · Key concepts</span></nav><span class="ai-eyebrow">CATALOG</span><h1>Chip design concepts</h1><p class="ai-lead">Chip design concepts — learning path connecting EDA fundamentals to open practice.</p></div></section><section class="ai-section"><div class="ai-wrap"><h2 style="font-family:var(--ac-font-display);letter-spacing:-0.02em;margin:0 0 1rem">In this section</h2><div class="ac-catalog-grid"><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_1_闩锁效应.html"><em>01</em><h3>1 Preliminary knowledge: triode</h3><p>In one sentence, the latch-up effect means: if a certain parasitic structure appears in t…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_2_IR降压分析.html"><em>02</em><h3>4.2 IR voltage drop analysis</h3><p>In this article, we will discuss what IR drop is in ASIC design, why IR drop problems occ…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_3_天线效应.html"><em>03</em><h3>4.3 Antenna effect</h3><p>The gate oxide of a MOS transistor is the most sensitive part of the MOS device. Special …</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_4_VLSI设计中的电迁移效应.html"><em>04</em><h3>4.4 Electromigration effect</h3><p>Electromigration is a very critical issue in integrated circuit design, especially at low…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_5_VLSI中的信号完整性和串扰效应.html"><em>05</em><h3>4.5 Signal integrity and crosstalk effects</h3><p>According to research from Collett International Research Inc., about one in five chips f…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_6_交叉干扰噪声和交叉干扰延迟.html"><em>06</em><h3>4.6 Crosstalk</h3><p>In a previous article, we have discussed signal integrity, crosstalk, crosstalk mechanism…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_7_物理设计中的OCV.html"><em>07</em><h3>4.7 Understanding and responding to OCV</h3><p>In physical design, OCV refers to the difference between the actual performance of the ch…</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_8_在VLSI中的OCV、AOCV和POCV：一项比较分析.html"><em>08</em><h3>4.8 Comparison of OCV, AOCV and POCV</h3><p>In this paper, a comparative study of OCV (On-Chip Variation), AOCV (Advanced On-Chip Var…</p></a></div></div></section></main>
 <footer class="ac-footer">
 <div class="ac-footer-inner">
 <div>
@@ -69,7 +68,5 @@
 </div>
 </footer>
 <script defer src="/assets/academy-site.js"></script>
-<script defer src="/assets/ai-site.js"></script>
-<script defer src="/assets/academy-site.js"></script>
-</body>
+<script defer src="/assets/ai-site.js"></script> </body>
 </html>

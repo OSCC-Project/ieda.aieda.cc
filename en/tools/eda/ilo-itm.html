@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iLO-iTM · 逻辑Opt与工艺映射 | iEDA.ai</title>
-<meta content="逻辑Opt与工艺映射外部适配器。Agent 可以通过外部Synth工具获取 LogicIR，iEDA 侧做进一步的NetlistOpt。当前 CMakeLists.txt 为空，按 D0 处理，Adapter 优先。" name="description"/>
+<title>iLO-iTM · Logic optimization & tech mapping | iEDA.ai</title>
+<meta content="Logic optimization and tech mapping external adapter. Agents can obtain LogicIR via external synthesis tools; iEDA performs further netlist optimization. CMakeLists.txt currently empty; treated as D0, adapter-first." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -87,19 +89,19 @@
 <main class="ai-main" id="main">
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ilo-itm</span></nav>
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ilo-itm</span></nav>
 <span class="ai-eyebrow">Logic Engine · ADAPTER-FIRST</span>
-<h1>iLO-iTM · 逻辑Opt与工艺映射</h1>
-<p class="ai-lead">逻辑Opt与工艺映射外部适配器。Agent 可以通过外部Synth工具获取 LogicIR，iEDA 侧做进一步的NetlistOpt。当前 CMakeLists.txt 为空，按 D0 处理，Adapter 优先。</p>
+<h1>iLO-iTM · Logic optimization & tech mapping</h1>
+<p class="ai-lead">Logic optimization and tech mapping external adapter. Agents obtain LogicIR via external synthesis tools; iEDA performs further netlist optimization. CMakeLists.txt is currently empty (D0); adapter-first.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">查看Details →</a>
+<a class="ai-button primary" href="#doc-body">View details →</a>
 <a class="ai-button" href="/en/tools/eda/">EDA tools</a>
 </div>
-<div class="ai-doc-meta"><span>D0/DRAFT</span><span>Wave 4</span><span>ADAPTER-FIRST</span><span>CMakeLists 为空</span></div>
+<div class="ai-doc-meta"><span>D0/DRAFT</span><span>Wave 4</span><span>ADAPTER-FIRST</span><span>Empty CMakeLists</span></div>
 </div>
 <div class="ai-terminal ai-reveal">
 <div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ilo-itm</span></div>
-<pre><span class="c"># 逻辑Opt适配器</span>
+<pre><span class="c"># Logic optimization adapter</span>
 <span class="p">$ agent call iLO.optimize</span>
 <span class="ok">[logic] external synth → LogicIR ok</span>
 <span class="ok">[opt  ] iEDA-side netlist pass  ok</span>
@@ -110,15 +112,15 @@
 <section class="ai-section" id="doc-body"><div class="ai-wrap">
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
-<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> Core capabilities</h2>
 <ul>
-<li><strong>外部Synth适配</strong>：通过适配器调用外部逻辑Synth工具（如 Yosys/ABC），获取标准化的 LogicIR 中间表示。</li>
-<li><strong>Netlist级Opt</strong>：在 iEDA 侧对 LogicIR 做进一步的NetlistOpt——常量传播、冗余消除、局部重构。</li>
-<li><strong>工艺映射准备</strong>：为 iMap 的工艺映射阶段准备Opt后的Netlist，减少后续映射的搜索空间。</li>
-<li><strong>D0 起点</strong>：当前 CMakeLists.txt 为空，代码库处于最早期规划阶段。Adapter 优先策略——先打通外部Toolchain路，再逐步自研。</li>
-<li><strong>Agent 就绪</strong>：Python API 封装外部Synth与 iEDA 侧Opt，Agent 可一键执行Synth-Opt-输出Netlist流程。</li>
+<li><strong>External synthesis adapter</strong>: Call external logic synthesis tools (Yosys/ABC) via adapter and obtain standardized LogicIR.</li>
+<li><strong>Netlist-level optimization</strong>: Further optimize LogicIR on iEDA side—constant propagation, redundancy removal, local restructuring.</li>
+<li><strong>Tech mapping preparation</strong>: Prepare optimized netlists for iMap tech mapping, reducing downstream search space.</li>
+<li><strong>D0 starting point</strong>: CMakeLists.txt is empty; earliest planning stage. Adapter-first—wire external toolchain first, then build in-house.</li>
+<li><strong>Agent-ready</strong>: Python API wraps external synthesis and iEDA-side optimization for one-shot synth-opt-netlist flow.</li>
 </ul>
-<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<h2 id="agent-calling-patterns" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-calling-patterns">#</a> Agent calling patterns</h2>
 <div class="ai-tabs">
 <button class="ai-tab active">Python</button>
 <button class="ai-tab">Tcl</button>
@@ -128,53 +130,52 @@
     tech="sky130"
 )
 
-# logic.optimized_netlist_ref   → str (Opt后Netlist快照引用)
-# logic.logic_ir                → dict (标准化 LogicIR 结构)
-# logic.optimization_stats      → dict (面积/门数/层级变化)
-</code></pre>
-<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+# logic.optimized_netlist_ref   → str (optimized netlist snapshot)
+# logic.logic_ir                → dict (standardized LogicIR)
+# logic.optimization_stats      → dict (area/gate count/depth changes)</code></pre>
+<h2 id="input-output-contract" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#input-output-contract">#</a> Input / output contract</h2>
 <table>
-<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>design_ref</code></td><td>str</td><td>设计快照引用（RTL 或未OptNetlist）</td></tr>
-<tr><td>输入</td><td><code>tech</code></td><td>str</td><td>目标工艺：sky130 | nangate45 | gf12lp 等</td></tr>
-<tr><td>输入</td><td><code>synth_tool</code></td><td>str (可选)</td><td>外部Synth工具选择：yosys | genus | dc，默认 yosys</td></tr>
-<tr><td>输出</td><td><code>optimized_netlist_ref</code></td><td>str</td><td>Opt后Netlist的快照引用</td></tr>
-<tr><td>输出</td><td><code>logic_ir</code></td><td>dict</td><td>标准化的 LogicIR：nodes, edges, attributes 结构</td></tr>
-<tr><td>输出</td><td><code>optimization_stats</code></td><td>dict</td><td>Opt统计：原门数、Opt后门数、层级深度变化</td></tr>
+<tr><td>Input</td><td><code>design_ref</code></td><td>str</td><td>Design snapshot (RTL or unoptimized netlist)</td></tr>
+<tr><td>Input</td><td><code>tech</code></td><td>str</td><td>Target process: sky130 | nangate45 | gf12lp, etc.</td></tr>
+<tr><td>Input</td><td><code>synth_tool</code></td><td>str (optional)</td><td>External synth tool: yosys | genus | dc, default yosys</td></tr>
+<tr><td>Output</td><td><code>optimized_netlist_ref</code></td><td>str</td><td>Optimized netlist snapshot reference</td></tr>
+<tr><td>Output</td><td><code>logic_ir</code></td><td>dict</td><td>Standardized LogicIR: nodes, edges, attributes</td></tr>
+<tr><td>Output</td><td><code>optimization_stats</code></td><td>dict</td><td>Optimization stats: original gates, optimized gates, depth change</td></tr>
 </tbody>
 </table>
-<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<h2 id="role-in-the-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#role-in-the-flow">#</a> Role in the flow</h2>
 <div class="ai-flow">
-<div class="ai-flow-step"><small>01 RTL</small><h3>Verilog/VHDL</h3><p>寄存器传输级描述</p></div>
-<div class="ai-flow-step"><small>02 逻辑Opt</small><h3>iLO · iTM</h3><p>Synth前Opt与工艺映射</p></div>
-<div class="ai-flow-step"><small>03 工艺映射</small><h3>iMap</h3><p>目标工艺库绑定</p></div>
-<div class="ai-flow-step"><small>04 物理设计</small><h3>iFP · iPL · iCTS · iRT</h3><p>PlaceRoute全流程</p></div>
+<div class="ai-flow-step"><small>01 RTL</small><h3>Verilog/VHDL</h3><p>Register-transfer level description</p></div>
+<div class="ai-flow-step"><small>02 Logic opt</small><h3>iLO · iTM</h3><p>Pre-synthesis optimization & tech mapping</p></div>
+<div class="ai-flow-step"><small>03 Tech mapping</small><h3>iMap</h3><p>Target library binding</p></div>
+<div class="ai-flow-step"><small>04 Physical design</small><h3>iFP · iPL · iCTS · iRT</h3><p>Full place & route flow</p></div>
 </div>
-<p>iLO-iTM 位于 RTL 之后、工艺映射之前，是整个 RTL→GDS 流程的最上游工具。它与 iMap 配合完成从 HDL 到门级Netlist的完整转换链路。</p>
-<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<p>iLO-iTM sits after RTL and before tech mapping—the upstream-most tool in the RTL→GDS flow. Works with iMap to complete the HDL-to-gate-netlist conversion chain.</p>
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> Related resources</h2>
 <ul>
-<li><a href="/en/tools/eda/imap.html">iMap — 工艺映射</a>：iLO 的输出直接进入 iMap 做工艺绑定。</li>
-<li><a href="/en/tools/eda/ino.html">iNO — NetlistOpt</a>：更细粒度的Netlist级Opt工具。</li>
-<li><a href="/en/tools/eda/">EDA tools总览</a>：22 款点工具能力地图。</li>
+<li><a href="/en/tools/eda/imap.html">iMap — Tech mapping</a>: iLO output feeds directly into iMap for library binding.</li>
+<li><a href="/en/tools/eda/ino.html">iNO — Netlist optimization</a>: Finer-grained netlist-level optimization.</li>
+<li><a href="/en/tools/eda/">EDA tools overview</a>: Map of all 22 point tools.</li>
 </ul>
 </article>
 <aside aria-label="On this page" class="ai-toc ai-reveal">
 <h2>On this page</h2>
-<a class="level-2" href="#核心能力">核心能力</a>
-<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
-<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
-<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
-<a class="level-2" href="#相关资源">相关资源</a>
+<a class="level-2" href="#core-capabilities">Core capabilities</a>
+<a class="level-2" href="#agent-calling-patterns">Agent calling patterns</a>
+<a class="level-2" href="#input-output-contract">Input / output contract</a>
+<a class="level-2" href="#role-in-the-flow">Role in the flow</a>
+<a class="level-2" href="#related-resources">Related resources</a>
 </aside>
 </div>
 </div></section>
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<h2>Keep building with open intermediate state</h2>
+<p>Every page links back to executable tools and AI-ready design data.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="/en/tools/eda/">EDA tools →</a>
-<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact community</a>
 </div>
 </div></div></section>
 </main>

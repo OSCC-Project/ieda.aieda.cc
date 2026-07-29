@@ -7,8 +7,8 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Agent Planner · 计划引擎 | iEDA.ai</title>
-<meta content="将自然语言或结构化目标分解为可执行的 typed plan，在运行中实时 critic 与调整。可由确定性规则 baseline 起步。" name="description"/>
+<title>Agent Planner · Planning engine | iEDA.ai</title>
+<meta content="Decomposes natural-language or structured goals into executable typed plans with live critic and adjustment. Can start from deterministic rule baselines." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
@@ -36,7 +36,9 @@
 <a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
 <a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow hub</strong><span>RTL→GDS automation entry</span></a>
+<a href="/en/tools/auto-scripts/iEDA_script.html"><strong>iFlow scripts</strong><span>run_iEDA · module scripts</span></a>
+<a href="/en/tools/auto-scripts/iflow.html"><strong>Flow guide</strong><span>Backend design flow intro</span></a>
 </div></div>
 <div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
@@ -88,19 +90,19 @@
 
 <section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">横向服务</a><span>/</span>Agent Planner</nav>
+<nav class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">Agent services</a><span>/</span>Agent Planner</nav>
 <h1>Agent Planner · Goal decomposition & execution monitor</h1>
-<p class="ai-lead">将自然语言或结构化目标分解为可执行的 typed plan，在运行中实时 critic 与调整。可由确定性规则 baseline 起步——不要求 LLM 才能运行。</p>
+<p class="ai-lead">Decomposes natural-language or structured goals into executable typed plans with live critic and adjustment. Deterministic rule baselines suffice—no LLM required.</p>
 <div class="ai-doc-meta">
 <span>Agent Service · D1 · Wave 1</span>
-<span class="ai-maturity-badge">开发中 · D1</span>
+<span class="ai-maturity-badge">In development · D1</span>
 <span>iEDA.ai L4</span>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
 <div class="ai-terminal-bar"><i></i><i></i><i></i><span>planner — critic — recovery</span></div>
 <pre><span class="c"># decompose goal into typed plan</span>
-<span class="p">$ planner.plan("Opt关键路径Timing")</span>
+<span class="p">$ planner.plan("Optimize critical-path timing")</span>
 <span class="ok">[step 1] STA identify critical paths</span>
 <span class="ok">[step 2] Resize cells on path top-3</span>
 <span class="ok">[step 3] Verify timing delta</span>
@@ -113,25 +115,25 @@
 <div class="ai-doc-layout">
 <article class="ai-doc ai-reveal">
 
-<h2 id="core">核心能力</h2>
+<h2 id="core">Core capabilities</h2>
 
 <h3 id="plan-gen">1. Plan Generation</h3>
-<p>将目标（自然语言或结构化 DSL）分解为子任务序列：目标→子Plan→工具选择→依赖排序。每个子任务明确输入/输出契约和预期结果阈值。支持<code>sequential</code>、<code>parallel</code>、<code>conditional</code> 三种依赖类型。</p>
+<p>Decompose goals (natural language or DSL) into sub-task sequences: goal → sub-plan → tool selection → dependency ordering. Each sub-task has explicit I/O contracts and expected thresholds. Supports <code>sequential</code>, <code>parallel</code>, <code>conditional</code> dependencies.</p>
 
 <h3 id="critic">2. Critic</h3>
-<p>在每个子任务完成后实时监控执行结果，判断是否偏离原始目标。Critic 不直接修改计划——它产生评估报告（<code>on-track</code> / <code>deviation-detected</code> / <code>goal-violated</code>），供 Planner 决策。</p>
+<p>Monitor execution after each sub-task for goal drift. Critic does not modify the plan—it emits <code>on-track</code> / <code>deviation-detected</code> / <code>goal-violated</code> reports for Planner decisions.</p>
 
 <h3 id="recovery">3. Recovery</h3>
-<p>子任务失败时自动生成替代方案。Recovery 策略包括：回退上一 checkpoint 重试、替换Toolchain、调整参数范围、降级目标（如面积放宽 5% 换取Timing收敛）。所有 recovery 路径需经过 Gate 评估。</p>
+<p>Auto-generate alternatives on sub-task failure. Recovery: rollback to checkpoint, swap toolchain, adjust parameters, relax goals (e.g., +5% area for timing convergence). All recovery paths pass Gate evaluation.</p>
 
 <h3 id="stop-criteria">4. Stop Criteria</h3>
-<p>区分硬性门禁与软性门禁：</p>
+<p>Hard vs soft gates:</p>
 <ul>
-<li><strong>硬性门禁</strong>：约束违规（如面积超限）、预算耗尽（wall-clock 或工具调用次数）、不可恢复错误。</li>
-<li><strong>软性门禁</strong>：收益递减（连续 N 轮改善 &lt; 阈值）、达到目标但继续微调无显著收益。</li>
+<li><strong>Hard gates</strong>: constraint violations (e.g., area overrun), budget exhaustion (wall-clock or tool calls), unrecoverable errors.</li>
+<li><strong>Soft gates</strong>: diminishing returns (N rounds improvement &lt; threshold), goal met but further tuning yields little gain.</li>
 </ul>
 
-<h2 id="invocation">Agent 调用方式</h2>
+<h2 id="invocation">Agent calling patterns</h2>
 
 <div class="ai-tabs">
 <button class="ai-tab active" data-tab="py">Python</button>
@@ -145,7 +147,7 @@
 planner = Planner()
 
 goal = Goal(
-    target="Opt关键路径Timing，面积增加不超过 5%",
+    target="Optimize critical-path timing，no more than 5% area increase",
     constraints={"area_budget_pct": 5.0},
     quality={"timing_slack_ps": -50}
 )
@@ -165,13 +167,13 @@ result = planner.execute(plan, db=current_idb)
 </div>
 
 <div class="ai-panel" id="panel-mcp" hidden>
-<pre><code>// MCP 协议：Agent 通过标准接口调用 Planner
+<pre><code>// MCP: Agent invokes Planner via standard interface
 {
   "method": "tools/call",
   "params": {
     "name": "planner.plan",
     "arguments": {
-      "goal": "Opt关键路径Timing，面积增加不超过 5%",
+      "goal": "Optimize critical-path timing，no more than 5% area increase",
       "tool_capabilities": ["iSTA", "iPL", "iCTS"],
       "design_snapshot": "checkpoint:v3",
       "stop": {
@@ -184,52 +186,52 @@ result = planner.execute(plan, db=current_idb)
 </div>
 
 <div class="ai-panel" id="panel-tcl" hidden>
-<pre><code># Tcl 接口：通过 iEDA flow 脚本调用 Planner
+<pre><code># Tcl: invoke Planner via iEDA flow script
 ieda::planner plan \
-  -goal "Opt关键路径Timing" \
+  -goal "Optimize critical-path timing" \
   -constraint {area_budget_pct 5.0} \
   -quality {timing_slack_ps -50} \
   -tools {iSTA iPL iCTS}
 
 ieda::planner execute -db current_idb -monitor on
 
-# 查看计划状态
+# Check plan status
 ieda::planner status  ;# running | completed | failed | recovered</code></pre>
 </div>
 
-<h2 id="contract">输入/输出契约</h2>
+<h2 id="contract">Input / output contract</h2>
 
 <table>
-<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<thead><tr><th>Direction</th><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>输入</td><td><code>goal</code></td><td>str | Goal</td><td>自然语言或结构化目标描述</td></tr>
-<tr><td>输入</td><td><code>constraints</code></td><td>dict</td><td>硬约束：面积、Power、时间预算</td></tr>
-<tr><td>输入</td><td><code>tool_capabilities</code></td><td>list[str]</td><td>可用工具列表（用于工具选择）</td></tr>
-<tr><td>输入</td><td><code>design_snapshot</code></td><td>str</td><td>设计 checkpoint 标识</td></tr>
-<tr><td>输出</td><td><code>plan</code></td><td>TypedPlan</td><td>包含 steps、deps、stop、critic 的完整计划</td></tr>
-<tr><td>输出</td><td><code>execution_trace</code></td><td>Trace</td><td>每个 step 的输入/输出/耗时/结果</td></tr>
-<tr><td>输出</td><td><code>recovery_log</code></td><td>list[Recovery]</td><td>所有 recovery 事件及替代方案</td></tr>
+<tr><td>Input</td><td><code>goal</code></td><td>str | Goal</td><td>Natural-language or structured goal description</td></tr>
+<tr><td>Input</td><td><code>constraints</code></td><td>dict</td><td>Hard constraints: area, power, time budget</td></tr>
+<tr><td>Input</td><td><code>tool_capabilities</code></td><td>list[str]</td><td>Available tools (for tool selection)</td></tr>
+<tr><td>Input</td><td><code>design_snapshot</code></td><td>str</td><td>Design checkpoint identifier</td></tr>
+<tr><td>Output</td><td><code>plan</code></td><td>TypedPlan</td><td>Full plan with steps, deps, stop, critic</td></tr>
+<tr><td>Output</td><td><code>execution_trace</code></td><td>Trace</td><td>Per-step I/O/runtime/result</td></tr>
+<tr><td>Output</td><td><code>recovery_log</code></td><td>list[Recovery]</td><td>All recovery events and alternatives</td></tr>
 </tbody>
 </table>
 
-<h2 id="related">相关资源</h2>
+<h2 id="related">Related resources</h2>
 <div class="ai-child-grid">
-<a class="ai-child-card" href="/en/tools/services/"><strong>Agent Runtime</strong><span>Agent 执行引擎与状态管理</span></a>
-<a class="ai-child-card" href="/en/tools/services/intent.html"><strong>Intent Scenario</strong><span>不可变设计意图与约束管理</span></a>
+<a class="ai-child-card" href="/en/tools/services/"><strong>Agent Runtime</strong><span>Agent execution engine & state management</span></a>
+<a class="ai-child-card" href="/en/tools/services/intent.html"><strong>Intent Scenario</strong><span>Immutable design intent & constraint management</span></a>
 <a class="ai-child-card" href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
 </div>
 
 </article>
 <aside class="ai-toc ai-reveal">
-<h2>目录</h2>
-<a href="#core">核心能力</a>
+<h2>Contents</h2>
+<a href="#core">Core capabilities</a>
 <a class="level-3" href="#plan-gen">Plan Generation</a>
 <a class="level-3" href="#critic">Critic</a>
 <a class="level-3" href="#recovery">Recovery</a>
 <a class="level-3" href="#stop-criteria">Stop Criteria</a>
-<a href="#invocation">Agent 调用方式</a>
-<a href="#contract">输入/输出契约</a>
-<a href="#related">相关资源</a>
+<a href="#invocation">Agent calling patterns</a>
+<a href="#contract">Input / output contract</a>
+<a href="#related">Related resources</a>
 </aside>
 </div>
 </div></section>

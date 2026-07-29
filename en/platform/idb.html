@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iDB � 统一设计数据库 | iEDA.ai</title>
+<meta content="iDB——设计状态的唯一真值：snapshot、typed delta、DirtySet、CAS commit、Stable ID。所有工具和Agent共享同一份内存数据。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/platform/idb.html">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-doc-hero-lite"><div class="ai-wrap">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/platform/">Unified base</a><span>/</span><span>iDB</span></nav>
+<h1>iDB � 设计状态的唯一真值</h1>
+<p class="ai-lead">iDB 是 iEDA.ai Unified base的核心——所有工具和 Agent 共享同一份内存设计状态。不是文件交换，不是 IPC 协议，而是直接读写同一块内存中的 DesignState。</p>
+<div class="ai-doc-meta">
+<span class="ai-pill">CORE</span>
+<span class="ai-pill">CURRENT</span>
+<span class="ai-pill">C++20</span>
+</div>
+<div class="ai-actions">
+<a class="ai-button primary" href="#core">核心能力 ↓</a>
+<a class="ai-button" href="#agent-usage">Agent 调用</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">源码 ↗</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>iDB</span></div>
+<pre><span class="c"># shared-memory design state — single source of truth</span>
+<span class="ok">[iDB] DesignState loaded for "aes_core" (sky130)</span>
+<span class="p">  cells: 125430  nets: 98420  layers: 11</span>
+<span class="ok">[iDB] snapshot → snap_7f3a (2026-07-29T10:23:41)</span>
+<span class="v">  All tools read/write the SAME memory object</span></pre>
+</div>
+</div></section>
+<section class="ai-doc-layout"><div class="ai-wrap">
+<aside class="ai-toc">
+<h4>目录</h4>
+<ul>
+<li><a href="#core">核心能力</a></li>
+<li><a href="#agent-usage">Agent 调用方式</a></li>
+<li><a href="#contract">输入/输出契约</a></li>
+<li><a href="#arch">在架构中的位置</a></li>
+<li><a href="#related">相关页面</a></li>
+</ul>
+</aside>
+<article class="ai-doc" id="core">
+<h2>核心能力</h2>
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h3>Snapshot</h3>
+<p>任意时刻的完整设计状态快照。Agent 在实验不同Opt策略时可以快速回滚到任意 snapshot，对比不同分支的结果差异——snapshot 是整个 Agent 实验循环的基础。</p>
+</div>
+<div class="ai-child-card">
+<h3>Typed Delta</h3>
+<p>两次 snapshot 之间的结构化差异描述。不是简单的 diff，而是类型化的变更记录——知道哪些 cell 被移动、哪些 net 被重连、哪些Timing路径受影响。Agent 通过 delta 理解每次变更的精确影响范围。</p>
+</div>
+<div class="ai-child-card">
+<h3>DirtySet</h3>
+<p>追踪自上次 oracle 验证后被修改的对象集合。Agent 做增量分析时不需要扫描整个设计——只关注 dirty region 中的对象，将增量计算的成本降到最低。</p>
+</div>
+<div class="ai-child-card">
+<h3>CAS Commit</h3>
+<p>compare-and-swap 提交语义。Agent 的多个候选计划不能同时修改 main head——CAS 确保只有一个 plan 能够成功提交，其余需要 rebase 到最新 snapshot 后重新验证。</p>
+</div>
+<div class="ai-child-card">
+<h3>Stable ID</h3>
+<p>跨 snapshot 稳定的对象标识。Agent 可以追踪同一个 cell/net 在不同版本中的变化轨迹——这个 cell 在 snap_0001 中的位置、在 snap_0007 中被移动到哪里、在 snap_0012 中的Timing slack 又是多少。</p>
+</div>
+</div>
+<h2 id="agent-usage">Agent 调用方式</h2>
+<div class="ai-reveal" data-tabs>
+<div class="ai-tabs">
+<button class="ai-tab active" data-tab="python" type="button">Python</button>
+<button class="ai-tab" data-tab="mcp" type="button">MCP</button>
+<button class="ai-tab" data-tab="tcl" type="button">Tcl</button>
+</div>
+<div data-panel="python">
+<pre class="ai-code-panel"><b>from</b> ieda <b>import</b> AgentClient
+
+client = AgentClient()
+design = client.load_design(<b>"aes_core"</b>, tech=<b>"sky130"</b>)
+
+<span class="c"># take a snapshot</span>
+snap = client.call(<b>"iDB.snapshot"</b>, design=design)
+<b>print</b>(f"Snapshot: {snap.id}, cells={snap.cell_count}")
+
+<span class="c"># compute delta between two snapshots</span>
+delta = client.call(<b>"iDB.delta"</b>, from_snap=snap1.id, to_snap=snap2.id)
+<b>print</b>(f"Moved: {len(delta.moved_cells)}, New nets: {len(delta.new_nets)}")
+
+<span class="c"># commit with CAS</span>
+result = client.call(<b>"iDB.commit"</b>,
+    design=design,
+    proposal=proposal,
+    expected_head=<b>"snap_7f3a"</b>)
+<b>assert</b> result.committed, <b>"CAS failed — rebase required"</b></pre>
+</div>
+<div data-panel="mcp" hidden>
+<pre class="ai-code-panel">{
+  <b>"tool"</b>: <b>"iDB.snapshot"</b>,
+  <b>"arguments"</b>: {
+    <b>"design_ref"</b>: <b>"aes_core@sky130"</b>,
+    <b>"label"</b>: <b>"before iPL placement"</b>
+  }
+}
+<span class="c">// Response</span>
+{ <b>"snapshot"</b>: { <b>"id"</b>: <b>"snap_7f3a"</b>, <b>"cell_count"</b>: 125430 } }
+
+{
+  <b>"tool"</b>: <b>"iDB.delta"</b>,
+  <b>"arguments"</b>: {
+    <b>"from"</b>: <b>"snap_7f3a"</b>,
+    <b>"to"</b>: <b>"snap_8b2c"</b>
+  }
+}
+
+{
+  <b>"tool"</b>: <b>"iDB.commit"</b>,
+  <b>"arguments"</b>: {
+    <b>"proposal_id"</b>: <b>"prop_a3k9"</b>,
+    <b>"expected_head"</b>: <b>"snap_7f3a"</b>
+  }
+}</pre>
+</div>
+<div data-panel="tcl" hidden>
+<pre class="ai-code-panel"><span class="c"># take a snapshot</span>
+iDB::snapshot -label "before placement"
+<span class="c"># Returns: snap_7f3a</span>
+
+<span class="c"># compute delta</span>
+iDB::delta -from snap_7f3a -to snap_8b2c
+
+<span class="c"># CAS commit — only if head unchanged</span>
+iDB::commit -proposal prop_a3k9 -expected_head snap_7f3a</pre>
+</div>
+</div>
+<h2 id="contract">输入/输出契约</h2>
+<h3>SnapshotRequest → SnapshotRef</h3>
+<pre><code>SnapshotRequest {
+  design_ref: DesignRef        // 设计引用
+  label?: str                  // 可选的快照标签
+}
+
+SnapshotRef {
+  id: str                      // 快照唯一标识, e.g. "snap_7f3a"
+  time: Timestamp              // ISO 8601 时间戳
+  cell_count: int              // 快照时的 cell 总数
+  net_count: int               // 快照时的 net 总数
+  label?: str                  // 快照标签
+}</code></pre>
+<h3>DeltaRequest → DesignDelta</h3>
+<pre><code>DeltaRequest {
+  from: SnapshotRef            // 起始快照
+  to: SnapshotRef              // 结束快照
+  scope?: DeltaScope           // 可选的范围筛选 (CELL | NET | TIMING | ALL)
+}
+
+DesignDelta {
+  moved_cells: []CellMove      // 被移动的 cell 列表
+  new_nets: []NetChange        // 新增或变更的 net
+  timing_changes: []TimingDelta // Timing变化
+  drc_changes: []DRCDelta      // DRC 违例变化
+}</code></pre>
+<h3>CommitRequest (CAS) → CommitResult</h3>
+<pre><code>CommitRequest {
+  proposal_id: str             // 提议标识
+  expected_head: str           // CAS 期望的 head snapshot
+  delta: DesignDelta           // 提议的变更 delta
+}
+
+CommitResult {
+  committed: bool              // CAS 是否成功
+  new_head?: str               // 成功时的新 head snapshot id
+  conflict_with?: str          // 失败时冲突的 head snapshot id
+  reason?: str                 // 失败原因
+}</code></pre>
+<h2 id="arch">在架构中的位置</h2>
+<pre><code>                    ┌──────────────────────────────────────┐
+                    │              iDB                      │
+                    │      (统一设计数据库——唯一真值)         │
+                    │                                      │
+                    │  ┌─────────┐  ┌──────────┐           │
+                    │  │Snapshot │  │  Delta   │           │
+                    │  │ Manager │  │  Engine  │           │
+                    │  └─────────┘  └──────────┘           │
+                    │  ┌─────────┐  ┌──────────┐           │
+                    │  │DirtySet │  │   CAS    │           │
+                    │  │ Tracker │  │  Service │           │
+                    │  └─────────┘  └──────────┘           │
+                    │  ┌─────────────────────────┐         │
+                    │  │   Stable ID Registry    │         │
+                    │  └─────────────────────────┘         │
+                    └──┬───────┬───────┬───────┬──────────┘
+                       │       │       │       │
+              ┌────────┴──┐ ┌──┴───┐ ┌─┴─────┐ └───┬──────
+              │   iPL     │ │ iRT  │ │ iSTA  │  ... │
+              │ placement │ │route │ │timing │      │
+              └───────────┘ └──────┘ └───────┘      │
+                                             ┌──────┴──────┐
+                                             │  Interface  │
+                                             │ MCP/Py/Tcl  │
+                                             └──────┬──────┘
+                                                    │
+                                              LLM Agent</code></pre>
+<h2 id="related">相关页面</h2>
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h3>Platform 总览</h3>
+<p>了解Unified base的Five modules如何协同工作。</p>
+<a class="ai-button" href="/en/platform/">Platform →</a>
+</div>
+<div class="ai-child-card">
+<h3>Interface</h3>
+<p>Agent 如何通过多协议网关安全访问 iDB。</p>
+<a class="ai-button" href="/en/platform/interface.html">Interface →</a>
+</div>
+<div class="ai-child-card">
+<h3>Evaluation</h3>
+<p>每次修改的质量门禁——iDB commit 的前提。</p>
+<a class="ai-button" href="/en/platform/evaluation.html">Evaluation →</a>
+</div>
+</div>
+</article>
+</div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

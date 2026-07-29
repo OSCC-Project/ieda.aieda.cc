@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iNO · NetlistOpt | iEDA.ai</title>
+<meta content="iNO NetlistOpt引擎：扇出修复、缓冲插入与逻辑重构。Agent 可 diagnose 高扇出网络、生成 tree proposal。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/tools/eda/ino.html">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ino</span></nav>
+<span class="ai-eyebrow">Netlist Engine · CURRENT</span>
+<h1>iNO · NetlistOpt</h1>
+<p class="ai-lead">NetlistOpt引擎：扇出修复、缓冲插入与逻辑重构。Agent 可以在Synth后为物理实现准备干净的Netlist——diagnose 高扇出网络、生成 tree proposal。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/en/tools/eda/">工具目录</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>Agent 可调用</span><span>Synth-物理桥梁</span><span>GPL-3.0</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ino</span></div>
+<pre><span class="c"># Agent-driven netlist optimization</span>
+<span class="ok">[iNO  ] fanout violations      23</span>
+<span class="ok">[iNO  ] buffers inserted       47</span>
+<span class="ok">[iNO  ] area change         +2.1%</span>
+<span class="v">→ netlist ready for floorplanning</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>Synth后</strong><span>物理前桥梁</span></div><div class="ai-metric"><strong>Agent</strong><span>可调用</span></div><div class="ai-metric"><strong>Fanout+Buffer</strong><span>双模式</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
+</div></section>
+<section><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<h2 id="核心能力">核心能力</h2>
+
+<p>iNO（Netlist Optimization）是连接逻辑Synth与物理实现的关键桥梁。Synth工具（iMap）输出的门级Netlist在逻辑上是正确的，但从物理实现角度看可能存在大量需要修复的问题：高扇出网络（一条 net 驱动数百个 sink）、缺少必要的缓冲级、逻辑冗余、以及不适合后端PlaceRoute的结构。iNO 在 iMap 输出与 iFP 物理规划之间执行这些<strong>Netlist清理与物理准备</strong>工作。</p>
+
+<p>Agent 将 iNO 用作<strong>Netlist质量诊断与自动修复</strong>的核心工具。具体场景包括：<strong>高扇出网络诊断</strong>——Agent 调用 iNO 扫描Netlist，找出所有超过 max_fanout 阈值的 net，生成每条的 fanout 分布报告；对于超过阈值的高扇出 net，iNO 自动生成缓冲树插入 proposal（N 叉缓冲树结构），Agent 评审后 apply；<strong>物理准备检查</strong>——在Netlist进入 floorplanning 前，Agent 运行 iNO 的全模式Opt（fanout+buffer+full），确保所有 net 的驱动能力、扇出、以及逻辑层级都满足后端工具的要求；<strong>面积-Timing trade-off 分析</strong>——Agent 尝试不同的 max_fanout 参数（16/32/64），比较插入的 buffer 数量和面积增长，选择最优的 trade-off 点。</p>
+
+<p>在 AI 辅助场景下，Agent 可以收集 iNO 修复的历史数据（哪些类型的 net 容易出现高扇出、哪种 buffer 插入策略在不同工艺下效果最优），训练预测模型在网络Synth阶段就预判需要多少 buffer 资源——在 floorplan 阶段预留足够的 buffer 放置区域，避免Place阶段因 buffer 无处放置而导致的拥塞。</p>
+
+<p>iNO 支持三种Opt模式：fanout 模式仅修复扇出违例（最小化改动）；buffer 模式在修复扇出的同时做缓冲链Opt（确保信号完整性）；full 模式执行完整的Netlist重构（包括逻辑冗余消除、反相器对合并、constant propagation 等通用NetlistOpt）。Agent 可根据流程阶段选择合适模式——Synth刚结束时用 full 做彻底清理，ECO 阶段用 fanout 做最小改动。</p>
+
+<h2 id="agent-调用方式">Agent 调用方式</h2>
+
+<div class="ai-tabs">
+<div class="ai-tab active">Python</div>
+<div class="ai-tab">MCP</div>
+<div class="ai-tab">Tcl</div>
+</div>
+
+<div class="ai-panel active">
+<div class="ai-code-panel">
+<pre><code><span class="c"># Agent 调用 iNO 做NetlistOpt</span>
+<span class="k">from</span> ieda_client <span class="k">import</span> IEDAClient
+
+client = IEDAClient()
+
+<span class="c"># 基础Opt —— 修复高扇出</span>
+result = client.call(<span class="s">"iNO.optimize"</span>,
+    design_ref=<span class="s">"snap_7f3a"</span>,
+    max_fanout=<span class="m">32</span>)
+
+<span class="k">print</span>(<span class="s">f"Fanout violations fixed: </span>{result[<span class="s">'fanout_violations_fixed'</span>]}<span class="s">"</span>)
+<span class="k">print</span>(<span class="s">f"Buffers inserted:       </span>{result[<span class="s">'buffers_inserted'</span>]}<span class="s">"</span>)
+<span class="k">print</span>(<span class="s">f"Area change:            </span>{result[<span class="s">'area_change'</span>]:+.2f}%<span class="s">"</span>)
+
+<span class="c"># Agent 可先 diagnose 再决定 optimize 参数</span>
+diag = client.call(<span class="s">"iNO.diagnose"</span>,
+    design_ref=<span class="s">"snap_7f3a"</span>)
+high_fanout_nets = [n <span class="k">for</span> n <span class="k">in</span> diag <span class="k">if</span> n[<span class="s">'fanout'</span>] > <span class="m">64</span>]
+<span class="k">print</span>(<span class="s">f"Critical high-fanout nets: </span>{<span class="k">len</span>(high_fanout_nets)}<span class="s">"</span>)
+
+<span class="c"># 全模式Opt —— 尽量清理Netlist</span>
+result = client.call(<span class="s">"iNO.optimize"</span>,
+    design_ref=<span class="s">"snap_7f3a"</span>,
+    max_fanout=<span class="m">32</span>,
+    optimization_mode=<span class="s">"full"</span>)</code></pre>
+</div>
+</div>
+
+<div class="ai-panel">
+<div class="ai-code-panel">
+<pre><code>{
+  <span class="s">"tool"</span>: <span class="s">"iNO.optimize"</span>,
+  <span class="s">"arguments"</span>: {
+    <span class="s">"design_ref"</span>: <span class="s">"snap_7f3a"</span>,
+    <span class="s">"max_fanout"</span>: <span class="m">32</span>,
+    <span class="s">"optimization_mode"</span>: <span class="s">"full"</span>
+  }
+}</code></pre>
+</div>
+</div>
+
+<div class="ai-panel">
+<div class="ai-code-panel">
+<pre><code><span class="c"># Tcl 交互式NetlistOpt</span>
+iNO::set_design snap_7f3a
+iNO::set_max_fanout 32
+iNO::set_optimization_mode full
+iNO::diagnose -report high_fanout.txt
+iNO::optimize
+iNO::report_changes
+iNO::write_netlist -output snap_7f3a.opt.v</code></pre>
+</div>
+</div>
+
+<h2 id="输入输出契约">输入 / 输出契约</h2>
+
+<table>
+<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>设计实例标识符（含Synth后Netlist）</td></tr>
+<tr><td><code>max_fanout</code></td><td>int</td><td>是</td><td>最大允许扇出数（超过则插入缓冲树）</td></tr>
+<tr><td><code>buffer_types</code></td><td>string[]</td><td>否</td><td>可用缓冲器/反相器类型列表</td></tr>
+<tr><td><code>optimization_mode</code></td><td>"fanout"|"buffer"|"full"</td><td>否</td><td>Opt模式（默认 fanout）</td></tr>
+</tbody>
+</table>
+
+<table style="margin-top:1.5rem">
+<thead><tr><th>返回字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>optimized_netlist_ref</code></td><td>string</td><td>Opt后Netlist在 iDB 中的引用 ID</td></tr>
+<tr><td><code>fanout_violations_fixed</code></td><td>int</td><td>修复的扇出违例数量</td></tr>
+<tr><td><code>buffers_inserted</code></td><td>int</td><td>插入的缓冲器/反相器总数</td></tr>
+<tr><td><code>area_change</code></td><td>float</td><td>面积变化百分比（正值表示增加）</td></tr>
+</tbody>
+</table>
+
+<h2 id="在流程中的位置">在流程中的位置</h2>
+
+<pre style="background:var(--ai-surface2);padding:1.5rem;border-radius:12px;font-family:var(--ai-mono);line-height:1.8;overflow-x:auto">
+  RTL Source
+        │
+        ▼
+  ┌─────────────┐
+  │    iMap     │  逻辑Synth（RTL → Gate Netlist）
+  │  Synthesis   │
+  └──────┬──────┘
+         │  raw netlist (may have high fanout)
+         ▼
+  ┌─────────────┐
+  │   <b>iNO</b>      │  ← <span style="color:var(--ai-accent)">当前工具：NetlistOpt</span>
+  │ Netlist Opt  │
+  └──────┬──────┘
+         │  cleaned netlist
+         ▼
+  ┌─────────────┐
+  │    iFP      │  Floorplan规划（物理实现第一步）
+  │  Floorplan   │
+  └──────┬──────┘
+         │
+    ... 后续步骤 ...
+</pre>
+
+<div class="ai-inline-facts" style="margin-top:1rem">
+<span><strong>上游：</strong>iMap（逻辑Synth输出门级Netlist）</span>
+<span><strong>下游：</strong>iFP（Floorplan规划，需要干净Netlist做物理规划）</span>
+<span><strong>协同：</strong>iMap（Synth质量影响 iNO 修复量）· iFP（buffer 插入量影响 floorplan 面积预留）</span>
+</div>
+
+<h2 id="相关资源">相关资源</h2>
+
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h4>论文</h4>
+<p>Bartlett KA, et al. "Synthesis and Optimization of Multilevel Logic under Timing Constraints." <em>IEEE TCAD</em>, 1986.</p>
+<a class="ai-button" href="#">查看 →</a>
+</div>
+<div class="ai-child-card">
+<h4>论文</h4>
+<p>Alpert CJ, et al. "Buffer Insertion for Noise and Delay Optimization." <em>IEEE TCAD</em>, 1999.</p>
+<a class="ai-button" href="#">查看 →</a>
+</div>
+<div class="ai-child-card">
+<h4>关联工具</h4>
+<p>iMap · 逻辑Synth —— iNO 的上游，Synth质量决定了 iNO 需要修复的问题数量。</p>
+<a class="ai-button" href="/en/tools/eda/imap.html">iMap →</a>
+</div>
+<div class="ai-child-card">
+<h4>关联工具</h4>
+<p>iFP · Floorplan规划 —— iNO 输出的干净Netlist是 floorplanning 的必备输入。</p>
+<a class="ai-button" href="/en/tools/eda/ifp.html">iFP →</a>
+</div>
+<div class="ai-child-card">
+<h4>GitHub</h4>
+<p>iNO 源代码于 iEDA 仓库相关NetlistOpt模块路径下。</p>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub →</a>
+</div>
+<div class="ai-child-card">
+<h4>Team</h4>
+<p>iNO 由 iEDA Community维护，欢迎贡献 buffer insertion 和 logic restructuring 相关算法。</p>
+<a class="ai-button" href="/en/publicity/connection.html">联系 →</a>
+</div>
+</div>
+
+</article>
+
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>On this page</h2>
+<a class="level-2" href="#核心能力">核心能力</a>
+<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
+<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
+<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
+<a class="level-2" href="#相关资源">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>从Synth到物理——架一座干净的桥梁</h2>
+<p>自动诊断高扇出网络，智能插入缓冲树，让Netlist以最佳状态进入物理实现。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/aieda/">AiEDA intelligence layer →</a>
+<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

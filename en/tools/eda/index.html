@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>EDA 点工具 | iEDA.ai</title>
+<meta content="从逻辑Synth到物理Signoff，22 款 EDA 点工具覆盖 RTL → GDS 全流程，每款提供 Python / MCP / Tcl 三语言 API。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/tools/eda/">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<span class="ai-eyebrow">EDA TOOLS · 22 ENGINES</span>
+<h1>覆盖 RTL → GDS<br/>全流程的 22 tools</h1>
+<p class="ai-lead">从逻辑Synth到物理Signoff，每tools提供 Python / MCP / Tcl 三语言 API，可独立运行也可由 iFlow 串联。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/tools/auto-scripts/">查看流程脚本 →</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub ↗</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — call()</span></div>
+<pre><span class="c"># Agent 调用 EDA 点工具</span>
+<span class="p">$ agent.call("iSTA.analyze", {design: "aes_core"})</span>
+<span class="k">→ TimingReport</span>
+<span class="ok">  setup_worst_slack: -0.042 ns</span>
+<span class="ok">  hold_worst_slack:   0.018 ns</span>
+<span class="ok">  endpoint_count:     1247</span>
+<span class="v">→ agent interprets results, proposes fixes</span></pre>
+</div>
+</div></section>
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">TOOL MATRIX</span>
+<h2>22 款点工具矩阵</h2>
+<p>每个 tool chip 展示分类、工具名和面向 Agent 的调用语义。</p>
+</div>
+<div class="ai-tool-mosaic ai-reveal">
+<a class="ai-tool-chip" href="/en/tools/eda/imap.html">
+<em>SYNTH</em>
+<strong>iMap</strong>
+<span>Logic synthesis & tech mapping，Agent 可探索候选</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ino.html">
+<em>NETLIST</em>
+<strong>iNO</strong>
+<span>NetlistOpt、扇出修复与缓冲插入</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ilo-itm.html">
+<em>LOGIC</em>
+<strong>iLO-iTM</strong>
+<span>逻辑Opt与工艺映射外部适配</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ifp.html">
+<em>FLOORPLAN</em>
+<strong>iFP</strong>
+<span>Floorplan规划，Agent 可 inspect/validate/candidates</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ipdn.html">
+<em>POWER</em>
+<strong>iPDN-iPNP</strong>
+<span>Power地网络构建与强化</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/icts.html">
+<em>CLOCK</em>
+<strong>iCTS</strong>
+<span>Clock tree synthesis，skew/latency 感知</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ipnp.html">
+<em>POWER</em>
+<strong>iPNP</strong>
+<span>Power地网络强化</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ipl.html">
+<em>PLACE</em>
+<strong>iPL</strong>
+<span>全局/合法化/详细Place，Agent 可 local move</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ito.html">
+<em>OPTIMIZE</em>
+<strong>iTO</strong>
+<span>TimingOpt，diagnose/ECO proposal</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/irt.html">
+<em>ROUTE</em>
+<strong>iRT</strong>
+<span>Global & detailed routing，local reroute</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ircx.html">
+<em>EXTRACT</em>
+<strong>iRCX</strong>
+<span>RC Extract，net inspect/dirty tile</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ista.html">
+<em>TIMING</em>
+<strong>iSTA</strong>
+<span>Static timing analysis，typed timing/dirty cone</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ipa.html">
+<em>POWER</em>
+<strong>iPA-iIR</strong>
+<span>Power估计与 IR-drop 分析</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ieco.html">
+<em>ECO</em>
+<strong>iECO</strong>
+<span>Timing与 route-DRC 领域 ECO workflow</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/idrc.html">
+<em>SIGNOFF</em>
+<strong>iDRC</strong>
+<span>Design rule check，coverage/incremental</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ilvs.html">
+<em>SIGNOFF</em>
+<strong>iLVS</strong>
+<span>版图与原理图一致性检查</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/iformal.html">
+<em>FORMAL</em>
+<strong>iFormal</strong>
+<span>形式验证，CEC/局部证明</span>
+<span class="ai-pill" style="margin-top:0.35rem;font-size:0.58rem;display:inline-flex">规划中</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/isi.html">
+<em>SI</em>
+<strong>iSI</strong>
+<span>信号完整性，coupling/SI inspect</span>
+<span class="ai-pill" style="margin-top:0.35rem;font-size:0.58rem;display:inline-flex">规划中</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/iem.html">
+<em>RELIABILITY</em>
+<strong>iEM</strong>
+<span>EM/可靠性，stress/lifetime</span>
+<span class="ai-pill" style="margin-top:0.35rem;font-size:0.58rem;display:inline-flex">规划中</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/ithermal.html">
+<em>THERMAL</em>
+<strong>iThermal</strong>
+<span>热分析，steady/coupled solve</span>
+<span class="ai-pill" style="margin-top:0.35rem;font-size:0.58rem;display:inline-flex">规划中</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/idfm.html">
+<em>DFM</em>
+<strong>iDFM</strong>
+<span>可制造性设计，antenna/density/via</span>
+<span class="ai-pill" style="margin-top:0.35rem;font-size:0.58rem;display:inline-flex">规划中</span>
+</a>
+<a class="ai-tool-chip" href="/en/tools/eda/i3d-ipkg.html">
+<em>3D-PKG</em>
+<strong>i3D-iPKG</strong>
+<span>多 die 坐标/接口/热/供电</span>
+<span class="ai-pill" style="margin-top:0.35rem;font-size:0.58rem;display:inline-flex">规划中</span>
+</a>
+</div>
+</div></section>
+<section class="ai-section tint"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">API FIRST</span>
+<h2>三语言 API 调用范式</h2>
+<p>每tools提供统一的 Python / MCP / Tcl 接口，Agent 可无缝调用。</p>
+</div>
+<div class="ai-bento">
+<div class="ai-card ai-reveal wide">
+<span class="ai-pill">PYTHON API</span>
+<h3>Headless 调用</h3>
+<p>import ieda; ieda.iSTA.analyze(design="aes_core") — 无 GUI，纯 API 驱动。</p>
+<span class="ai-card-link">查看样例</span>
+</div>
+<div class="ai-card ai-reveal">
+<span class="ai-pill">MCP</span>
+<h3>Agent 原生协议</h3>
+<p>通过 MCP Tool 暴露每tools的能力描述、参数 schema 和结果格式。</p>
+<span class="ai-card-link">MCP 文档</span>
+</div>
+<div class="ai-card ai-reveal accent wide">
+<span class="ai-pill">TCL</span>
+<h3>传统脚本兼容</h3>
+<p>保留 Tcl 接口，支持经典 iFlow脚本，与 Python API 共享同一 iDB 状态。</p>
+<span class="ai-card-link">iFlow</span>
+</div>
+</div>
+</div></section>
+<section class="ai-cta"><div class="ai-wrap">
+<div class="ai-cta-box ai-reveal">
+<h2>将工具串成流程 →</h2>
+<p>通过 iFlow 将多个点工具串联为完整 RTL → GDS 自动化流程。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/tools/auto-scripts/">查看流程脚本 →</a>
+<a class="ai-button" href="/en/tools/">返回工具矩阵</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>面向 AI 时代的开源 EDA 基础设施与智能设计栈。</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/project/">项目</a><a href="/en/tools/ieda-platform/">平台</a><a href="/en/tools/ieda-tools/">工具</a></div><div class="ai-footer-col"><h3>AiEDA</h3><a href="/en/aieda/">总览</a><a href="/en/aieda/model/">模型</a><a href="/en/aieda/dataset/">数据集</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/">Research中心</a><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/activities/tape-out/">流片</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+
+
+
+
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright &#169; iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

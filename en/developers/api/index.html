@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>API reference | iEDA.ai</title>
+<meta content="iEDA.ai Python / MCP / Tcl 三协议 API reference文档——AgentClient、工具调用、错误处理、分页与异步。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/developers/api/">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-doc-hero-lite"><div class="ai-wrap">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>API reference</span></nav>
+<h1>API reference</h1>
+<p class="ai-lead">iEDA.ai 提供 Python / MCP / Tcl 三种协议的完整 API。同一份 iDB 设计状态通过三种方式访问——返回相同类型的结果、遵循相同的安全模型。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#python">Python SDK ↓</a>
+<a class="ai-button" href="#mcp">MCP 协议</a>
+<a class="ai-button" href="#tcl">Tcl 接口</a>
+</div>
+</div>
+</div></section>
+<section class="ai-doc-layout"><div class="ai-wrap">
+<aside class="ai-toc">
+<h4>目录</h4>
+<ul>
+<li><a href="#python">Python SDK</a><ul>
+<li><a href="#py-agentclient">AgentClient</a></li>
+<li><a href="#py-load">load_design</a></li>
+<li><a href="#py-call">call</a></li>
+<li><a href="#py-list">list_tools</a></li>
+</ul></li>
+<li><a href="#mcp">MCP 协议</a></li>
+<li><a href="#tcl">Tcl 接口</a></li>
+<li><a href="#patterns">通用模式</a></li>
+</ul>
+</aside>
+<article class="ai-doc">
+<h2 id="python">Python SDK</h2>
+<p>Python SDK 是面向数据科学家和 AI 工程师的主入口。所有类型都有完整的 IDE 自动补全支持。</p>
+<h3 id="py-agentclient">AgentClient</h3>
+<p>Agent 访问 iEDA 平台的入口类。管理会话、连接和配置。</p>
+<pre><code><b>class</b> AgentClient(
+    host: str = <b>"localhost"</b>,
+    port: int = <b>9090</b>,
+    protocol: str = <b>"python"</b>,
+    tracing: bool = <b>False</b>,
+    timeout_ms: int = <b>30000</b>,
+)
+<span class="c"># host:         iEDA Platform 服务地址</span>
+<span class="c"># port:         Interface gateway 端口</span>
+<span class="c"># protocol:     "python" | "mcp" | "tcl"</span>
+<span class="c"># tracing:      是否启用性能追踪</span>
+<span class="c"># timeout_ms:   默认工具调用超时（毫秒）</span>
+
+<span class="c"># Methods</span>
+<b>def</b> connect() -> <b>None</b>
+<b>def</b> disconnect() -> <b>None</b>
+<b>def</b> load_design(name: str, tech: str) -> DesignHandle
+<b>def</b> call(tool: str, **kwargs) -> ToolResult
+<b>def</b> list_tools(filter: Optional[str] = <b>None</b>) -> List[ToolDef]
+<b>def</b> snapshot(design: DesignHandle, label: Optional[str] = <b>None</b>) -> SnapshotRef</code></pre>
+<h3 id="py-load">load_design</h3>
+<pre><code><b>def</b> load_design(
+    name: str,                   <span class="c"># 设计名称, e.g. "aes_core"</span>
+    tech: str,                   <span class="c"># 工艺库, e.g. "sky130", "nangate45"</span>
+    config: Optional[DesignConfig] = <b>None</b>,
+) -> DesignHandle
+
+<span class="c"># Example</span>
+client = AgentClient()
+client.connect()
+design = client.load_design(<b>"aes_core"</b>, tech=<b>"sky130"</b>)
+<b>print</b>(f"Loaded: {design.cell_count} cells, {design.net_count} nets")</code></pre>
+<h3 id="py-call">call</h3>
+<pre><code><b>def</b> call(
+    tool: str,                   <span class="c"># 工具名称, e.g. "iPL.place", "iSTA.analyze"</span>
+    design: Optional[DesignHandle] = <b>None</b>,
+    snap: Optional[SnapshotRef] = <b>None</b>,
+    **kwargs,                    <span class="c"># 工具特定参数</span>
+) -> ToolResult
+
+<span class="c"># Example</span>
+result = client.call(
+    <b>"iPL.place"</b>,
+    design=design,
+    effort=<b>"standard"</b>,
+    congestion_weight=<b>0.3</b>,
+)
+<b>print</b>(result.hpwl)     <span class="c"># 1.25e7</span>
+<b>print</b>(result.density)  <span class="c"># 0.78</span></code></pre>
+<h3 id="py-list">list_tools</h3>
+<pre><code><b>def</b> list_tools(
+    filter: Optional[str] = <b>None</b>,  <span class="c"># 按名称前缀过滤, e.g. "iPL.*"</span>
+) -> List[ToolDef]
+
+<span class="c"># Example</span>
+tools = client.list_tools(filter=<b>"iDB.*"</b>)
+<b>for</b> t <b>in</b> tools:
+    <b>print</b>(f"{t.name}: {t.description}")</code></pre>
+<h2 id="mcp">MCP 协议</h2>
+<p>基于 Model Context Protocol 的标准化工具调用接口。适用于 AI 平台和 LLM 框架集成。</p>
+<pre><code><span class="c">// List available tools</span>
+{
+  <b>"jsonrpc"</b>: <b>"2.0"</b>,
+  <b>"id"</b>: 1,
+  <b>"method"</b>: <b>"tools/list"</b>
+}
+
+<span class="c">// Response</span>
+{
+  <b>"tools"</b>: [
+    {<b>"name"</b>: <b>"iDB.snapshot"</b>, <b>"description"</b>: <b>"..."</b>, <b>"inputSchema"</b>: {...}},
+    {<b>"name"</b>: <b>"iPL.place"</b>, <b>"description"</b>: <b>"..."</b>, <b>"inputSchema"</b>: {...}}
+  ]
+}
+
+<span class="c">// Call a tool</span>
+{
+  <b>"jsonrpc"</b>: <b>"2.0"</b>,
+  <b>"id"</b>: 2,
+  <b>"method"</b>: <b>"tools/call"</b>,
+  <b>"params"</b>: {
+    <b>"name"</b>: <b>"iPL.place"</b>,
+    <b>"arguments"</b>: {
+      <b>"design_ref"</b>: <b>"aes_core@sky130"</b>,
+      <b>"effort"</b>: <b>"standard"</b>
+    }
+  }
+}
+
+<span class="c">// Error response</span>
+{
+  <b>"jsonrpc"</b>: <b>"2.0"</b>,
+  <b>"id"</b>: 2,
+  <b>"error"</b>: {
+    <b>"code"</b>: -32602,
+    <b>"message"</b>: <b>"Invalid params: 'effort' must be one of: quick, standard, exhaustive"</b>
+  }
+}</code></pre>
+<h2 id="tcl">Tcl 接口</h2>
+<p>面向 IC 工程师的传统 Tcl 命令行接口。与 Python SDK 和 MCP 访问同一个 iDB 实例。</p>
+<pre><code><span class="c"># Load design</span>
+iDB::load_design aes_core sky130
+
+<span class="c"># Take snapshot</span>
+iDB::snapshot -label "baseline"
+
+<span class="c"># Place cells</span>
+iPL::place -effort standard -congestion_weight 0.3
+
+<span class="c"># Analyze timing</span>
+iSTA::analyze -corners {ss_125c tt_25c}
+
+<span class="c"># Get results</span>
+<b>puts</b> "WNS: [iSTA::get_wns]"
+<b>puts</b> "TNS: [iSTA::get_tns]"
+<b>puts</b> "HPWL: [iPL::get_hpwl]"</code></pre>
+<h2 id="patterns">通用模式</h2>
+<h3>错误处理</h3>
+<pre><code><span class="c"># Python — structured error handling</span>
+<b>try</b>:
+    result = client.call(<b>"iPL.place"</b>, design=design, effort=<b>"invalid"</b>)
+<b>except</b> ValidationError <b>as</b> e:
+    <b>print</b>(f"Invalid parameter: {e.field} — {e.message}")
+<b>except</b> TimeoutError:
+    <b>print</b>(f"Tool call timed out after {client.timeout_ms}ms")
+<b>except</b> GateFailure <b>as</b> e:
+    <b>print</b>(f"Evaluation gate failed: {e.failures}")
+<b>except</b> CASConflict <b>as</b> e:
+    <b>print</b>(f"CAS conflict — rebase to {e.conflict_with}")</code></pre>
+<h3>重试策略</h3>
+<pre><code><b>from</b> ieda <b>import</b> retry
+
+result = retry(
+    <b>lambda</b>: client.call(<b>"iSTA.analyze"</b>, snap=snap.id),
+    max_attempts=<b>3</b>,
+    backoff_ms=<b>1000</b>,
+    on=<b>"TimeoutError"</b>,
+)</code></pre>
+<h3>分页</h3>
+<pre><code><span class="c"># Large result sets are paginated</span>
+cells = client.call(<b>"iDB.query"</b>, type=<b>"cell"</b>, page_size=<b>10000</b>)
+<b>while</b> cells.has_next:
+    <b>print</b>(f"Processing {len(cells.items)} cells...")
+    cells = cells.next_page()</code></pre>
+<h3>异步调用</h3>
+<pre><code><b>import</b> asyncio
+
+client = AgentClient()
+<span class="k">async</span> <b>def</b> parallel_analysis():
+    snap = client.call(<b>"iDB.snapshot"</b>, design=design)
+    timing, drc = <b>await</b> asyncio.gather(
+        client.async_call(<b>"iSTA.analyze"</b>, snap=snap.id),
+        client.async_call(<b>"iDRC.check"</b>, snap=snap.id),
+    )
+    <b>return</b> timing, drc</code></pre>
+</article>
+</div></section>
+<section class="ai-cta"><div class="ai-wrap">
+<div class="ai-cta-box ai-reveal">
+<h2>准备好接入 iEDA Platform 了？</h2>
+<p>从 Quickstart 开始，五分钟让大模型驱动芯片Place。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/developers/quickstart/">5-minute quickstart →</a>
+<a class="ai-button" href="/en/developers/sdk/">SDK guide</a>
+</div>
+</div>
+</div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+
+
+
+
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

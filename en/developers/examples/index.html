@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>集成示例 | iEDA.ai</title>
+<meta content="端到端 Agent 集成示例——Timing修复、PlaceOpt、全流程自动化，展示 Agent 如何调用 EDA tools链完成真实 IC 设计任务。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/developers/examples/">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>集成示例</span></nav>
+<h1>集成示例<span class="ai-gradient"> · 端到端 Agent 场景</span></h1>
+<p class="ai-lead">三个完整的端到端示例，展示 Agent 如何调用 iEDA tools链完成真实的 IC 设计任务——从Timing修复到PlaceOpt再到全流程自动化。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#examples">查看示例 &#8595;</a>
+<a class="ai-button" href="/en/developers/api/">API reference</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — end-to-end flow</span></div>
+<pre><span class="c"># Agent drives the full RTL-to-GDS flow</span>
+<span class="p">>>> </span>agent.execute(goal=<span class="s2">"close_timing"</span>)
+<span class="ok">[iSTA ] WNS=-0.15ns  TNS=-3.2ns     </span><span class="v">violations</span>
+<span class="ok">[Agent ] proposing ECO...           </span><span class="v">3 candidates</span>
+<span class="ok">[iTO   ] resize+buffer applied      </span><span class="v">WNS=-0.02ns</span>
+<span class="ok">[iSTA ] verify pass                 </span><span class="v">clean</span>
+<span class="v">&#8594; timing closed in 2 iterations</span></pre>
+</div>
+</div></section>
+
+<div class="ai-doc-layout" id="examples">
+<article class="ai-doc ai-reveal">
+
+<section id="example-1">
+<h2 id="ex1" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#ex1">#</a> Example 1: Agent 驱动Timing修复</h2>
+<p>Agent 检测到Timing违规后，自主调用 iSTA 诊断根因、iTO 生成 ECO 方案、iSTA 验证修复效果——形成完整的闭环Opt。</p>
+
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h3>场景描述</h3>
+<p>Post-Route 阶段发现关键路径 WNS = -0.15ns。Agent 使用 iSTA 诊断出 3 条违规路径的根因：两条 buffer delay 过大（需要 resize）、一条绕线过长（需要局部 reroute）。</p>
+</div>
+<div class="ai-child-card">
+<h3>Agent 决策链</h3>
+<p><strong>Step 1:</strong> iSTA.diagnose(WNS, path) &#8594; 根因: buffer_oversized x2, route_detour x1<br><strong>Step 2:</strong> iTO.propose(resize=2, reroute=1) &#8594; 3 candidates<br><strong>Step 3:</strong> Evaluation.gate(candidates) &#8594; candidate_2 selected (best WNS+area trade-off)<br><strong>Step 4:</strong> iSTA.verify(candidate_2) &#8594; WNS=-0.02ns, PASS</p>
+</div>
+</div>
+
+<div class="ai-tabs">
+<div class="ai-tab active" data-tab="python">Python</div>
+<div class="ai-tab" data-tab="mcp">MCP</div>
+</div>
+
+<div class="ai-panel active" data-panel="python">
+<h3>Python 实现</h3>
+<div class="ai-code-panel">
+<pre><span class="kn">from</span> <span class="nn">ieda</span> <span class="kn">import</span> <span class="n">AgentClient</span>
+<span class="kn">from</span> <span class="nn">ieda.evaluation</span> <span class="kn">import</span> <span class="n">Gate</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AgentClient</span><span class="p">()</span>
+
+<span class="c1"># Step 1: Diagnose timing root causes</span>
+<span class="n">timing</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"iSTA.analyze"</span><span class="p">,</span> <span class="n">design_ref</span><span class="o">=</span><span class="s2">"post_route_snap"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">timing</span><span class="o">.</span><span class="n">wns</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="c1"># Step 2: Get diagnostic &amp; generate ECO</span>
+    <span class="n">diagnosis</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"iSTA.diagnose"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">timing</span><span class="o">.</span><span class="n">critical_paths</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">eco</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"iTO.propose"</span><span class="p">,</span> <span class="n">diagnosis</span><span class="o">=</span><span class="n">diagnosis</span><span class="p">)</span>
+
+    <span class="c1"># Step 3: Evaluate all candidates through gate</span>
+    <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">eco</span><span class="o">.</span><span class="n">candidates</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"iTO.apply"</span><span class="p">,</span> <span class="n">candidate</span><span class="o">=</span><span class="n">candidate</span><span class="p">)</span>
+        <span class="n">gate</span> <span class="o">=</span> <span class="n">Gate</span><span class="o">.</span><span class="n">judge</span><span class="p">(</span><span class="n">before</span><span class="o">=</span><span class="s2">"post_route_snap"</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">design_ref</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">gate</span><span class="o">.</span><span class="n">wns</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="mf">0.05</span> <span class="ow">and</span> <span class="n">gate</span><span class="o">.</span><span class="n">drc_count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">best_candidate</span> <span class="o">=</span> <span class="n">candidate</span>
+            <span class="k">break</span>
+
+    <span class="c1"># Step 4: Verify and commit</span>
+    <span class="n">verify</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"iSTA.verify"</span><span class="p">,</span> <span class="n">design_ref</span><span class="o">=</span><span class="n">best_candidate</span><span class="o">.</span><span class="n">design_ref</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Timing closed: WNS=</span><span class="si">{</span><span class="n">verify</span><span class="o">.</span><span class="n">wns</span><span class="si">}</span><span class="s2">ns"</span><span class="p">)</span>
+    <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"iDB.commit"</span><span class="p">,</span> <span class="n">design_ref</span><span class="o">=</span><span class="n">best_candidate</span><span class="o">.</span><span class="n">design_ref</span><span class="p">)</span></pre>
+</div>
+</div>
+
+<div class="ai-panel" data-panel="mcp" style="display:none">
+<h3>MCP 流程</h3>
+<div class="ai-code-panel">
+<pre><span class="c1">// MCP-based agent workflow for timing closure</span>
+<span class="c1">// Each tool/call corresponds to one MCP invocation</span>
+<span class="c1">// The agent (LLM) generates these JSON-RPC calls autonomously</span>
+
+<span class="c1">// 1. Analyze timing</span>
+<span class="p">{</span><span class="nt">"method"</span><span class="p">:</span> <span class="s2">"tools/call"</span><span class="p">,</span> <span class="nt">"params"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"iSTA.analyze"</span><span class="p">,</span> <span class="nt">"arguments"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"design_ref"</span><span class="p">:</span> <span class="s2">"post_route"</span><span class="p">}}}</span>
+<span class="c1">// 2. Diagnose critical path</span>
+<span class="p">{</span><span class="nt">"method"</span><span class="p">:</span> <span class="s2">"tools/call"</span><span class="p">,</span> <span class="nt">"params"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"iSTA.diagnose"</span><span class="p">,</span> <span class="nt">"arguments"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"path_id"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}}}</span>
+<span class="c1">// 3. Generate ECO proposal</span>
+<span class="p">{</span><span class="nt">"method"</span><span class="p">:</span> <span class="s2">"tools/call"</span><span class="p">,</span> <span class="nt">"params"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"iTO.propose"</span><span class="p">,</span> <span class="nt">"arguments"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"diagnosis"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"root_causes"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"buffer_oversize"</span><span class="p">,</span> <span class="s2">"route_detour"</span><span class="p">]}}}}</span>
+<span class="c1">// 4. Evaluate through gate</span>
+<span class="p">{</span><span class="nt">"method"</span><span class="p">:</span> <span class="s2">"tools/call"</span><span class="p">,</span> <span class="nt">"params"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"eval.judge"</span><span class="p">,</span> <span class="nt">"arguments"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"candidates"</span><span class="p">:</span> <span class="p">[...]}}}</span>
+<span class="c1">// 5. Verify and commit</span>
+<span class="p">{</span><span class="nt">"method"</span><span class="p">:</span> <span class="s2">"tools/call"</span><span class="p">,</span> <span class="nt">"params"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"name"</span><span class="p">:</span> <span class="s2">"iSTA.verify"</span><span class="p">,</span> <span class="nt">"arguments"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"proposal_id"</span><span class="p">:</span> <span class="s2">"eco_2"</span><span class="p">}}}</span></pre>
+</div>
+</div>
+</section>
+
+<section id="example-2">
+<h2 id="ex2" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#ex2">#</a> Example 2: Agent 驱动PlaceOpt</h2>
+<p>Agent 在Place完成后检测到局部拥塞和Timing违规，自主迭代 iPL 局部Opt + iSTA 增量分析，形成反馈闭环。</p>
+
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h3>场景描述</h3>
+<p>iPL 全局Place完成后，Agent 通过 iSTA 分析发现某区域既有高拥塞又有 setup time violation。Agent 使用 iPL 的 local move 能力进行定向Opt——在不影响全局 HPWL 的情况下，通过微调局部单元位置同时改善拥塞和Timing。</p>
+</div>
+<div class="ai-child-card">
+<h3>Agent 决策链</h3>
+<p><strong>Step 1:</strong> iPL.place(region) + iSTA.analyze(snap) &#8594; 拥塞热点 + WNS violation<br><strong>Step 2:</strong> iPL.propose_local_move(hotspot, max_displacement=50um) &#8594; 5 candidates<br><strong>Step 3:</strong> iSTA.incremental(candidates, dirty_set) &#8594; candidate_3: WNS=-0.01ns, congestion 改善 30%<br><strong>Step 4:</strong> iDB.commit(candidate_3) &#8594; 局部Opt完成，全局 HPWL 仅增加 0.3%</p>
+</div>
+</div>
+
+<div class="ai-tabs">
+<div class="ai-tab active" data-tab="python2">Python</div>
+</div>
+
+<div class="ai-panel active" data-panel="python2">
+<h3>Python 实现</h3>
+<div class="ai-code-panel">
+<pre><span class="kn">from</span> <span class="nn">ieda</span> <span class="kn">import</span> <span class="n">AgentClient</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AgentClient</span><span class="p">()</span>
+
+<span class="c1"># Step 1: Global place + analyze</span>
+<span class="n">place</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"iPL.place"</span><span class="p">,</span> <span class="n">design_ref</span><span class="o">=</span><span class="s2">"snap_fp"</span><span class="p">)</span>
+<span class="n">timing</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"iSTA.analyze"</span><span class="p">,</span> <span class="n">design_ref</span><span class="o">=</span><span class="n">place</span><span class="o">.</span><span class="n">design_ref</span><span class="p">)</span>
+
+<span class="c1"># Step 2: Detect hotspot region</span>
+<span class="n">hotspot</span> <span class="o">=</span> <span class="p">(</span><span class="n">timing</span><span class="o">.</span><span class="n">wns</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">place</span><span class="o">.</span><span class="n">congestion_map</span><span class="p">[</span><span class="s2">"max_bin"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.85</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">hotspot</span><span class="p">:</span>
+    <span class="c1"># Step 3: Iterative local optimization with feedback loop</span>
+    <span class="n">best_hpwl</span> <span class="o">=</span> <span class="n">place</span><span class="o">.</span><span class="n">hpwl</span>
+    <span class="k">for</span> <span class="n">iteration</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">move</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span>
+            <span class="s2">"iPL.propose_local_move"</span><span class="p">,</span>
+            <span class="n">design_ref</span><span class="o">=</span><span class="n">place</span><span class="o">.</span><span class="n">design_ref</span><span class="p">,</span>
+            <span class="n">region</span><span class="o">=</span><span class="n">hotspot</span><span class="o">.</span><span class="n">bbox</span><span class="p">,</span>
+            <span class="n">max_displacement_nm</span><span class="o">=</span><span class="mi">50000</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">incr</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span>
+            <span class="s2">"iSTA.analyze"</span><span class="p">,</span>
+            <span class="n">design_ref</span><span class="o">=</span><span class="n">move</span><span class="o">.</span><span class="n">design_ref</span><span class="p">,</span>
+            <span class="n">incremental</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">dirty_set</span><span class="o">=</span><span class="n">move</span><span class="o">.</span><span class="n">dirty_set</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">incr</span><span class="o">.</span><span class="n">wns</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">move</span><span class="o">.</span><span class="n">hpwl</span> <span class="o">&lt;=</span> <span class="n">best_hpwl</span> <span class="o">*</span> <span class="mf">1.05</span><span class="p">:</span>
+            <span class="n">best_hpwl</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">best_hpwl</span><span class="p">,</span> <span class="n">move</span><span class="o">.</span><span class="n">hpwl</span><span class="p">)</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"iDB.commit"</span><span class="p">,</span> <span class="n">design_ref</span><span class="o">=</span><span class="n">move</span><span class="o">.</span><span class="n">design_ref</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Iteration </span><span class="si">{</span><span class="n">iteration</span><span class="si">}</span><span class="s2">: WNS=</span><span class="si">{</span><span class="n">incr</span><span class="o">.</span><span class="n">wns</span><span class="si">}</span><span class="s2">, HPWL=</span><span class="si">{</span><span class="n">move</span><span class="o">.</span><span class="n">hpwl</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">break</span></pre>
+</div>
+</div>
+</section>
+
+<section id="example-3">
+<h2 id="ex3" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#ex3">#</a> Example 3: Agent 做全流程</h2>
+<p>Agent 从 RTL 出发，驱动完整的物理设计流程——Synth、Floorplan规划、Power、Place、Clock树、Opt、Route、Timing分析、DRC——每个阶段自主决策并在 Evaluation gate 下推进。</p>
+
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h3>全流程Toolchain</h3>
+<p><strong>iMap</strong> (Synth) &#8594; <strong>iFP</strong> (Floorplan) &#8594; <strong>iPDN</strong> (Power) &#8594; <strong>iPL</strong> (Place) &#8594; <strong>iCTS</strong> (Clock) &#8594; <strong>iTO</strong> (Opt) &#8594; <strong>iRT</strong> (Route) &#8594; <strong>iSTA</strong> (Timing) &#8594; <strong>iDRC</strong> (检查)<br>每个阶段之间 Agent 通过 Evaluation gate 判断是否进入下一步或回退重做。</p>
+</div>
+<div class="ai-child-card">
+<h3>Agent 在全流程中的角色</h3>
+<p>Agent 不是被动执行脚本——它在每个阶段检查中间结果、比较多个候选方案、决定是否回退到上一阶段重做、或跳过某些阶段（如设计已经满足 DRC 要求则跳过修复）。全流程由 Agent Planner 编排，Runtime 管理分支与事务。</p>
+</div>
+</div>
+
+<div class="ai-tabs">
+<div class="ai-tab active" data-tab="python3">Python</div>
+</div>
+
+<div class="ai-panel active" data-panel="python3">
+<h3>Python 实现（全流程骨架）</h3>
+<div class="ai-code-panel">
+<pre><span class="kn">from</span> <span class="nn">ieda</span> <span class="kn">import</span> <span class="n">AgentClient</span>
+<span class="kn">from</span> <span class="nn">ieda.planner</span> <span class="kn">import</span> <span class="n">FlowPlanner</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AgentClient</span><span class="p">()</span>
+<span class="n">planner</span> <span class="o">=</span> <span class="n">FlowPlanner</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+
+<span class="c1"># Define the full flow with exit criteria at each stage</span>
+<span class="n">flow</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"tool"</span><span class="p">:</span> <span class="s2">"iMap"</span><span class="p">,</span>   <span class="s2">"op"</span><span class="p">:</span> <span class="s2">"synthesize"</span><span class="p">,</span>  <span class="s2">"gate"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"area"</span><span class="p">:</span> <span class="s2">"&lt; 1.2e6"</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"tool"</span><span class="p">:</span> <span class="s2">"iFP"</span><span class="p">,</span>    <span class="s2">"op"</span><span class="p">:</span> <span class="s2">"floorplan"</span><span class="p">,</span>   <span class="s2">"gate"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"util"</span><span class="p">:</span> <span class="s2">"&lt; 0.80"</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"tool"</span><span class="p">:</span> <span class="s2">"iPDN"</span><span class="p">,</span>   <span class="s2">"op"</span><span class="p">:</span> <span class="s2">"power_grid"</span><span class="p">,</span> <span class="s2">"gate"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"ir_drop"</span><span class="p">:</span> <span class="s2">"&lt; 5%"</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"tool"</span><span class="p">:</span> <span class="s2">"iPL"</span><span class="p">,</span>    <span class="s2">"op"</span><span class="p">:</span> <span class="s2">"place"</span><span class="p">,</span>       <span class="s2">"gate"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"density"</span><span class="p">:</span> <span class="s2">"&lt; 0.85"</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"tool"</span><span class="p">:</span> <span class="s2">"iCTS"</span><span class="p">,</span>   <span class="s2">"op"</span><span class="p">:</span> <span class="s2">"build_clock"</span><span class="p">,</span> <span class="s2">"gate"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"skew"</span><span class="p">:</span> <span class="s2">"&lt; 50ps"</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"tool"</span><span class="p">:</span> <span class="s2">"iTO"</span><span class="p">,</span>    <span class="s2">"op"</span><span class="p">:</span> <span class="s2">"optimize"</span><span class="p">,</span>    <span class="s2">"gate"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"wns"</span><span class="p">:</span> <span class="s2">"&gt;= -0.05"</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"tool"</span><span class="p">:</span> <span class="s2">"iRT"</span><span class="p">,</span>    <span class="s2">"op"</span><span class="p">:</span> <span class="s2">"route"</span><span class="p">,</span>       <span class="s2">"gate"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"drc_count"</span><span class="p">:</span> <span class="s2">"== 0"</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"tool"</span><span class="p">:</span> <span class="s2">"iSTA"</span><span class="p">,</span>   <span class="s2">"op"</span><span class="p">:</span> <span class="s2">"signoff"</span><span class="p">,</span>    <span class="s2">"gate"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"wns"</span><span class="p">:</span> <span class="s2">"&gt;= 0"</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"tool"</span><span class="p">:</span> <span class="s2">"iDRC"</span><span class="p">,</span>   <span class="s2">"op"</span><span class="p">:</span> <span class="s2">"signoff"</span><span class="p">,</span>    <span class="s2">"gate"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"drc_count"</span><span class="p">:</span> <span class="s2">"== 0"</span><span class="p">}},</span>
+<span class="p">]</span>
+
+<span class="c1"># Execute flow: Agent Planner handles retry, rollback, branch</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">planner</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+    <span class="n">flow</span><span class="o">=</span><span class="n">flow</span><span class="p">,</span>
+    <span class="n">design_ref</span><span class="o">=</span><span class="s2">"riscv_core"</span><span class="p">,</span>
+    <span class="n">auto_recover</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">max_retries_per_stage</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">all_stages_passed</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Full RTL-to-GDS flow completed successfully!"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Final design_ref: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">design_ref</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed at stage: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">failed_stage</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Gate failures: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">gate_failures</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+</div>
+</div>
+</section>
+
+<section id="resources">
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+
+<div class="ai-related">
+<div class="ai-child-card">
+<h3>API reference</h3>
+<p>查看完整的 Python / MCP / Tcl API 文档——每个示例中用到的工具都有详细说明。</p>
+<a class="ai-button" href="/en/developers/api/">API reference &#8594;</a>
+</div>
+<div class="ai-child-card">
+<h3>SDK guide</h3>
+<p>了解 SDK 的安装配置、连接管理、错误处理和重试策略。</p>
+<a class="ai-button" href="/en/developers/sdk/">SDK guide &#8594;</a>
+</div>
+<div class="ai-child-card">
+<h3>Contract spec</h3>
+<p>理解 Agent 与工具之间的 Typed API contracts——Proposal、Delta、Certificate 的完整定义。</p>
+<a class="ai-button" href="/en/developers/contracts/">Contract spec &#8594;</a>
+</div>
+<div class="ai-child-card">
+<h3>EDA tool matrix</h3>
+<p>浏览完整的 22 款 RTL-to-GDS 工具——每个工具都有独立的 Agent 调用页面。</p>
+<a class="ai-button primary" href="/en/tools/eda/">EDA tool matrix &#8599;</a>
+</div>
+</div>
+</section>
+
+</article>
+
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>本页目录</h2>
+<a class="level-2" href="#ex1">Example 1: Timing修复</a>
+<a class="level-2" href="#ex2">Example 2: PlaceOpt</a>
+<a class="level-2" href="#ex3">Example 3: 全流程</a>
+<a class="level-2" href="#related-resources">相关资源</a>
+</aside>
+</div>
+
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>开始构建你的 Agent</h2>
+<p>通过这些示例理解 Agent 的工作模式——从 Quickstart 开始，5 分钟跑通第一个端到端流程。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/developers/quickstart/">5 分钟 Quickstart &#8594;</a>
+<a class="ai-button" href="/en/developers/api/">API reference</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
+</div>
+</div></div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

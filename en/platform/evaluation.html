@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Evaluation · 质量门禁 | iEDA.ai</title>
+<meta content="Evaluation——Agent 每次修改都要通过的门禁：metric schema、Pareto 前沿、gate 判定、regret 计算、coverage 追踪。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/platform/evaluation.html">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-doc-hero-lite"><div class="ai-wrap">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/platform/">Unified base</a><span>/</span><span>Evaluation</span></nav>
+<h1>Evaluation · Agent 每次修改都要通过的门禁</h1>
+<p class="ai-lead">标准化的评估指标定义、Pareto 前沿分析、硬性门禁判定和 regret 计算——Agent 的任何修改必须在 commit 之前通过 Evaluation 门禁，不通过则必须回滚或重新提案。</p>
+<div class="ai-doc-meta">
+<span class="ai-pill">GATE</span>
+<span class="ai-pill">P0</span>
+<span class="ai-pill">Python/C++</span>
+</div>
+<div class="ai-actions">
+<a class="ai-button primary" href="#core">核心能力 ↓</a>
+<a class="ai-button" href="#eval-example">评测示例</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">源码 ↗</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>Evaluation Gate</span></div>
+<pre><span class="c"># Agent proposes change → evaluation gate judges</span>
+<span class="ok">$ eval.run(snap_before, snap_after)</span>
+<span class="p">Gate: {WNS: -0.042ns, TNS: -2.1ns, HPWL: 1.25e7}</span>
+<span class="ok">$ eval.judge(gate, proposal)</span>
+<span class="v">→ PASS: all hard gates satisfied, on Pareto front</span></pre>
+</div>
+</div></section>
+<section class="ai-doc-layout"><div class="ai-wrap">
+<aside class="ai-toc">
+<h4>目录</h4>
+<ul>
+<li><a href="#core">核心能力</a></li>
+<li><a href="#eval-example">评测示例</a></li>
+<li><a href="#schema">指标 Schema</a></li>
+<li><a href="#related">相关页面</a></li>
+</ul>
+</aside>
+<article class="ai-doc" id="core">
+<h2>核心能力</h2>
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h3>Metric Schema</h3>
+<p>标准化的评估指标定义——WNS / TNS / HPWL / density / power / DRC count / congestion 等，每个指标有明确的方向（minimize / maximize）、阈值和单位。支持自定义扩展指标，所有指标在统一框架下比较。</p>
+</div>
+<div class="ai-child-card">
+<h3>Gate</h3>
+<p>硬性门禁判定——critical false-negative 不得漏报、约束语义必须完整。Agent 的修改如果导致关键路径的 WNS 恶化超过阈值、或者引入新的 DRC 违例，门禁直接判定 FAIL，该 commit 被拒绝。</p>
+</div>
+<div class="ai-child-card">
+<h3>Pareto</h3>
+<p>多目标 trade-off 的 Pareto 前沿分析。在 WNS vs HPWL vs density 等多维空间中，定位当前提案在 Pareto 前沿上的位置——是否被已有候选 dominate，或者是否拓展了新的前沿。</p>
+</div>
+<div class="ai-child-card">
+<h3>Regret</h3>
+<p>量化未选中最优候选的损失。给定一个选中的 commit 和同一轮的其他候选，regret 计算实际选择与全局最优之间的指标差距——帮助 Agent 在下一轮迭代中做出更好的 trade-off 决策。</p>
+</div>
+<div class="ai-child-card">
+<h3>Coverage</h3>
+<p>验证覆盖率的量化追踪。统计哪些设计对象经过了 evaluation、哪些 corner case 被覆盖、哪些约束组合被验证——确保 Agent 的修改不会在未覆盖的路径上引入隐藏问题。</p>
+</div>
+</div>
+<h2 id="eval-example">评测示例</h2>
+<div class="ai-reveal" data-tabs>
+<div class="ai-tabs">
+<button class="ai-tab active" data-tab="python" type="button">Python</button>
+<button class="ai-tab" data-tab="mcp" type="button">MCP</button>
+<button class="ai-tab" data-tab="tcl" type="button">Tcl</button>
+</div>
+<div data-panel="python">
+<pre class="ai-code-panel"><b>from</b> ieda <b>import</b> AgentClient
+<b>from</b> ieda.evaluation <b>import</b> MetricSchema, Gate, ParetoFront
+
+client = AgentClient()
+
+<span class="c"># Define evaluation metrics</span>
+metrics = MetricSchema([
+    {<b>"name"</b>: <b>"wns"</b>, <b>"direction"</b>: <b>"maximize"</b>, <b>"gate"</b>: {<b>"min"</b>: -0.050}},
+    {<b>"name"</b>: <b>"hpwl"</b>, <b>"direction"</b>: <b>"minimize"</b>},
+    {<b>"name"</b>: <b>"density"</b>, <b>"direction"</b>: <b>"minimize"</b>, <b>"gate"</b>: {<b>"max"</b>: 0.85}},
+    {<b>"name"</b>: <b>"drc_count"</b>, <b>"direction"</b>: <b>"minimize"</b>, <b>"gate"</b>: {<b>"max"</b>: 0}},
+])
+
+<span class="c"># Run evaluation on a snapshot pair</span>
+result = client.call(<b>"eval.run"</b>,
+    before=<b>"snap_7f3a"</b>,
+    after=<b>"snap_8b2c"</b>,
+    metrics=metrics)
+
+<span class="c"># Gate judgment</span>
+judgment = Gate.judge(result)
+<b>if</b> judgment.passed:
+    <b>print</b>(f"PASS — all hard gates satisfied")
+    <b>print</b>(f"Pareto rank: {judgment.pareto_rank}")
+    <b>print</b>(f"Regret (vs best): {judgment.regret:.4f}")
+<b>else</b>:
+    <b>print</b>(f"FAIL — {judgment.failures}")</pre>
+</div>
+<div data-panel="mcp" hidden>
+<pre class="ai-code-panel">{
+  <b>"tool"</b>: <b>"eval.run"</b>,
+  <b>"arguments"</b>: {
+    <b>"before"</b>: <b>"snap_7f3a"</b>,
+    <b>"after"</b>: <b>"snap_8b2c"</b>,
+    <b>"metrics"</b>: [
+      {<b>"name"</b>: <b>"wns"</b>, <b>"direction"</b>: <b>"maximize"</b>, <b>"gate"</b>: {<b>"min"</b>: -0.050}},
+      {<b>"name"</b>: <b>"drc_count"</b>, <b>"direction"</b>: <b>"minimize"</b>, <b>"gate"</b>: {<b>"max"</b>: 0}}
+    ]
+  }
+}
+
+<span class="c">// Response — gate judgment</span>
+{
+  <b>"passed"</b>: true,
+  <b>"metrics"</b>: {<b>"wns"</b>: -0.042, <b>"hpwl"</b>: 12500000, <b>"drc_count"</b>: 0},
+  <b>"pareto_rank"</b>: 1,
+  <b>"regret"</b>: 0.0,
+  <b>"failures"</b>: []
+}</pre>
+</div>
+<div data-panel="tcl" hidden>
+<pre class="ai-code-panel"><span class="c"># Define gate metrics</span>
+eval::define_metric wns -direction maximize -gate_min -0.050
+eval::define_metric drc_count -direction minimize -gate_max 0
+eval::define_metric hpwl -direction minimize
+
+<span class="c"># Run evaluation</span>
+<b>set</b> judgment [eval::run -before snap_7f3a -after snap_8b2c]
+
+<span class="c"># Check result</span>
+<b>if</b> {[dict get $judgment passed]} {
+    <b>puts</b> "PASS — Pareto rank: [dict get $judgment pareto_rank]"
+} <b>else</b> {
+    <b>puts</b> "FAIL — [dict get $judgment failures]"
+}</pre>
+</div>
+</div>
+<h2 id="schema">指标 Schema</h2>
+<pre><code>MetricDefinition {
+  name: str                    // 指标名称, e.g. "wns", "hpwl", "drc_count"
+  direction: "minimize" | "maximize" | "target"
+  unit?: str                   // 单位, e.g. "ns", "um", "count"
+  gate?: GateRule {            // 硬性门禁规则
+    min?: f64                  // 最小允许值
+    max?: f64                  // 最大允许值
+    strict?: bool              // 是否严格不等（默认 false = inclusive）
+  }
+  weight?: f64                 // 多目标汇总时的权重
+}
+
+GateJudgment {
+  passed: bool                 // 门禁是否通过
+  metrics: {}MetricValue       // 各指标的实际值
+  pareto_rank: int             // 在当前 Pareto 前沿上的排名
+  regret: f64                  // 相对最优候选的 regret 值
+  failures: []GateFailure      // 未通过的门禁列表
+  coverage: f64                // 验证覆盖率 (0.0 ~ 1.0)
+}</code></pre>
+<h2 id="related">相关页面</h2>
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h3>Verification Hub</h3>
+<p>完整的验证闭环——从形式化验证到硅结果比对。</p>
+<a class="ai-button" href="/en/tools/">Toolchain →</a>
+</div>
+<div class="ai-child-card">
+<h3>Agent Runtime</h3>
+<p>了解 Agent 如何在平台中运行探索-评估-提交循环。</p>
+<a class="ai-button" href="/en/platform/">Platform →</a>
+</div>
+<div class="ai-child-card">
+<h3>Performance</h3>
+<p>追踪 Evaluation 的计算成本——每次门禁判断的延迟和资源消耗。</p>
+<a class="ai-button" href="/en/platform/perf.html">Performance →</a>
+</div>
+</div>
+</article>
+</div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

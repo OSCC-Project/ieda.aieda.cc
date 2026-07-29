@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Design Observer · 设计观察器 | iEDA.ai</title>
+<meta content="让 Agent 理解设计现在长什么样和刚才的改动影响了什么——summarize、diff、explain、root cause 四项观察原语。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/tools/infra/observer.html">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/infra/">Agent infrastructure</a><span>/</span><span>Design Observer</span></nav>
+<span class="ai-eyebrow">Agent Platform · D1 · Wave 1</span>
+<h1>Design Observer<span class="ai-gradient"> · 设计的可解释镜头</span></h1>
+<p class="ai-lead">让 Agent 理解"设计现在长什么样"和"刚才的改动影响了什么"。summarize、diff、explain、root cause——四项观察原语覆盖 Agent 对设计状态的全部信息需求。</p>
+<div class="ai-doc-meta">
+<span class="ai-pill">Agent Platform</span>
+<span class="ai-pill">D1</span>
+<span class="ai-pill">Wave 1</span>
+</div>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/en/tools/infra/">基础设施总览</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>observer — explain</span></div>
+<pre><span class="c"># Agent observes design state change</span>
+<span class="p">$ observer diff snap_a snap_b</span>
+<span class="ok">[diff   ] 12 cells moved, 3 nets rerouted</span>
+<span class="ok">[timing ] critical path +42ps on clk_core</span>
+<span class="p">$ observer explain --change cell_resize_u7</span>
+<span class="ok">[explain] u7.resize(X2→X4) → fanout cap ↑</span>
+<span class="ok">[explain] → clk_core path delay +42ps</span>
+<span class="v">→ root cause: u7 driving 8 loads, X4 still weak</span></pre>
+</div>
+</div></section>
+
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<section id="capabilities">
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> 核心能力</h2>
+
+<h3 id="cap-summarize" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-summarize">#</a> 1. Summarize</h3>
+<p>对任意 snapshot 生成结构化摘要。包括 cell/net 统计、关键路径延迟分布、拥塞热点坐标、Power分布热区、Clock树深度与 skew。Agent 无需解析原始数据库即可快速获取设计的高层概览。摘要输出为结构化 JSON，可直接喂入 LLM context 或作为 Model Router 的输入特征。</p>
+
+<h3 id="cap-diff" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-diff">#</a> 2. Diff</h3>
+<p>比较两个 snapshot 的结构化差异。输出三类变化集：哪些 cells 变了（位置、尺寸、类型）、哪些 nets 重布了（拓扑变化、层变化）、timing 如何变化（关键路径的 slack delta、新增违例、消失违例）。Diff 结果可直接传给 Agent Planner 作为 "what changed" 信号。</p>
+
+<h3 id="cap-explain" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-explain">#</a> 3. Explain</h3>
+<p>解释某次变更的因果链。例如：为什么 resize 这个 cell 导致那条 path 变慢？Observer 追踪电容变化 → 驱动能力 → 过渡时间 → 单元延迟的因果链条，输出可读的因果步骤。每一步附带量化数据——不只是"变慢了"，而是"+42ps，因为 fanout cap 从 0.08pF 增到 0.15pF"。</p>
+
+<h3 id="cap-root-cause" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-root-cause">#</a> 4. Root Cause</h3>
+<p>从违例追溯到根因。输入一个 DRC violation 或 timing violation，Observer 回答三个问题：哪个改动引入的（改动追溯）、哪个 Agent proposal 导致的（决策追溯）、有哪些可能的修复路径（修复建议）。链路：violation → diff → change → candidate → agent intention。</p>
+</section>
+
+<section id="agent-api">
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
+<p>Observer 提供四项原语的统一调用接口，Agent 通过一个 observe_type 参数切换不同的观察模式。</p>
+
+<div class="ai-tabs">
+<div class="ai-tab active" data-tab="python">Python</div>
+<div class="ai-tab" data-tab="mcp">MCP</div>
+<div class="ai-tab" data-tab="tcl">Tcl</div>
+</div>
+
+<div class="ai-panel active" data-panel="python">
+<h3>Python SDK</h3>
+<div class="ai-code-panel">
+<pre><span class="kn">from</span> <span class="nn">ieda.observer</span> <span class="kn">import</span> <span class="n">DesignObserver</span>
+
+<span class="n">obs</span> <span class="o">=</span> <span class="n">DesignObserver</span><span class="p">(</span><span class="s2">"http://localhost:9110"</span><span class="p">)</span>
+
+<span class="c1"># Summarize: get design overview</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span>
+    <span class="n">design_ref</span><span class="o">=</span><span class="s2">"snap_b"</span><span class="p">,</span>
+    <span class="n">observe_type</span><span class="o">=</span><span class="s2">"summarize"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="o">.</span><span class="n">cell_count</span><span class="p">)</span>     <span class="c1"># 45231</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="o">.</span><span class="n">critical_paths</span><span class="p">)</span> <span class="c1"># [{"name":"clk_core","slack":-0.12},...]</span>
+
+<span class="c1"># Diff: compare two snapshots</span>
+<span class="n">diff</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span>
+    <span class="n">design_ref</span><span class="o">=</span><span class="s2">"snap_b"</span><span class="p">,</span>
+    <span class="n">observe_type</span><span class="o">=</span><span class="s2">"diff"</span><span class="p">,</span>
+    <span class="n">reference_ref</span><span class="o">=</span><span class="s2">"snap_a"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Root cause: trace violation to agent proposal</span>
+<span class="n">rc</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span>
+    <span class="n">design_ref</span><span class="o">=</span><span class="s2">"snap_b"</span><span class="p">,</span>
+    <span class="n">observe_type</span><span class="o">=</span><span class="s2">"root_cause"</span><span class="p">,</span>
+    <span class="n">violation_ref</span><span class="o">=</span><span class="s2">"DRC_M1_SPACING_x1245_y330"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">introducing_change</span><span class="p">)</span>  <span class="c1"># "cell_move_u_alu_0"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">agent_proposal</span><span class="p">)</span>      <span class="c1"># "candidate_c42_a"</span>
+</pre>
+</div>
+</div>
+
+<div class="ai-panel" data-panel="mcp" style="display:none">
+<h3>MCP (Model Context Protocol)</h3>
+<div class="ai-code-panel">
+<pre><span class="c1">// Summarize request</span>
+<span class="p">{</span>
+  <span class="nt">"jsonrpc"</span><span class="p">:</span> <span class="s2">"2.0"</span><span class="p">,</span>
+  <span class="nt">"method"</span><span class="p">:</span> <span class="s2">"tools/call"</span><span class="p">,</span>
+  <span class="nt">"params"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nt">"name"</span><span class="p">:</span> <span class="s2">"observer.observe"</span><span class="p">,</span>
+    <span class="nt">"arguments"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nt">"design_ref"</span><span class="p">:</span> <span class="s2">"snap_b"</span><span class="p">,</span>
+      <span class="nt">"observe_type"</span><span class="p">:</span> <span class="s2">"summarize"</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Diff request</span>
+<span class="p">{</span>
+  <span class="nt">"jsonrpc"</span><span class="p">:</span> <span class="s2">"2.0"</span><span class="p">,</span>
+  <span class="nt">"method"</span><span class="p">:</span> <span class="s2">"tools/call"</span><span class="p">,</span>
+  <span class="nt">"params"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nt">"name"</span><span class="p">:</span> <span class="s2">"observer.observe"</span><span class="p">,</span>
+    <span class="nt">"arguments"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nt">"design_ref"</span><span class="p">:</span> <span class="s2">"snap_b"</span><span class="p">,</span>
+      <span class="nt">"observe_type"</span><span class="p">:</span> <span class="s2">"diff"</span><span class="p">,</span>
+      <span class="nt">"reference_ref"</span><span class="p">:</span> <span class="s2">"snap_a"</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre>
+</div>
+</div>
+
+<div class="ai-panel" data-panel="tcl" style="display:none">
+<h3>Tcl 命令行</h3>
+<div class="ai-code-panel">
+<pre><span class="c1"># Summarize design state</span>
+<span class="nv">observer</span> observe -design snap_b -type summarize
+
+<span class="c1"># Diff two snapshots</span>
+<span class="nv">observer</span> observe -design snap_b -type diff -reference snap_a
+
+<span class="c1"># Explain a change</span>
+<span class="nv">observer</span> observe -design snap_b -type explain \
+  -change cell_resize_u7
+
+<span class="c1"># Root cause analysis</span>
+<span class="nv">observer</span> observe -design snap_b -type root_cause \
+  -violation DRC_M1_SPACING_x1245_y330
+</pre>
+</div>
+</div>
+</section>
+
+<section id="io-contract">
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+
+<h3>ObserveRequest</h3>
+<table>
+<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>目标设计快照引用</td></tr>
+<tr><td><code>observe_type</code></td><td>"summarize" | "diff" | "explain" | "root_cause"</td><td>是</td><td>观察原语类型</td></tr>
+<tr><td><code>reference_ref</code></td><td>string</td><td>diff 时必需</td><td>基准快照引用——用于 diff 的对比基准</td></tr>
+<tr><td><code>violation_ref</code></td><td>string</td><td>root_cause 时必需</td><td>违例引用标识</td></tr>
+</tbody>
+</table>
+
+<h3>ObserveResult</h3>
+<table>
+<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>summary</code></td><td>DesignSummary | null</td><td>summarize 模式的结构化摘要</td></tr>
+<tr><td><code>diff</code></td><td>DesignDiff | null</td><td>diff 模式的结构化差异（cell_changes, net_changes, timing_delta）</td></tr>
+<tr><td><code>explanation</code></td><td>CausalChain | null</td><td>explain 模式的因果链——每步附量化数据</td></tr>
+<tr><td><code>root_cause</code></td><td>RootCauseAnalysis | null</td><td>root_cause 模式：introducing_change, agent_proposal, fix_suggestions</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="resources">
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+
+<div class="ai-related">
+<div class="ai-child-card">
+<h3>相关基础设施</h3>
+<p>Design Observer 依赖 iDB (10) 读取设计快照、依赖 Model Router (45) 在需要模型辅助判断时路由、依赖 Experience Memory (56) 存储观察结果供未来回溯、依赖 Data Oracle (47) 提供金标对比。</p>
+<div class="ai-actions">
+<a class="ai-button" href="/en/tools/ieda-platform/">iDB (10)</a>
+<a class="ai-button" href="/en/tools/infra/router.html">Model Router (45)</a>
+<a class="ai-button" href="/en/tools/services/memory.html">Experience Memory (56)</a>
+<a class="ai-button" href="/en/tools/infra/oracle.html">Data Oracle (47)</a>
+</div>
+</div>
+</div>
+</section>
+
+</article>
+
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>本页目录</h2>
+<a class="level-2" href="#core-capabilities">核心能力</a>
+<a class="level-3" href="#cap-summarize">Summarize</a>
+<a class="level-3" href="#cap-diff">Diff</a>
+<a class="level-3" href="#cap-explain">Explain</a>
+<a class="level-3" href="#cap-root-cause">Root Cause</a>
+<a class="level-2" href="#agent-call">Agent 调用方式</a>
+<a class="level-2" href="#io-schema">输入/输出契约</a>
+<a class="level-2" href="#related-resources">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>每一项观察原语都是 Agent 理解设计的眼睛</h2>
+<p>从 summarize 到 root cause——Observer 让 Agent 对设计状态有完整的感知能力。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/tools/infra/">基础设施总览 →</a>
+<a class="ai-button" href="/en/tools/infra/router.html">Model Router →</a>
+</div>
+</div></div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

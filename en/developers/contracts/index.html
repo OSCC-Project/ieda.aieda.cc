@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>工具 Contract spec | iEDA.ai</title>
+<meta content="Contract spec——typed API 契约：request/result schema、proposal/delta/certificate、工具能力声明与语义版本控制。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/developers/contracts/">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-doc-hero-lite"><div class="ai-wrap">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/developers/">Developers</a><span>/</span><span>Contract spec</span></nav>
+<h1>Contract spec · Typed API contracts</h1>
+<p class="ai-lead">Agent 与工具的约定——每个 request/result 都有类型化 schema、每个 proposal/delta/certificate 都有形式化定义。契约是 Agent 安全调用工具的基础。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#request">Request Schema ↓</a>
+<a class="ai-button" href="#result">Result Schema</a>
+<a class="ai-button" href="#versioning">版本控制</a>
+</div>
+</div>
+</div></section>
+<section class="ai-doc-layout"><div class="ai-wrap">
+<aside class="ai-toc">
+<h4>目录</h4>
+<ul>
+<li><a href="#request">Request Schema</a></li>
+<li><a href="#result">Result Schema</a></li>
+<li><a href="#proposal">Proposal / Delta / Certificate</a></li>
+<li><a href="#capability">工具能力声明</a></li>
+<li><a href="#versioning">Contract 版本控制</a></li>
+</ul>
+</aside>
+<article class="ai-doc">
+<h2 id="request">Request Schema</h2>
+<p>所有工具调用的标准 request 字段。每个工具可以在此基础上扩展自己的特有参数。</p>
+<pre><code>ToolRequest {
+  design_ref: DesignRef        <span class="c">// 设计引用: "design_name@tech_lib"</span>
+  intent_ref?: IntentRef       <span class="c">// 意图引用——Agent 想解决什么问题</span>
+  scenario_ref?: ScenarioRef   <span class="c">// 场景引用——当前处于流程的哪一步</span>
+  effort?: str                 <span class="c">// 计算投入: "quick" | "standard" | "exhaustive"</span>
+  budget?: CostBudget          <span class="c">// 成本预算约束</span>
+  snap_ref?: SnapshotRef       <span class="c">// 目标快照——默认使用 main head</span>
+  dirty_hint?: DirtySetRef     <span class="c">// DirtySet 引用——增量计算的 dirty region</span>
+}
+
+<span class="c">// Extended example: iPL.place request</span>
+PlaceRequest extends ToolRequest {
+  congestion_weight?: f64      <span class="c">// 拥塞Opt权重 (0.0~1.0)</span>
+  timing_weight?: f64          <span class="c">// TimingOpt权重 (0.0~1.0)</span>
+  density_target?: f64         <span class="c">// 目标密度 (0.0~1.0)</span>
+  max_iterations?: int         <span class="c">// 最大迭代次数</span>
+}</code></pre>
+<h2 id="result">Result Schema</h2>
+<p>所有工具调用的标准 result 字段。确保 Agent 收到结构化的、可比较的返回值。</p>
+<pre><code>ToolResult {
+  value: Any                    <span class="c">// 工具的具体返回值</span>
+  uncertainty?: f64             <span class="c">// 结果的不确定性 (0.0~1.0), 0 = deterministic</span>
+  coverage?: f64                <span class="c">// 验证覆盖率 (0.0~1.0)</span>
+  provenance?: Provenance       <span class="c">// 结果来源追踪</span>
+  warnings?: []str              <span class="c">// 非致命警告</span>
+  elapsed_ms: int               <span class="c">// 工具执行耗时 (毫秒)</span>
+}
+
+Provenance {
+  tool_name: str               <span class="c">// 生成此结果的工具名</span>
+  tool_version: str            <span class="c">// 工具版本号</span>
+  input_snap: SnapshotRef      <span class="c">// 输入快照</span>
+  input_params_hash: str       <span class="c">// 输入参数的哈希 (用于缓存比对)</span>
+  computed_at: Timestamp       <span class="c">// 计算时间戳</span>
+}
+
+<span class="c">// Extended example: iSTA.analyze result</span>
+STAResult extends ToolResult {
+  value: TimingReport {
+    wns: f64                   <span class="c">// Worst Negative Slack (ns)</span>
+    tns: f64                   <span class="c">// Total Negative Slack (ns)</span>
+    critical_paths: []Path     <span class="c">// 关键路径列表</span>
+    clock_domains: {}ClockSummary <span class="c">// 各Clock域的Timing摘要</span>
+  }
+  uncertainty: 0.15            <span class="c">// 15% 不确定性（STA 模型估算）</span>
+  coverage: 0.98               <span class="c">// 98% 的Timing路径已覆盖</span>
+}</code></pre>
+<h2 id="proposal">Proposal / Delta / Certificate</h2>
+<p>Agent 提案、设计变更与验证证书的核心类型定义。</p>
+<h3>Proposal</h3>
+<pre><code>Proposal {
+  id: str                      <span class="c">// 提案唯一标识</span>
+  intent_ref: IntentRef        <span class="c">// 意图——Agent 想达成的Opt目标</span>
+  expected_delta: DesignDelta  <span class="c">// 预期的设计变更</span>
+  expected_metrics: {}MetricGoal <span class="c">// 预期的指标变更, e.g. {"hpwl": "-5%"}</span>
+  rationale?: str              <span class="c">// Agent 的决策理由（自然语言）</span>
+  parent_snap: SnapshotRef     <span class="c">// 基于哪个快照生成的提案</span>
+  confidence?: f64             <span class="c">// Agent 对此提案的信心 (0.0~1.0)</span>
+}</code></pre>
+<h3>DesignDelta</h3>
+<pre><code>DesignDelta {
+  moved_cells: []CellMove {
+    cell_id: StableId
+    from: Position
+    to: Position
+  }
+  resized_cells: []CellResize
+  new_nets: []NetChange
+  timing_changes: []TimingDelta
+  drc_changes: []DRCDelta
+  summary: DeltaSummary {
+    cells_affected: int
+    nets_affected: int
+    area_delta: f64           <span class="c">// 总面积变化 (um^2)</span>
+  }
+}</code></pre>
+<h3>Certificate</h3>
+<pre><code>Certificate {
+  id: str                      <span class="c">// 证书唯一标识</span>
+  proposal_id: str             <span class="c">// 被验证的提案</span>
+  gate_result: GateJudgment    <span class="c">// 门禁判定结果</span>
+  pareto_position: ParetoRank  <span class="c">// Pareto 前沿位置</span>
+  regret: f64                  <span class="c">// 相对最优候选的 regret</span>
+  signed_by: str               <span class="c">// 签发者: "Evaluation/v0.2.0"</span>
+  signed_at: Timestamp
+}</code></pre>
+<h2 id="capability">工具能力声明</h2>
+<p>每个工具必须声明自己的能力范围——Agent 在Pick tools之前就能判断该工具是否适合当前场景。</p>
+<pre><code>ToolCapability {
+  tool_name: str               <span class="c">// 工具名称, e.g. "iPL.place"</span>
+  version: str                 <span class="c">// 工具版本</span>
+  supported_scenarios: []str   <span class="c">// 支持的场景: ["placement", "floorplan", ...]</span>
+  fidelity_levels: []str       <span class="c">// 精度等级: ["quick", "standard", "exhaustive"]</span>
+  input_constraints: {         <span class="c">// 输入约束</span>
+    requires_snapshot: bool
+    requires_dirty_set: bool
+    max_design_cells?: int     <span class="c">// 支持的最大 cell 数</span>
+    supported_techs?: []str    <span class="c">// 支持的工艺库, null = 全部</span>
+  }
+  output_schema: Schema        <span class="c">// 输出的 JSON Schema</span>
+  known_limitations: []str     <span class="c">// 已知限制（自然语言）</span>
+  performance_profile: {       <span class="c">// 性能画像</span>
+    typical_latency_ms: int
+    peak_memory_mb: int
+    scaling: str               <span class="c">// "linear" | "nlogn" | "quadratic"</span>
+  }
+}</code></pre>
+<h2 id="versioning">Contract 版本控制</h2>
+<p>工具契约遵循语义版本控制——Agent 可以根据版本号判断契约的兼容性。</p>
+<pre><code><span class="c"># Semantic versioning for tool contracts: MAJOR.MINOR.PATCH</span>
+
+<span class="c"># MAJOR (X.0.0): Breaking changes</span>
+<span class="c">#   - Removing a field from result</span>
+<span class="c">#   - Changing a field type</span>
+<span class="c">#   - Renaming a required parameter</span>
+
+<span class="c"># MINOR (0.X.0): Backward-compatible additions</span>
+<span class="c">#   - Adding a new optional parameter</span>
+<span class="c">#   - Adding a new field to result</span>
+<span class="c">#   - Adding a new fidelity level</span>
+
+<span class="c"># PATCH (0.0.X): Behavior-only changes</span>
+<span class="c">#   - Bug fixes that don't change the schema</span>
+<span class="c">#   - Performance improvements</span>
+<span class="c">#   - Documentation updates</span>
+
+<span class="c"># Agent compatibility check</span>
+agent_depends_on: "iPL.place >= 1.2.0, < 2.0.0"
+platform_provides: "iPL.place @ 1.3.1"
+<span class="c"># → Compatible: 1.2.0 <= 1.3.1 < 2.0.0 ✓</span>
+
+<span class="c"># Contract negotiation at connection time</span>
+client = AgentClient(required_contracts={
+    <b>"iDB"</b>: <b>">=0.8.0"</b>,
+    <b>"iPL"</b>: <b>">=1.2.0"</b>,
+    <b>"iSTA"</b>: <b>">=1.0.0"</b>,
+})
+client.connect()  <span class="c"># Fails if platform cannot satisfy requirements</span></code></pre>
+</article>
+</div></section>
+<section class="ai-cta"><div class="ai-wrap">
+<div class="ai-cta-box ai-reveal">
+<h2>契约已定义——实现你的第一个 Contract 兼容工具</h2>
+<p>查看 API reference了解如何通过三种协议调用这些契约化的工具。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/developers/api/">API reference →</a>
+<a class="ai-button" href="/en/developers/sdk/">SDK guide</a>
+</div>
+</div>
+</div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+
+
+
+
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

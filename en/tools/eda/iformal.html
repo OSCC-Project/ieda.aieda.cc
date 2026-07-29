@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iFormal · 形式验证 | iEDA.ai</title>
+<meta content="iFormal 是 iEDA 的形式验证适配器。Agent 可以提交 CEC 任务、获取等价性证明或反例，当前通过外部 formal 工具适配，自研局部证明能力在规划中。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/tools/eda/iformal.html">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>iformal</span></nav>
+<span class="ai-eyebrow">Formal Engine · ADAPTER-FIRST</span>
+<h1>iFormal · 形式验证</h1>
+<p class="ai-lead">形式验证适配器。Agent 可以提交 CEC 任务、获取等价性证明或反例——当前通过外部 formal 工具适配，自研局部证明能力在规划中。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">查看Details →</a>
+<a class="ai-button" href="/en/tools/eda/">EDA tools</a>
+</div>
+<div class="ai-doc-meta"><span>D1 shadow / D4 Product</span><span>ADAPTER-FIRST</span><span>Wave 1/4</span><span>自研证明规划中</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — iformal</span></div>
+<pre><span class="c"># 形式验证适配器</span>
+<span class="p">$ agent call iFormal.check_equivalence</span>
+<span class="ok">[cec  ] design_a vs design_b     ok</span>
+<span class="ok">[proof] 1523/1523 points eq      ok</span>
+<span class="v">→ equivalence confirmed</span></pre>
+</div>
+</div></section>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<ul>
+<li><strong>组合等价性检查 (CEC)</strong>：比较两个设计的组合逻辑等价性——常用于Synth前后、Opt前后验证。</li>
+<li><strong>Timing等价性检查 (SEC)</strong>：考虑状态元素的Timing等价性验证，适合 ECO 后或局部修改后的验证。</li>
+<li><strong>反例生成</strong>：当不等价时输出具体反例（输入向量 + 差异点），辅助调试定位。</li>
+<li><strong>外部适配层</strong>：当前通过适配器调用外部商业 formal 引擎，D1 shadow 阶段已完成接口定义。</li>
+<li><strong>Agent 就绪</strong>：Python API 封装 CEC/SEC 提交，返回结构化等价性结果。</li>
+</ul>
+<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<div class="ai-tabs">
+<button class="ai-tab active">Python</button>
+<button class="ai-tab">Tcl</button>
+</div>
+<pre><code>cec = client.call("iFormal.check_equivalence",
+    design_ref="snap_a",
+    reference_ref="snap_b"
+)
+
+# cec.equivalent          → bool
+# cec.counter_example     → dict | None (不等价时的反例)
+# cec.proof_log           → str (证明过程摘要)
+</code></pre>
+<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+<table>
+<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>输入</td><td><code>design_ref</code></td><td>str</td><td>待验证设计快照引用（如Synth后Netlist）</td></tr>
+<tr><td>输入</td><td><code>reference_ref</code></td><td>str</td><td>参考设计快照引用（如原始 RTL 或黄金Netlist）</td></tr>
+<tr><td>输入</td><td><code>mode</code></td><td>str (可选)</td><td>验证模式：cec | sec，默认 cec</td></tr>
+<tr><td>输出</td><td><code>equivalent</code></td><td>bool</td><td>两设计是否逻辑等价</td></tr>
+<tr><td>输出</td><td><code>counter_example</code></td><td>dict (可选)</td><td>不等价时的反例详情（输入向量、差异信号）</td></tr>
+<tr><td>输出</td><td><code>proof_log</code></td><td>str</td><td>证明过程日志，含检查点数量与耗时</td></tr>
+</tbody>
+</table>
+<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<div class="ai-flow">
+<div class="ai-flow-step"><small>01 Synth</small><h3>iMap</h3><p>Logic synthesis & tech mapping</p></div>
+<div class="ai-flow-step"><small>02 验证</small><h3>iFormal</h3><p>Synth后 CEC 等价性检查</p></div>
+<div class="ai-flow-step"><small>03 物理设计</small><h3>iFP · iPL · iCTS · iRT</h3><p>PlaceRoute全流程</p></div>
+<div class="ai-flow-step"><small>04 ECO 验证</small><h3>iFormal · iLVS</h3><p>变更后等价性与 LVS 验证</p></div>
+</div>
+<p>iFormal 在Synth后和 ECO 后两次介入：验证Synth前后Netlist等价性，以及局部修改后功能未变。与 iLVS 构成完整的验证闭环。</p>
+<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<ul>
+<li><a href="/en/tools/eda/ilvs.html">iLVS — 版图与原理图一致性检查</a>：物理层验证，与 iFormal 逻辑层验证互补。</li>
+<li><a href="/en/tools/ieda-tools/imap.html">iMap — 工艺映射</a>：Synth工具，其输出是 iFormal CEC 的典型验证对象。</li>
+<li><a href="/en/tools/eda/">EDA tools总览</a>：22 款点工具能力地图。</li>
+</ul>
+</article>
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>On this page</h2>
+<a class="level-2" href="#核心能力">核心能力</a>
+<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
+<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
+<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
+<a class="level-2" href="#相关资源">相关资源</a>
+</aside>
+</div>
+</div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/tools/eda/">EDA tools →</a>
+<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

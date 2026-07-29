@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iTO · TimingOpt | iEDA.ai</title>
+<meta content="iTO Timing & DRV optimization引擎。Agent 可 diagnose Timing违例、生成 resize/VT swap/buffer 等 ECO proposal、apply 后验证。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/tools/eda/ito.html">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">tools</a><span>/</span><a href="/en/tools/eda/">eda</a><span>/</span><span>ito</span></nav>
+<span class="ai-eyebrow">Optimization Engine · CURRENT</span>
+<h1>iTO · TimingOpt</h1>
+<p class="ai-lead">Timing & DRV optimization引擎。Agent 可以 diagnose Timing违例、生成 resize/VT swap/buffer 等 ECO proposal、apply 后验证——形成闭环的Timing修复工作流。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/en/tools/eda/">工具目录</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>Agent 可调用</span><span>闭环 ECO</span><span>GPL-3.0</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — ito</span></div>
+<pre><span class="c"># Agent-driven timing ECO loop</span>
+<span class="ok">[iTO  ] diagnose   func_worst</span>
+<span class="ok">[iTO  ] violations         142</span>
+<span class="ok">[iTO  ] proposals           37</span>
+<span class="ok">[iTO  ] applied             31</span>
+<span class="v">→ WNS improved -0.12 → -0.03</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>CTS 后/Route后</strong><span>关键步骤</span></div><div class="ai-metric"><strong>Agent</strong><span>可调用</span></div><div class="ai-metric"><strong>闭环 ECO</strong><span>诊断→提案→应用→验证</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
+</div></section>
+<section><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<h2 id="核心能力">核心能力</h2>
+
+<p>iTO 是 iEDA 流程中承上启下的Timing收敛引擎——它不负责做Static timing analysis（那是 iSTA 的工作），而是<strong>基于 STA 的诊断结果，生成并执行Timing修复方案</strong>。iTO 在 CTS 后和Route后两个关键节点介入：CTS 后主要修复 hold 违例（Clock树引入的 skew）和 setup 违例（长路径）；Route后做 post-route ECO——在尽量不改变Route拓扑的前提下修复 residual Timing违例。</p>
+
+<p>Agent 与 iTO 的协作是 EDA Agent 工作流中最具闭环特征的场景：<strong>diagnose → generate proposals → evaluate → apply → re-ST A → verify</strong>。Agent 调用 iTO.diagnose 获取违例路径列表和每条的 slack/WNS 分布；然后调用 iTO.optimize 生成 ECO proposals（包括 resize 驱动能力、VT swap、buffer insertion、gate sizing 等候选操作）；Agent 可根据自身策略筛选 proposal 子集（如只选面积增加 < 5% 的修改、优先不改变Route的 ECO）；apply 后调用 iSTA 验证修复效果。如果仍有违例，Agent 可调整 strategy（conservative → aggressive）或 target_slack 进入下一轮迭代。</p>
+
+<p>在 AI 增强场景下，Agent 可将 iTO 的 diagnose 输出（违例路径特征：级数、单元类型分布、线长估计、VT 混合比例）作为输入特征，用学习模型预测哪种修复策略最可能成功，从而减少 trial-and-error 的轮次。对于高频出现的违例模式（如某类 buffer 总是 under-drive），Agent 可以将其记录为 rule，在后续设计中提前预防。</p>
+
+<p>iTO 的Opt算法基于 Lagrangian Relaxation 和贪心 gate sizing 框架。Agent 可调参数包括：Opt策略（conservative 只做最小改动、aggressive 允许大幅面积换取Timing）、target_slack（修复 slack 到多少即停止）、max_iterations（最大迭代轮数）。iTO 与 iSTA 深度绑定——每次 optimize 调用前后都需要 STA 提供 timing graph 和 slack 信息。</p>
+
+<h2 id="agent-调用方式">Agent 调用方式</h2>
+
+<div class="ai-tabs">
+<div class="ai-tab active">Python</div>
+<div class="ai-tab">MCP</div>
+<div class="ai-tab">Tcl</div>
+</div>
+
+<div class="ai-panel active">
+<div class="ai-code-panel">
+<pre><code><span class="c"># Agent 调用 iTO 做闭环Timing修复</span>
+<span class="k">from</span> ieda_client <span class="k">import</span> IEDAClient
+
+client = IEDAClient()
+
+<span class="c"># Step 1: 诊断违例</span>
+proposals = client.call(<span class="s">"iTO.diagnose"</span>,
+    design_ref=<span class="s">"snap_7f3a"</span>,
+    scenario=<span class="s">"func_worst"</span>)
+
+<span class="c"># Agent 可 inspect 每一条 proposal</span>
+<span class="k">for</span> p <span class="k">in</span> proposals:
+    <span class="k">print</span>(<span class="s">f"</span>{p[<span class="s">'path'</span>]}<span class="s">: slack=</span>{p[<span class="s">'slack'</span>]}<span class="s">, type=</span>{p[<span class="s">'violation_type'</span>]}<span class="s">"</span>)
+
+<span class="c"># Step 2: 执行Opt（保守策略）</span>
+result = client.call(<span class="s">"iTO.optimize"</span>,
+    design_ref=<span class="s">"snap_7f3a"</span>,
+    scenario=<span class="s">"func_worst"</span>,
+    strategy=<span class="s">"conservative"</span>,
+    max_iterations=<span class="m">10</span>)
+
+<span class="c"># Step 3: Agent 验证结果</span>
+<span class="k">print</span>(<span class="s">f"Changes applied: </span>{result[<span class="s">'applied_changes'</span>]}<span class="s">"</span>)
+<span class="k">print</span>(<span class="s">f"New WNS:         </span>{result[<span class="s">'new_wns'</span>]}<span class="s">"</span>)
+<span class="k">print</span>(<span class="s">f"New TNS:         </span>{result[<span class="s">'new_tns'</span>]}<span class="s">"</span>)
+
+<span class="c"># Step 4: 如果 WNS 仍为负，切换 aggressive 策略</span>
+<span class="k">if</span> result[<span class="s">'new_wns'</span>] < <span class="m">0</span>:
+    result = client.call(<span class="s">"iTO.optimize"</span>,
+        design_ref=<span class="s">"snap_7f3a"</span>,
+        scenario=<span class="s">"func_worst"</span>,
+        strategy=<span class="s">"aggressive"</span>)</code></pre>
+</div>
+</div>
+
+<div class="ai-panel">
+<div class="ai-code-panel">
+<pre><code>{
+  <span class="s">"tool"</span>: <span class="s">"iTO.optimize"</span>,
+  <span class="s">"arguments"</span>: {
+    <span class="s">"design_ref"</span>: <span class="s">"snap_7f3a"</span>,
+    <span class="s">"scenario"</span>: <span class="s">"func_worst"</span>,
+    <span class="s">"strategy"</span>: <span class="s">"conservative"</span>
+  }
+}</code></pre>
+</div>
+</div>
+
+<div class="ai-panel">
+<div class="ai-code-panel">
+<pre><code><span class="c"># Tcl 交互式TimingOpt</span>
+iTO::set_design snap_7f3a
+iTO::set_scenario func_worst
+iTO::set_strategy conservative
+iTO::optimize -design snap_7f3a -scenario func_worst -strategy conservative
+iTO::report_proposals
+iTO::apply_proposals -count 20
+iTO::write_def -output snap_7f3a.opt.def</code></pre>
+</div>
+</div>
+
+<h2 id="输入输出契约">输入 / 输出契约</h2>
+
+<table>
+<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>设计实例标识符</td></tr>
+<tr><td><code>scenario</code></td><td>string</td><td>是</td><td>Timing场景：func_worst / func_best / func_typical</td></tr>
+<tr><td><code>strategy</code></td><td>"conservative"|"aggressive"</td><td>是</td><td>Opt策略：保守（最小改动）或激进（大面积 trade-off）</td></tr>
+<tr><td><code>target_slack</code></td><td>float</td><td>否</td><td>目标 slack 值（ns），达到后停止Opt</td></tr>
+<tr><td><code>max_iterations</code></td><td>int</td><td>否</td><td>最大Opt迭代轮数（默认 20）</td></tr>
+</tbody>
+</table>
+
+<table style="margin-top:1.5rem">
+<thead><tr><th>返回字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>proposals</code></td><td>ECOProposal[]</td><td>生成的 ECO 修改提案列表</td></tr>
+<tr><td><code>estimated_improvement</code></td><td>TimingImprovement</td><td>预估的Timing改善（WNS/TNS delta）</td></tr>
+<tr><td><code>applied_changes</code></td><td>int</td><td>实际应用的修改数量</td></tr>
+<tr><td><code>new_wns</code></td><td>float</td><td>Opt后的最差负 slack（WNS, ns）</td></tr>
+<tr><td><code>new_tns</code></td><td>float</td><td>Opt后的总负 slack（TNS, ns）</td></tr>
+</tbody>
+</table>
+
+<h2 id="在流程中的位置">在流程中的位置</h2>
+
+<pre style="background:var(--ai-surface2);padding:1.5rem;border-radius:12px;font-family:var(--ai-mono);line-height:1.8;overflow-x:auto">
+    ··· 前置步骤 ···
+         │
+  ┌─────────────┐
+  │    iCTS     │  Clock tree synthesis完成
+  │ Clock Tree   │
+  └──────┬──────┘
+         │  cts design
+         ▼
+  ┌─────────────┐
+  │   <b>iTO</b>      │  ← <span style="color:var(--ai-accent)">当前工具：TimingOpt（CTS 后）</span>
+  │ Timing Opt   │
+  └──────┬──────┘
+         │
+         ▼
+  ┌─────────────┐
+  │    iRT      │  Route
+  │   Routing    │
+  └──────┬──────┘
+         │  routed design
+         ▼
+  ┌─────────────┐
+  │   <b>iTO</b>      │  ← <span style="color:var(--ai-accent)">再次介入：Post-Route ECO</span>
+  │ Timing Opt   │
+  └──────┬──────┘
+         │
+         ▼
+  ┌─────────────┐
+  │  iSTA Signoff│  SignoffTiming验证
+  └─────────────┘
+</pre>
+
+<div class="ai-inline-facts" style="margin-top:1rem">
+<span><strong>上游：</strong>iCTS（CTS 后）或 iRT（Route后）</span>
+<span><strong>下游：</strong>iRT（Route）或 Signoff STA</span>
+<span><strong>协同：</strong>iSTA（提供 timing graph 和 slack 诊断）</span>
+</div>
+
+<h2 id="相关资源">相关资源</h2>
+
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h4>论文</h4>
+<p>Hu J, et al. "Gate Sizing for Cell Library-Based Designs." <em>IEEE TCAD</em>, 2007. Lagrangian Relaxation 框架。</p>
+<a class="ai-button" href="#">查看 →</a>
+</div>
+<div class="ai-child-card">
+<h4>论文</h4>
+<p>Kahng AB, et al. "Timing Closure with Gate Sizing and VT Assignment." <em>DAC</em>, 2013.</p>
+<a class="ai-button" href="#">查看 →</a>
+</div>
+<div class="ai-child-card">
+<h4>关联工具</h4>
+<p>iSTA · Timing分析 —— iTO 的依赖引擎，提供全芯片 timing graph。</p>
+<a class="ai-button" href="/en/tools/ieda-tools/ista.html">iSTA →</a>
+</div>
+<div class="ai-child-card">
+<h4>关联工具</h4>
+<p>iCTS · Clock树 —— iTO 修复的 hold/setup 违例很大部分产生于 CTS。</p>
+<a class="ai-button" href="/en/tools/eda/icts.html">iCTS →</a>
+</div>
+<div class="ai-child-card">
+<h4>GitHub</h4>
+<p>iTO 源代码于 iEDA 仓库 <code>src/iTO</code> 路径下。</p>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub →</a>
+</div>
+<div class="ai-child-card">
+<h4>关联工具</h4>
+<p>iRT · Route —— Route后 ECO 阶段与 iTO 协同修复 residual 违例。</p>
+<a class="ai-button" href="/en/tools/ieda-tools/irt.html">iRT →</a>
+</div>
+</div>
+
+</article>
+
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>On this page</h2>
+<a class="level-2" href="#核心能力">核心能力</a>
+<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
+<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
+<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
+<a class="level-2" href="#相关资源">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>诊断→提案→应用→验证：闭环Timing收敛</h2>
+<p>不再盲目调参——Agent 看清楚每条违例路径，精确 apply 最有效的 ECO 方案。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/aieda/">AiEDA intelligence layer →</a>
+<a class="ai-button" href="/en/publicity/connection.html">联系Community</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iPDN/iPNP · Power网络 | iEDA.ai</title>
+<meta content="Power地网络构建与强化。Agent 可以检查 PDN 结构、验证Power完整性、为 IR-drop 热点生成强化方案。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/tools/eda/ipdn.html">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">EDA tools</a><span>/</span><span>iPDN/iPNP</span></nav>
+<span class="ai-eyebrow">POWER · CURRENT</span>
+<h1>iPDN/iPNP<span class="ai-gradient"> · Power地网络构建与强化</span></h1>
+<p class="ai-lead">Agent 可以检查 PDN 结构、验证Power完整性、为 IR-drop 热点生成强化方案——无需重新跑整个 PDN。</p>
+<div class="ai-doc-meta">
+<span class="ai-pill">POWER</span>
+<span class="ai-pill">CURRENT</span>
+<span class="ai-pill">Python SDK</span>
+<span class="ai-pill">MCP</span>
+<span class="ai-pill">Tcl API</span>
+</div>
+<div class="ai-actions">
+<a class="ai-button primary" href="#api-docs">API 文档 &#8595;</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub 源码 &#8599;</a>
+<a class="ai-button" href="/en/research/papers/">相关论文</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — iPDN</span></div>
+<pre><span class="c"># Agent inspects PDN and fixes IR-drop</span>
+<span class="p">>>> </span>client.call(<span class="s2">"iPDN.build"</span>,
+<span class="p">... </span>  design_ref=<span class="s2">"snap_8a2b"</span>,
+<span class="p">... </span>  effort=<span class="s2">"standard"</span>)
+<span class="ok">[iPDN] power grid built        </span><span class="v">layers=6</span>
+<span class="ok">[iPDN] integrity check passed  </span><span class="v">ir_drop=2.3%</span>
+<span class="ok">[iPNP] local reinforcement     </span><span class="v">hotspots=3</span>
+<span class="v">&#8594; design_ref: snap_8a2b_v2</span></pre>
+</div>
+</div></section>
+
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iPDN</b> power</span><span><b>Grid</b> build</span><span><b>IR-Drop</b> check</span><span><b>iPNP</b> reinforce</span><span><b>Strap</b> routing</span><span><b>Via</b> stack</span><span><b>EM</b> analysis</span><span><b>iDB</b> database</span><span><b>iPDN</b> power</span><span><b>Grid</b> build</span><span><b>IR-Drop</b> check</span><span><b>iPNP</b> reinforce</span><span><b>Strap</b> routing</span><span><b>Via</b> stack</span><span><b>EM</b> analysis</span><span><b>iDB</b> database</span></div></div>
+
+<div class="ai-doc-layout" id="api-docs">
+<article class="ai-doc ai-reveal">
+
+<section id="core-capabilities">
+<h2 id="capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#capabilities">#</a> 核心能力</h2>
+
+<h3 id="cap-build-grid" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-build-grid">#</a> Power地网络构建</h3>
+<p>iPDN 自动构建多层Power地网格，包括全局 strap、trunk 和 via stack。Agent 调用 <code>iPDN.build</code> 时传入 <code>effort="standard"</code> 可走完整的网格构建流程，传入 <code>effort="estimate"</code> 则仅做结构评估不写入物理数据。</p>
+
+<h3 id="cap-inspect" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-inspect">#</a> PDN 结构检查</h3>
+<p>Agent 可以调用 <code>iPDN.inspect</code> 检查当前 PDN 的拓扑结构、层间连通性和关键节点 IR-drop。检查结果返回结构化的拓扑图和薄弱点列表，供下游强化步骤消费。</p>
+
+<h3 id="cap-validate" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-validate">#</a> Power完整性验证</h3>
+<p>集成 iPA 的 IR-drop 分析能力，在 PDN 构建完成后VerifyPower完整性。返回每层金属的最大电流密度、热点区域的 IR-drop 值，以及 EM 风险评分。</p>
+
+<h3 id="cap-reinforce" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-reinforce">#</a> 强化方案生成</h3>
+<p>针对 IR-drop 热点，Agent 可调用 <code>iPDN.reinforce</code> 生成局部强化方案——包括添加 strap、加宽金属线、增加 via。每个方案附带预估的 IR-drop 改善量和面积开销。</p>
+
+<h3 id="cap-ipnp" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-ipnp">#</a> iPNP 局部强化</h3>
+<p>iPNP 作为 iPDN 的补充模块，专注于局部区域的Power网络修补。Agent 可以在不改动全局 PDN 的前提下，对指定热点区域做精确的 P/G 增强——适用于 ECO 阶段的Power修复。</p>
+</section>
+
+<section id="agent-api">
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
+<p>iPDN/iPNP 提供三种等价的调用协议。</p>
+
+<div class="ai-tabs">
+<div class="ai-tab active" data-tab="python">Python</div>
+<div class="ai-tab" data-tab="mcp">MCP</div>
+<div class="ai-tab" data-tab="tcl">Tcl</div>
+</div>
+
+<div class="ai-panel active" data-panel="python">
+<h3>Python SDK</h3>
+<div class="ai-code-panel">
+<pre><span class="kn">from</span> <span class="nn">ieda</span> <span class="kn">import</span> <span class="n">Client</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">"http://localhost:9099"</span><span class="p">)</span>
+
+<span class="c1"># Build power grid</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span>
+    <span class="s2">"iPDN.build"</span><span class="p">,</span>
+    <span class="n">design_ref</span><span class="o">=</span><span class="s2">"snap_8a2b"</span><span class="p">,</span>
+    <span class="n">effort</span><span class="o">=</span><span class="s2">"standard"</span><span class="p">,</span>
+    <span class="n">intent_ref</span><span class="o">=</span><span class="s2">"intent_v3"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Local reinforcement for hotspot</span>
+<span class="n">reinforce</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">call</span><span class="p">(</span>
+    <span class="s2">"iPNP.reinforce"</span><span class="p">,</span>
+    <span class="n">design_ref</span><span class="o">=</span><span class="s2">"snap_8a2b_v2"</span><span class="p">,</span>
+    <span class="n">hotspots</span><span class="o">=</span><span class="p">[(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">340</span><span class="p">),</span> <span class="p">(</span><span class="mi">780</span><span class="p">,</span> <span class="mi">210</span><span class="p">)],</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reinforce</span><span class="o">.</span><span class="n">ir_drop_after</span><span class="p">)</span>  <span class="c1"># 1.1%</span></pre>
+</div>
+</div>
+
+<div class="ai-panel" data-panel="mcp" style="display:none">
+<h3>MCP (Model Context Protocol)</h3>
+<div class="ai-code-panel">
+<pre><span class="c1">// JSON-RPC over MCP</span>
+<span class="p">{</span>
+  <span class="nt">"jsonrpc"</span><span class="p">:</span> <span class="s2">"2.0"</span><span class="p">,</span>
+  <span class="nt">"method"</span><span class="p">:</span> <span class="s2">"tools/call"</span><span class="p">,</span>
+  <span class="nt">"params"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nt">"name"</span><span class="p">:</span> <span class="s2">"iPDN.build"</span><span class="p">,</span>
+    <span class="nt">"arguments"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nt">"design_ref"</span><span class="p">:</span> <span class="s2">"snap_8a2b"</span><span class="p">,</span>
+      <span class="nt">"effort"</span><span class="p">:</span> <span class="s2">"standard"</span><span class="p">,</span>
+      <span class="nt">"intent_ref"</span><span class="p">:</span> <span class="s2">"intent_v3"</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span></pre>
+</div>
+</div>
+
+<div class="ai-panel" data-panel="tcl" style="display:none">
+<h3>Tcl 命令行</h3>
+<div class="ai-code-panel">
+<pre><span class="c1"># Build power grid</span>
+<span class="nv">iPDN</span><span class="o">::</span>build -design snap_8a2b -effort standard
+
+<span class="c1"># Inspect PDN structure</span>
+<span class="nv">iPDN</span><span class="o">::</span>inspect -design snap_8a2b
+
+<span class="c1"># Local P/G reinforcement</span>
+<span class="nv">iPNP</span><span class="o">::</span>reinforce -hotspots <span class="o">{</span><span class="mi">120</span> <span class="mi">340</span> <span class="mi">780</span> <span class="mi">210</span><span class="o">}</span></pre>
+</div>
+</div>
+</section>
+
+<section id="io-contract">
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+
+<h3>Request Schema — <code>iPDN.build</code></h3>
+<table>
+<thead><tr><th>参数</th><th>类型</th><th>必需</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>—</td><td>设计快照引用</td></tr>
+<tr><td><code>effort</code></td><td>"estimate" | "standard"</td><td>是</td><td>—</td><td>estimate: 仅评估不写入；standard: 完整构建</td></tr>
+<tr><td><code>intent_ref</code></td><td>string</td><td>是</td><td>—</td><td>Agent 意图引用，用于 provenance 追踪</td></tr>
+<tr><td><code>layer_stack</code></td><td>string[]</td><td>否</td><td>auto-detect</td><td>Power网络使用的金属层</td></tr>
+</tbody>
+</table>
+
+<h3>Result Schema</h3>
+<table>
+<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>design_ref</code></td><td>string</td><td>新设计快照引用</td></tr>
+<tr><td><code>layer_count</code></td><td>int</td><td>使用的金属层数</td></tr>
+<tr><td><code>ir_drop_max</code></td><td>float</td><td>最大 IR-drop 百分比</td></tr>
+<tr><td><code>em_score</code></td><td>float</td><td>EM 风险评分 (0-1)</td></tr>
+<tr><td><code>hotspots</code></td><td>coordinate[]</td><td>IR-drop 热点坐标列表</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="flow-position">
+<h2 id="in-flow" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#in-flow">#</a> 在流程中的位置</h2>
+
+<pre class="ai-code-panel">     iFP (Floorplan)
+         │
+         ▼
+  ┌──────────────┐
+  │    iPDN  &#9670;  │  Power地网络构建
+  │  iPNP (局部)  │  强化与修补
+  └──────┬───────┘
+         │
+         ▼
+  ┌──────────────┐
+  │     iPL      │  Global / legalize / detailed place
+  └──────────────┘
+</pre>
+
+<div class="ai-inline-facts">
+<div class="ai-child-card"><strong>上游依赖</strong><span>iFP (Floorplan规划提供宏单元和 IO 位置)</span></div>
+<div class="ai-child-card"><strong>下游消费者</strong><span>iPL (Place前需要Power网络)、iPA/iIR (Power与 IR-drop 分析)</span></div>
+<div class="ai-child-card"><strong>需后验证</strong><span>iPA 验证 IR-drop，不通过则触发 iPNP 局部强化循环</span></div>
+</div>
+</section>
+
+<section id="resources">
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+
+<div class="ai-related">
+<div class="ai-child-card">
+<h3>相关论文</h3>
+<p>探索Power地网络设计的理论基础与 IR-drop 分析方法。</p>
+<a class="ai-button" href="/en/research/papers/">Paper matrix &#8594;</a>
+</div>
+<div class="ai-child-card">
+<h3>相关工具</h3>
+<p>iFP (Floorplan规划)、iPL (Place引擎)、iPA (Power与 IR-drop 分析)。</p>
+<div class="ai-actions">
+<a class="ai-button" href="/en/tools/eda/ifp.html">iFP</a>
+<a class="ai-button" href="/en/tools/eda/ipl.html">iPL</a>
+<a class="ai-button" href="/en/tools/eda/ipa.html">iPA</a>
+</div>
+</div>
+<div class="ai-child-card">
+<h3>GitHub 源码</h3>
+<p>iPDN/iPNP 完全开源，源码位于 iEDA 主仓库。</p>
+<a class="ai-button primary" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub &#8599;</a>
+</div>
+</div>
+</section>
+
+</article>
+
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>本页目录</h2>
+<a class="level-2" href="#capabilities">核心能力</a>
+<a class="level-3" href="#cap-build-grid">Power地网络构建</a>
+<a class="level-3" href="#cap-inspect">PDN 结构检查</a>
+<a class="level-3" href="#cap-validate">Power完整性验证</a>
+<a class="level-3" href="#cap-reinforce">强化方案生成</a>
+<a class="level-3" href="#cap-ipnp">iPNP 局部强化</a>
+<a class="level-2" href="#agent-call">Agent 调用方式</a>
+<a class="level-2" href="#io-schema">输入/输出契约</a>
+<a class="level-2" href="#in-flow">在流程中的位置</a>
+<a class="level-2" href="#related-resources">相关资源</a>
+</aside>
+</div>
+
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>确保Power完整性</h2>
+<p>PDN 构建完成后，用 iPA 验证 IR-drop 和Power分布——确保Power网络满足所有约束。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/tools/eda/ipa.html">下一步：iPA Power分析 &#8594;</a>
+<a class="ai-button" href="/en/tools/eda/">全部 EDA tools</a>
+<a class="ai-button" href="/en/aieda/">AiEDA intelligence layer</a>
+</div>
+</div></div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

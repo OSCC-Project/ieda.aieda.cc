@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Technology Knowledge · Tech库 | iEDA.ai</title>
+<meta content="LEF/Liberty/RC tech/rule deck/layer purpose 的集中语义管理。工具不再各自解析工艺文件——通过统一 TechContext 查询能力、coverage 和约束。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/tools/services/tech.html">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">横向服务</a><span>/</span>Technology Knowledge</nav>
+<h1>Technology Knowledge · PDK 语义与工艺能力</h1>
+<p class="ai-lead">LEF/Liberty/RC tech/rule deck/layer purpose 的集中语义管理。工具不再各自解析工艺文件——通过统一 TechContext 查询能力、coverage 和约束。</p>
+<div class="ai-doc-meta">
+<span>Agent Service · D0/DRAFT · Wave 0</span>
+<span class="ai-maturity-badge">规划中 · D0</span>
+<span>iEDA.ai L4</span>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>tech — context — capability</span></div>
+<pre><span class="c"># unified tech context for all tools</span>
+<span class="p">$ tech.load("sky130", format="open_pdk")</span>
+<span class="ok">[layers] 22 metal + 5 via types</span>
+<span class="ok">[rules]  min_width=0.15um spacing=0.17um</span>
+<span class="v">→ single TechContext,  zero per-tool parsers</span></pre>
+</div>
+</div></section>
+
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<h2 id="core">核心能力</h2>
+
+<h3 id="tech-context">1. TechContext</h3>
+<p>统一的工艺上下文对象，聚合 LEF（physical）、Liberty（timing/power）、RC tech（extraction）、rule deck（DRC/LVS）的所有信息。每个工具通过单一 <code>TechContext</code> 查询工艺参数，不再各自解析原始文件。Context 支持<code>lazy-load</code> 和按层/按 corner 的增量更新。</p>
+
+<h3 id="capability">2. Capability Query</h3>
+<p>查询某工艺节点支持的 layers、vias、rules。示例查询：<code>available_layers()</code> 返回金属层列表及 pitch/width；<code>supported_vias(from_layer, to_layer)</code> 返回可用通孔类型；<code>max_routing_capacity(net_class)</code> 返回Route资源上限。</p>
+
+<h3 id="semantic">3. Semantic Mapping</h3>
+<p>layer purpose（drawing/pin/obstruction/blockage）、via type（square/bar/stack）、unit（microns/db_units）的统一语义映射。消除不同 PDK 格式间的歧义：SKY130 的 <code>li1</code> 和 Nangate45 的 <code>metal1</code> 统一映射为 <code>m1</code> 语义层。</p>
+
+<h3 id="qualification">4. Qualification</h3>
+<p>工艺库的资格认证和数据完整性检查。验证 LEF/Liberty/RC tech 之间的一致性（如 LEF 中的 layer 是否在 RC tech 中有对应 model），检查缺失文件、版本不匹配、参数越界。生成<code>qualification_report</code>。</p>
+
+<h3 id="pdk-adapter">5. PDK Adapter</h3>
+<p>为不同 PDK 格式生成统一 adapter：支持 OpenPDK（SKY130/GF180）、ASAP7、Nangate45、以及商业 PDK（需自定义 parser plugin）。Adapter 将原生格式统一转换为 <code>TechContext</code> 内部表示。</p>
+
+<h2 id="invocation">Agent 调用方式</h2>
+
+<div class="ai-tabs">
+<button class="ai-tab active" data-tab="py">Python</button>
+<button class="ai-tab" data-tab="mcp">MCP</button>
+<button class="ai-tab" data-tab="tcl">Tcl</button>
+</div>
+
+<div class="ai-panel" id="panel-py">
+<pre><code>from ieda.agent import TechKnowledge, TechContext
+
+tech = TechKnowledge()
+
+# 加载工艺并获取统一 context
+ctx = tech.load(
+    pdk="sky130",
+    format="open_pdk",
+    corner="typical"
+)
+
+# Capability 查询
+layers = ctx.available_layers()
+# layers: [{name: "m1", pitch: 0.30, width: 0.15, purpose: "drawing"}, ...]
+
+vias = ctx.supported_vias("m2", "m3")
+# vias: ["via2", "via2_stack"]
+
+# 语义映射——统一不同 PDK 的命名
+mapped = ctx.semantic_map("li1")  # sky130 local interconnect
+# → canonical: "m0", purpose: "drawing"
+
+# 资格认证
+report = tech.qualify(ctx)
+# report: {"consistency": "pass", "missing_files": [], "warnings": 3}
+
+# 不同 PDK adapter
+ctx_asap7 = tech.load("asap7", format="asap7")
+ctx_nangate = tech.load("nangate45", format="nangate")</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-mcp" hidden>
+<pre><code>// MCP 协议：Agent 查询工艺能力
+{
+  "method": "tools/call",
+  "params": {
+    "name": "tech.query",
+    "arguments": {
+      "pdk": "sky130",
+      "query_type": "layer_properties",
+      "layer": "m3",
+      "fields": ["pitch", "width", "min_spacing", "resistance_per_sq"]
+    }
+  }
+}
+
+// 返回统一语义
+{
+  "layer": "m3",
+  "canonical_name": "m3",
+  "properties": {
+    "pitch": 0.30, "width": 0.15,
+    "min_spacing": 0.17, "resistance_per_sq": 0.125
+  }
+}</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-tcl" hidden>
+<pre><code># Tcl 接口：Tech查询
+ieda::tech load -pdk sky130 -format open_pdk
+
+ieda::tech query -type layers
+# m1  (pitch:0.30  width:0.15  purpose:drawing)
+# m2  (pitch:0.30  width:0.15  purpose:drawing)
+# ...
+
+ieda::tech query -type vias -from m2 -to m3
+# via2 via2_stack
+
+ieda::tech qualify
+# qualification: PASS (consistency:ok, warnings:1)</code></pre>
+</div>
+
+<h2 id="contract">输入/输出契约</h2>
+
+<table>
+<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>输入</td><td><code>pdk</code></td><td>str</td><td>PDK 标识（sky130/gf180/asap7/nangate45）</td></tr>
+<tr><td>输入</td><td><code>format</code></td><td>str</td><td>PDK 格式（open_pdk/asap7/nangate/custom）</td></tr>
+<tr><td>输入</td><td><code>corner</code></td><td>str</td><td>Timing corner（typical/slow/fast）</td></tr>
+<tr><td>输入</td><td><code>query</code></td><td>TechQuery</td><td>capability 查询对象</td></tr>
+<tr><td>输出</td><td><code>context</code></td><td>TechContext</td><td>统一的工艺上下文</td></tr>
+<tr><td>输出</td><td><code>query_result</code></td><td>dict</td><td>capability 查询结果</td></tr>
+<tr><td>输出</td><td><code>qualification_report</code></td><td>dict</td><td>完整性/一致性检查报告</td></tr>
+</tbody>
+</table>
+
+<h2 id="related">相关资源</h2>
+<div class="ai-child-grid">
+<a class="ai-child-card" href="/en/tools/ieda-platform/"><strong>iDB</strong><span>统一设计数据库</span></a>
+<a class="ai-child-card" href="/en/tools/services/"><strong>Interface</strong><span>工具间接口与协议</span></a>
+<a class="ai-child-card" href="/en/tools/services/bridge.html"><strong>External Tool Bridge</strong><span>外部工具安全接入</span></a>
+</div>
+
+</article>
+<aside class="ai-toc ai-reveal">
+<h2>目录</h2>
+<a href="#core">核心能力</a>
+<a class="level-3" href="#tech-context">TechContext</a>
+<a class="level-3" href="#capability">Capability Query</a>
+<a class="level-3" href="#semantic">Semantic Mapping</a>
+<a class="level-3" href="#qualification">Qualification</a>
+<a class="level-3" href="#pdk-adapter">PDK Adapter</a>
+<a href="#invocation">Agent 调用方式</a>
+<a href="#contract">输入/输出契约</a>
+<a href="#related">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

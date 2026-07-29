@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Developers | iEDA.ai</title>
+<meta content="iEDA.ai Developers门户——Agent SDK、Python / MCP / Tcl 三协议接入，五分钟即可让大模型驱动芯片Place。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/developers/">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<span class="ai-eyebrow">DEVELOPERS · AGENT SDK</span>
+<h1>Built for IC design<br/>Agent developers</h1>
+<p class="ai-lead">Call from Python, integrate via MCP, or orchestrate with Tcl—iEDA.ai keeps one API experience. In five minutes, let your LLM drive the first placement.</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/developers/quickstart/">5-minute quickstart →</a>
+<a class="ai-button" href="/en/developers/api/">API reference →</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>Agent SDK</span></div>
+<pre><span class="c"># One API, three protocols</span>
+<span class="ok">Python   │ client.call("iPL.place", ...)</span>
+<span class="p">MCP      │ {"tool": "iPL.place", ...}</span>
+<span class="v">Tcl      │ iPL::place -effort standard</span>
+<span class="c"># Same iDB, same result</span></pre>
+</div>
+</div></section>
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">CODE</span><h2>Three protocols, one experience</h2><p>Whichever call style you prefer, iDB and the toolchain stay the same.</p></div>
+<div class="ai-reveal" data-tabs>
+<div class="ai-tabs">
+<button class="ai-tab active" data-tab="python" type="button">Python</button>
+<button class="ai-tab" data-tab="mcp" type="button">MCP</button>
+<button class="ai-tab" data-tab="tcl" type="button">Tcl</button>
+</div>
+<div data-panel="python">
+<pre class="ai-code-panel"><b>from</b> ieda <b>import</b> AgentClient
+
+client = AgentClient()
+design = client.load_design(<b>"aes_core"</b>, tech=<b>"sky130"</b>)
+result = client.call(<b>"iPL.place"</b>, design=design, effort=<b>"standard"</b>)
+
+<b>print</b>(f"HPWL: {result.hpwl}, Density: {result.density}")</pre>
+</div>
+<div data-panel="mcp" hidden>
+<pre class="ai-code-panel">{
+  <b>"tool"</b>: <b>"iPL.place"</b>,
+  <b>"arguments"</b>: {
+    <b>"design_ref"</b>: <b>"snap_7f3a"</b>,
+    <b>"effort"</b>: <b>"standard"</b>,
+    <b>"intent_ref"</b>: <b>"intent_v2"</b>
+  }
+}</pre>
+</div>
+<div data-panel="tcl" hidden>
+<pre class="ai-code-panel">iDB::load_design aes_core sky130
+iPL::place -effort standard
+puts "HPWL: [iPL::get_hpwl]"</pre>
+</div>
+</div>
+</div></section>
+<section class="ai-section tint"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">JOURNEY</span><h2>Developers旅程</h2><p>从快速上手到深入集成，每一步都有文档和示例。</p></div>
+<div class="ai-bento ai-reveal">
+<a class="ai-card" href="/en/developers/quickstart/">
+<span class="ai-card-index">01</span>
+<h3>Quickstart</h3>
+<p>5 分钟跑通第一个工具调用——加载设计、Place、Timing分析。</p>
+<span class="ai-card-link">开始</span>
+</a>
+<a class="ai-card" href="/en/developers/api/">
+<span class="ai-card-index">02</span>
+<h3>API reference</h3>
+<p>Python / MCP / Tcl 完整 API 文档，每个端点、每个参数都有说明。</p>
+<span class="ai-card-link">API 文档</span>
+</a>
+<a class="ai-card" href="/en/developers/sdk/">
+<span class="ai-card-index">03</span>
+<h3>SDK guide</h3>
+<p>SDK 安装、配置、错误处理与最佳实践。从初始化到生产部署。</p>
+<span class="ai-card-link">SDK guide</span>
+</a>
+<a class="ai-card" href="/en/developers/contracts/">
+<span class="ai-card-index">04</span>
+<h3>Contract spec</h3>
+<p>typed request/result/proposal/delta 契约定义——Agent 与工具的约定。</p>
+<span class="ai-card-link">契约文档</span>
+</a>
+<a class="ai-card" href="/en/developers/examples/">
+<span class="ai-card-index">05</span>
+<h3>集成示例</h3>
+<p>Agent 端到端场景：Timing修复、PlaceOpt——完整的可运行示例。</p>
+<span class="ai-card-link">查看示例</span>
+</a>
+<a class="ai-card accent" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">
+<span class="ai-card-index">06</span>
+<h3>GitHub</h3>
+<p>开源仓库，Star & Contribute。提交 Issue、PR，一起构建 Agent-native EDA。</p>
+<span class="ai-card-link">GitHub</span>
+</a>
+</div>
+</div></section>
+<section class="ai-cta"><div class="ai-wrap">
+<div class="ai-cta-box ai-reveal">
+<h2>准备好构建你的第一个<br/>IC 设计 Agent 了？</h2>
+<p>从 Quickstart 开始，五分钟让大模型驱动芯片Place。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/developers/quickstart/">5-minute quickstart →</a>
+<a class="ai-button" href="/en/developers/sdk/">SDK guide</a>
+</div>
+</div>
+</div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>面向 AI 时代的开源 EDA 基础设施与智能设计栈。</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/project/">项目</a><a href="/en/tools/ieda-platform/">平台</a><a href="/en/tools/ieda-tools/">工具</a></div><div class="ai-footer-col"><h3>AiEDA</h3><a href="/en/aieda/">总览</a><a href="/en/aieda/model/">模型</a><a href="/en/aieda/dataset/">数据集</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/">Research中心</a><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/activities/tape-out/">流片</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+
+
+
+
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

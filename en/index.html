@@ -7,61 +7,73 @@
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
 <link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>iEDA.ai — Open EDA product stack for the AI era</title>
-<meta content="iEDA.ai: unified DB, RTL-to-GDS toolchain, AiEDA layer." name="description"/>
+<title>iEDA.ai — EDA tooling built for IC design Agents</title>
+<meta content="iEDA.ai: 40+ headless EDA tools, unified database, full Agent API—let your LLM drive chip design." name="description"/>
 </head>
 <body>
 <a class="ai-skip" href="#main">Skip to content</a>
 <nav class="ai-nav"><div class="ai-nav-inner">
-<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
 <div class="ai-nav-links">
 <div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
 <div class="ai-drop-panel">
 <div class="ai-drop-label">Product</div>
-<a href="/en/project/"><strong>Overview</strong><span>iEDA.ai mission &amp; roadmap</span></a>
-<a href="/en/project/intro/"><strong>Introduction</strong><span>Infrastructure &amp; design ideas</span></a>
-<a href="/en/project/team/"><strong>Team</strong><span>Contributors &amp; network</span></a>
-<a href="/en/tools/ieda-platform/"><strong>Platform</strong><span>iDB / GUI / flow</span></a>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
 </div></div>
 <div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
 <div class="ai-drop-panel">
 <div class="ai-drop-label">Toolchain</div>
-<a href="/en/tools/"><strong>Toolchain map</strong><span>RTL → GDS capabilities</span></a>
-<a href="/en/tools/ieda-platform/"><strong>iEDA Platform</strong><span>Unified DB &amp; viewer</span></a>
-<a href="/en/tools/ieda-tools/"><strong>Point tools</strong><span>iMap · iPL · iRT · iSTA …</span></a>
-<a href="/en/tools/ieda-tools/imap.html"><strong>iMap</strong><span>Logic synthesis &amp; mapping</span></a>
-<a href="/en/tools/ieda-tools/ipl.html"><strong>iPL</strong><span>Placement stack</span></a>
-<a href="/en/tools/ieda-tools/irt.html"><strong>iRT</strong><span>Global &amp; detailed routing</span></a>
-<a href="/en/tools/ieda-tools/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end runs</span></a>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
 </div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">AiEDA</button>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
 <div class="ai-drop-panel">
-<div class="ai-drop-label">Intelligence</div>
-<a href="/en/aieda/"><strong>AiEDA</strong><span>State → vectors / models / data</span></a>
-<a href="/en/aieda/library/"><strong>Library</strong><span>Design-to-Vector API</span></a>
-<a href="/en/aieda/model/"><strong>Models</strong><span>In-flow predictors</span></a>
-<a href="/en/aieda/dataset/"><strong>Datasets</strong><span>Chip / problem / tool data</span></a>
-<a href="/en/aieda/ipcl/"><strong>iPCL</strong><span>Layout foundation model</span></a>
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
 </div></div>
 <div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
 <div class="ai-drop-panel">
 <div class="ai-drop-label">Research</div>
-<a href="/en/research/"><strong>Research hub</strong><span>Card matrix</span></a>
-<a href="/en/research/papers/"><strong>Paper matrix</strong><span>Journal &amp; conference cards</span></a>
-<a href="/en/research/awesome/"><strong>Surveys</strong><span>AIEDA / EDA / PDA</span></a>
-<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible eval</span></a>
-<a href="/en/research/subjects/"><strong>Subjects</strong><span>Open topics</span></a>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
 <a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
 </div></div>
 <div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
 <div class="ai-drop-panel">
-<a href="/en/activities/tape-out/"><strong>Tape-outs</strong><span>Silicon loop</span></a>
-<a href="/en/activities/"><strong>Activities</strong><span>Events &amp; contests</span></a>
-<a href="/en/publicity/"><strong>News</strong><span>Releases</span></a>
-<a href="/en/publicity/connection.html"><strong>Contact</strong><span>Collaborate</span></a>
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
 </div></div>
-<a class="ai-nav-ext" href="/en/train/" title="Academy (separate learning site entry)">Academy</a>
 </div>
 <div class="ai-nav-actions">
 <a class="ai-language" href="/">中文</a>
@@ -72,128 +84,318 @@
 <main class="ai-main" id="main">
 <section class="ai-hero"><div class="ai-wrap ai-hero-grid">
 <div class="ai-reveal">
-<span class="ai-eyebrow">iEDA.ai PRODUCT</span>
-<h1>An open EDA product stack<br/><span class="ai-gradient">for the AI era</span></h1>
-<p class="ai-lead">iEDA.ai is an open product stack: an RTL-to-GDS toolchain on a unified database, plus an AiEDA layer that turns intermediate state into vectors, models, and datasets—inspectable, reproducible, and agent-ready.</p>
+<span class="ai-eyebrow">AGENT-NATIVE EDA PLATFORM</span>
+<h1>EDA tooling built for<br/><span class="ai-gradient">IC design Agents</span></h1>
+<p class="ai-lead">40+ headless EDA tools, one unified database, and a full Agent API—so your LLM can drive chip design end to end. From RTL to GDS, every step can be called, observed, and decided by an Agent.</p>
 <div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/ieda-platform/">Open platform →</a>
-<a class="ai-button" href="/en/aieda/">Explore AiEDA</a>
+<a class="ai-button primary" href="/en/developers/quickstart/">Get started →</a>
+<a class="ai-button" href="/en/tools/">Tool matrix</a>
 <a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub ↗</a>
 </div>
 </div>
 <div class="ai-terminal ai-reveal">
-<div class="ai-terminal-bar"><i></i><i></i><i></i><span>iEDA.ai</span></div>
-<pre><span class="c"># one database · full stack · AI-native</span>
-<span class="p">$ ./iEDA -script iFlow/run_iEDA.tcl</span>
-<span class="ok">[iDB ] load design state           ok</span>
-<span class="ok">[iPL ] placement                   ok</span>
-<span class="ok">[iRT ] routing                     ok</span>
-<span class="ok">[AiEDA] export vectors             ok</span>
-<span class="v">→ agents can observe &amp; act</span></pre>
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent.call</span></div>
+<pre><span class="c"># Agent calls EDA tools directly</span>
+<span class="p">$ agent.call("iPL.place", {</span>
+<span class="p">    design: "aes_core",</span>
+<span class="p">    effort: "standard",</span>
+<span class="p">    intent: intent_ref</span>
+<span class="p">  })</span>
+<span class="v">→ PlacementResult { hpwl: 1245678, density: 0.72, ... }</span></pre>
 </div>
 </div></section>
 <section class="ai-section"><div class="ai-wrap">
 <div class="ai-stat-row ai-reveal">
-<div class="ai-stat"><strong>11</strong><span>Point tools</span></div>
-<div class="ai-stat"><strong>1</strong><span>Unified DB</span></div>
-<div class="ai-stat"><strong>5</strong><span>Tape-outs</span></div>
+<div class="ai-stat"><strong>40+</strong><span>Agent-native tools</span></div>
+<div class="ai-stat"><strong>1</strong><span>Unified DB iDB</span></div>
+<div class="ai-stat"><strong>5</strong><span>Silicon-proven tape-outs</span></div>
 <div class="ai-stat"><strong>48+</strong><span>Papers</span></div>
-<div class="ai-stat"><strong>400K+</strong><span>LOC</span></div>
+<div class="ai-stat"><strong>400K+</strong><span>Codebase size</span></div>
 <div class="ai-stat"><strong>GPL-3.0</strong><span>License</span></div>
 </div>
 </div></section>
 <section class="ai-section tint"><div class="ai-wrap">
 <div class="ai-section-heading ai-reveal">
-<span class="ai-eyebrow">FEATURES</span>
-<h2>Four product capabilities</h2>
-<p>Capabilities first—then toolchain and research entries.</p>
+<span class="ai-eyebrow">ARCHITECTURE</span>
+<h2>Four-layer architecture, Agent-Native by Design</h2>
+<p>From the unified data base to Agent services—every layer is designed to be called by LLMs.</p>
 </div>
 <div class="ai-showcase ai-reveal">
 <div class="ai-showcase-copy">
-<span class="ai-eyebrow">01 · PLATFORM</span>
-<h3>One database across RTL → GDS</h3>
-<p>iDB is the hub: parsers, point tools, GUI, and iFlow share design state. Engineers lose less to file glue; researchers get reproducible samples from every run.</p>
-<div class="ai-actions"><a class="ai-button primary" href="/en/tools/ieda-platform/">Platform docs →</a></div>
+<span class="ai-eyebrow">L1 · Unified base</span>
+<h3>iDB · Platform · Interface · Evaluation</h3>
+<p>iDB is the hub—every tool shares one design state. A standard Interface makes each capability a first-class API, with evaluation measuring tools and Agents.</p>
+<p>For tool authors: one interface joins the ecosystem. For Agent authors: one shared semantic space.</p>
+<div class="ai-actions"><a class="ai-button primary" href="/en/platform/">Platform docs →</a><a class="ai-button" href="/en/tools/">Tools overview</a></div>
 </div>
-<div class="ai-showcase-visual"><span class="tag">iDB · parsers · GUI</span>
-<pre>formats in → shared iDB state → tools &amp; AiEDA out</pre></div>
+<div class="ai-showcase-visual">
+<span class="tag">iDB · Platform · Interface · Evaluation</span>
+<pre>┌──────────────────────────────────────┐
+│              Interface               │
+│   (Python / MCP / Tcl standard interface)      │
+├──────────────────────────────────────┤
+│                iDB                   │
+│   Unified design DB · shared in-memory state       │
+├──────────────────────────────────────┤
+│   Platform   ·   Evaluation          │
+│   Flow orchestration   Quality metrics             │
+└──────────────────────────────────────┘
+    Shared design state · API first-class</pre>
+</div>
 </div>
 <div class="ai-showcase reverse ai-reveal">
 <div class="ai-showcase-copy">
-<span class="ai-eyebrow">02 · TOOLCHAIN</span>
-<h3>Eleven tools, solo or scripted</h3>
-<p>From mapping to DRC with Tcl/Python APIs, or one iFlow path from sample designs to your RTL.</p>
-<div class="ai-actions"><a class="ai-button primary" href="/en/tools/ieda-tools/">Tool catalog →</a></div>
+<span class="ai-eyebrow">L2 · Agent-native EDA tools</span>
+<h3>22 RTL→GDS point tools</h3>
+<p>Synthesis, floorplan, power, place, clock, optimize, route, timing, power, DRC, extraction—each tool is headless with a unified Agent API. Call them alone or orchestrate with iFlow.</p>
+<p>Every tool is directly callable by Agents and returns structured results.</p>
+<div class="ai-actions"><a class="ai-button primary" href="/en/tools/">Tool matrix →</a><a class="ai-button" href="/en/tools/eda/">EDA tool catalog</a></div>
 </div>
-<div class="ai-showcase-visual"><span class="tag">point tools</span>
-<pre>iMap … iPL … iRT … iSTA … iDRC → GDSII</pre></div>
+<div class="ai-showcase-visual">
+<span class="tag">22 headless tools</span>
+<pre>RTL → iMap → iNO → iFP → iPDN
+         → iPL → iCTS → iTO → iRT
+         → iSTA → iPA → iDRC → iRCX
+              ↓
+         GDSII + reports
+   Each tool is directly callable by Agents</pre>
+</div>
 </div>
 <div class="ai-showcase ai-reveal">
 <div class="ai-showcase-copy">
-<span class="ai-eyebrow">03 · AiEDA</span>
-<h3>An intelligence layer built to learn</h3>
-<p>Library, task models, datasets, and iPCL turn open design state into trainable signal—and feed decisions back into the flow.</p>
-<div class="ai-actions"><a class="ai-button primary" href="/en/aieda/">AiEDA →</a></div>
+<span class="ai-eyebrow">L3 · Agent infrastructure</span>
+<h3>Runtime · Observer · Router · Oracle · Factory</h3>
+<p>Runtime manages experiments and state; Observer watches tool runs; Router picks models by task; Oracle supplies ground truth; Factory produces training samples.</p>
+<p>Make Agent experiments manageable, state observable, and model routing smart.</p>
+<div class="ai-actions"><a class="ai-button primary" href="/en/tools/infra/">Infrastructure →</a><a class="ai-button" href="/en/developers/">Developer docs</a></div>
 </div>
-<div class="ai-showcase-visual"><span class="tag">design → vector → model</span>
-<pre>state → features/graphs → task heads → flow feedback</pre></div>
+<div class="ai-showcase-visual">
+<span class="tag">Runtime · Observer · Router · Oracle · Factory</span>
+<pre>┌──────────────────────────────────────┐
+│  Runtime        Observer             │
+│  Experiments        Observe             │
+├──────────────────────────────────────┤
+│  Router         Oracle               │
+│  Route models        Reference             │
+├──────────────────────────────────────┤
+│  Factory                             │
+│  Samples                             │
+└──────────────────────────────────────┘
+  Experiments · observation · model routing</pre>
+</div>
 </div>
 <div class="ai-showcase reverse ai-reveal">
 <div class="ai-showcase-copy">
-<span class="ai-eyebrow">04 · SILICON</span>
-<h3>Tape-out proven</h3>
-<p>Multiple 110nm/28nm chips close the loop from open tools to silicon data.</p>
-<div class="ai-actions"><a class="ai-button primary" href="/en/activities/tape-out/">Tape-outs →</a></div>
+<span class="ai-eyebrow">L4 · Agent services</span>
+<h3>Planner · Intent · Verify · Tech · Memory · Bridge</h3>
+<p>Planner turns natural-language intent into tool sequences; Intent captures constraints; Verify checks intermediates; Tech injects process knowledge; Memory keeps context; Bridge connects external models and knowledge bases.</p>
+<p>Plan, intent, verify, knowledge—so Agents truly understand chip design.</p>
+<div class="ai-actions"><a class="ai-button primary" href="/en/tools/services/">Services →</a><a class="ai-button" href="/en/aieda/">AiEDA intelligence layer</a></div>
 </div>
-<div class="ai-showcase-visual"><span class="tag">silicon loop</span>
-<pre>flow → GDS → foundry → datasets &amp; fixes</pre></div>
+<div class="ai-showcase-visual">
+<span class="tag">Planner · Intent · Verify · Tech · Memory · Bridge</span>
+<pre>┌──────────────────────────────────────┐
+│  Planner    Intent      Verify       │
+│  Plan    Intent    Verify      │
+├──────────────────────────────────────┤
+│  Tech       Memory      Bridge       │
+│  Tech    Memory   Bridge     │
+└──────────────────────────────────────┘
+  Plan · intent · verify · knowledge</pre>
+</div>
 </div>
 </div></section>
 <section class="ai-section"><div class="ai-wrap">
-<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">TOOLCHAIN</span><h2>Point tools</h2><p>Click through to each product page.</p></div>
-<div class="ai-tool-mosaic ai-reveal"><a class="ai-tool-chip" href="/en/tools/ieda-tools/imap.html"><em>Synth</em><strong>iMap</strong><span>Boolean optimization and library mapping.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/ino.html"><em>Netlist</em><strong>iNO</strong><span>Fanout fix and buffering after synthesis.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/ifp.html"><em>Floorplan</em><strong>iFP</strong><span>Die/core, IO, macros, and row generation.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/ipdn.html"><em>Power</em><strong>iPDN</strong><span>Power/ground mesh to standard-cell rails.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/ipl.html"><em>Place</em><strong>iPL</strong><span>Global, legalization, and detailed placement.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/icts.html"><em>Clock</em><strong>iCTS</strong><span>Skew/latency/load-aware clock tree synthesis.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/ito.html"><em>Opt</em><strong>iTO</strong><span>Setup/hold, DRV repair, buffering, sizing.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/irt.html"><em>Route</em><strong>iRT</strong><span>Pin access, track assignment, detailed routing.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/ista.html"><em>Timing</em><strong>iSTA</strong><span>NLDM/Elmore/CCS with path diagnostics.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/ipa.html"><em>Power</em><strong>iPA/iIR</strong><span>Power estimation and IR-drop analysis.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-tools/idrc.html"><em>Signoff</em><strong>iDRC</strong><span>Spacing, width, enclosure, connectivity checks.</span></a>
-<a class="ai-tool-chip" href="/en/tools/ieda-platform/"><em>CORE</em><strong>iDB · GUI</strong><span>Unified DB, parsers, layout viewer.</span></a>
-</div></div></section>
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">TOOL MATRIX</span>
+<h2>12 core EDA tools</h2>
+<p>Full flow from front-end synthesis to back-end signoff—each tool is directly callable by Agents.</p>
+</div>
+<div class="ai-tool-mosaic ai-reveal">
+<a class="ai-tool-chip" href="/en/tools/eda/imap.html"><em>Synth</em><strong>iMap</strong><span>Boolean optimization & library mapping with learning-driven operator choice.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/ino.html"><em>Netlist</em><strong>iNO</strong><span>Post-synthesis fanout fix & buffering for a clean netlist.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/ifp.html"><em>Floorplan</em><strong>iFP</strong><span>Die/Core, IO, macros, and standard-cell row generation.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/ipdn.html"><em>Power</em><strong>iPDN</strong><span>Power/ground mesh planning from cell rails to top mesh.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/ipl.html"><em>Place</em><strong>iPL</strong><span>Analytical global place, legalization, and detailed place for wirelength & density.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/icts.html"><em>Clock</em><strong>iCTS</strong><span>Skew / latency / load-aware clock tree synthesis.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/ito.html"><em>Opt</em><strong>iTO</strong><span>Setup/hold fix, DRV repair, buffering & gate sizing.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/irt.html"><em>Route</em><strong>iRT</strong><span>Pin access, track assignment, and rule-constrained detailed routing.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/ista.html"><em>Timing</em><strong>iSTA</strong><span>NLDM / Elmore / CCS; multicycle, OCV, and path diagnostics.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/ipa.html"><em>Power</em><strong>iPA</strong><span>Static/dynamic power estimation and IR-drop analysis.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/idrc.html"><em>Signoff</em><strong>iDRC</strong><span>Spacing, width, enclosure, and connectivity geometric checks.</span></a>
+<a class="ai-tool-chip" href="/en/tools/eda/ircx.html"><em>Extract</em><strong>iRCX</strong><span>Parasitic extraction with 3D C/R network modeling.</span></a>
+</div>
+<div class="ai-actions" style="text-align:center;margin-top:2rem;"><a class="ai-button primary" href="/en/tools/">See all 22 tools →</a></div>
+</div></section>
 <section class="ai-section tint"><div class="ai-wrap">
-<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">RESEARCH</span><h2>Research as cards</h2><p>Browse the matrix, then open a detail page or PDF.</p></div>
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">DEVELOPER JOURNEY</span>
+<h2>Three steps to let your Agent drive chip design</h2>
+<p>From picking tools to wiring your LLM—one Agent API keeps the path smooth.</p>
+</div>
+<div class="ai-showcase ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">STEP 1</span>
+<h3>Pick tools</h3>
+<p>Browse 40+ Agent-native tools—22 EDA point tools covering RTL→GDS, plus Agent infra and services. Each tool ships with clear API docs and call examples.</p>
+<div class="ai-actions"><a class="ai-button primary" href="/en/tools/">Browse tool matrix →</a></div>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">40+ Agent-native tools</span>
+<pre>EDA tools (22)    Infra (8)    Services (10+)
+─────────────────────────────────────────────
+iMap  iNO  iFP   Runtime         Planner
+iPDN  iPL  iCTS  Observer        Intent
+iTO   iRT  iSTA  Router          Verify
+iPA   iDRC iRCX  Oracle          Tech
+iFV   iEval ...  Factory  ...    Memory  ...</pre>
+</div>
+</div>
+<div class="ai-showcase reverse ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">STEP 2</span>
+<h3>Call the API</h3>
+<p>One Agent API across Python, MCP, and Tcl. Same semantics, same return shape—results are ready for Agents to consume.</p>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">Python · MCP · Tcl</span>
+<div class="ai-tabs">
+<div class="ai-tab-bar"><button class="ai-tab active">Python</button><button class="ai-tab">MCP</button><button class="ai-tab">Tcl</button></div>
+<div class="ai-tab-panels">
+<div class="ai-tab-panel active">
+<pre><span class="p">from ieda import Agent
+
+agent = Agent("aes_core")
+result = agent.call("iPL.place",
+  effort="standard")
+# → PlacementResult { hpwl: 1245678,
+#     density: 0.72, ... }</span></pre>
+</div>
+<div class="ai-tab-panel">
+<pre><span class="p">{
+  "tool": "iPL.place",
+  "params": {
+    "design": "aes_core",
+    "effort": "standard",
+    "intent": "intent_ref"
+  }
+}
+→ PlacementResult { ... }</span></pre>
+</div>
+<div class="ai-tab-panel">
+<pre><span class="p">iPL::place -design aes_core \
+  -effort standard \
+  -intent $intent_ref
+# → PlacementResult { hpwl 1245678
+#     density 0.72 ... }</span></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="ai-showcase ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">STEP 3</span>
+<h3>Integrate your Agent</h3>
+<p>Connect your LLM to the iEDA Agent API. Planner decomposes natural-language goals into tool calls; Runtime manages experiments; Observer feeds intermediate results—so your Agent can drive the flow like a seasoned engineer.</p>
+<div class="ai-actions"><a class="ai-button primary" href="/en/developers/">Read developer docs →</a><a class="ai-button" href="/en/developers/quickstart/">Quickstart</a></div>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">LLM + iEDA Agent API</span>
+<pre>User: "Place aes_core with standard constraints"
+        ↓
+   ┌─────────────────────┐
+   │  Your LLM    │
+   └────────┬────────────┘
+            ↓
+   ┌─────────────────────┐
+   │  iEDA Agent API     │
+   │  Planner  →  iPL    │
+   │  Observer →  Verify │
+   └─────────────────────┘
+            ↓
+   PlacementResult + feedback</pre>
+</div>
+</div>
+</div></section>
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">SILICON-PROVEN</span>
+<h2>Silicon-proven tape-outs</h2>
+<p>The toolchain has taped out chips across process nodes; silicon data keeps feeding engineering and datasets.</p>
+</div>
+<div class="ai-timeline ai-reveal">
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">01</div>
+<div class="ai-timeline-content">
+<h4>110nm validation chip</h4>
+<p>Full-flow bring-up; first silicon loop for the iEDA toolchain from RTL to GDS.</p>
+</div>
+</div>
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">02</div>
+<div class="ai-timeline-content">
+<h4>28nm SoC tape-out</h4>
+<p>Advanced-node validation; timing closure and power opts confirmed on silicon.</p>
+</div>
+</div>
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">03</div>
+<div class="ai-timeline-content">
+<h4>28nm accelerator chip</h4>
+<p>Domain-specific accelerator full flow; silicon data feeds tool algorithms.</p>
+</div>
+</div>
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">04</div>
+<div class="ai-timeline-content">
+<h4>110nm mixed-signal chip</h4>
+<p>Digital+analog mixed-signal flow validation, expanding toolchain coverage.</p>
+</div>
+</div>
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">05</div>
+<div class="ai-timeline-content">
+<h4>28nm research tape-out</h4>
+<p>Continuous iteration—silicon data drives tool improvements and datasets.</p>
+</div>
+</div>
+</div>
+<div class="ai-actions" style="text-align:center;margin-top:2rem;"><a class="ai-button primary" href="/en/activities/tape-out/">Tape-out series →</a></div>
+</div></section>
+<section class="ai-section tint"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">RESEARCH</span>
+<h2>Research as cards</h2>
+<p>From design representation to layout pretraining—research drives the tools.</p>
+</div>
 <div class="ai-research-grid ai-reveal">
-<a class="ai-research-card" href="/en/research/papers/items/j12.html"><div class="cover"><span class="id">J12 · TCAD</span></div><div class="body"><span class="meta"><span class="venue">Journal</span><time>2025</time></span><h3>AiEDA: Design-to-Vector</h3><p>Open library exporting design state to learnable vectors.</p><span class="go">Details →</span></div></a>
-<a class="ai-research-card" href="/en/research/papers/items/c30.html"><div class="cover"><span class="id">C30 · ASP-DAC</span></div><div class="body"><span class="meta"><span class="venue">Conference</span><time>2026</time></span><h3>iPCL layout pretraining</h3><p>Pretraining for chip layout representation and metrics.</p><span class="go">Details →</span></div></a>
-<a class="ai-research-card" href="/en/research/papers/"><div class="cover"><span class="id">MATRIX</span></div><div class="body"><span class="meta"><span class="venue">All</span></span><h3>Full paper matrix</h3><p>Filterable cards with detail pages and source links.</p><span class="go">Open →</span></div></a>
-<a class="ai-research-card" href="/en/research/awesome/AIEDA.html"><div class="cover"><span class="id">SURVEY</span></div><div class="body"><span class="meta"><span class="venue">Awesome</span></span><h3>AI for EDA resources</h3><p>Curated literature map for the field.</p><span class="go">Read →</span></div></a>
-<a class="ai-research-card" href="/en/research/bench/"><div class="cover"><span class="id">BENCH</span></div><div class="body"><span class="meta"><span class="venue">Eval</span></span><h3>Benchmarks</h3><p>Reproducible evaluation entry points.</p><span class="go">Open →</span></div></a>
-<a class="ai-research-card" href="/en/research/subjects/"><div class="cover"><span class="id">OPEN</span></div><div class="body"><span class="meta"><span class="venue">Subjects</span></span><h3>Open subjects</h3><p>Flow and PD topics to contribute to.</p><span class="go">View →</span></div></a>
-</div></div></section>
+<a class="ai-research-card" data-kind="Journal" data-year="2025" href="/en/research/papers/items/j12.html"><div class="cover"><span class="id">J12 · TCAD</span></div><div class="body"><span class="meta"><span class="venue">Journal</span><time>2025</time></span><h3>AiEDA: Design-to-Vector Library</h3><p>Open AI-assisted design library exporting design state as learnable vectors.</p><span class="go">Details →</span></div></a>
+<a class="ai-research-card" href="/en/research/papers/items/c30.html"><div class="cover"><span class="id">C30 · ASP-DAC</span></div><div class="body"><span class="meta"><span class="venue">Conference</span><time>2026</time></span><h3>iPCL: Pre-training for Chip Layout</h3><p>Layout pretraining paradigm linking representation, generation, and evaluation.</p><span class="go">Details →</span></div></a>
+<a class="ai-research-card" href="/en/research/papers/"><div class="cover"><span class="id">MATRIX</span></div><div class="body"><span class="meta"><span class="venue">All papers</span></span><h3>Full paper matrix</h3><p>48+ cards with journal/conference filters; open details or the paper.</p><span class="go">Browse full paper matrix →</span></div></a>
+</div>
+</div></section>
 <section class="ai-section"><div class="ai-wrap">
 <div class="ai-bridge ai-reveal">
-<h2>Training lives in Academy</h2>
-<p>Courses and camps are not part of this product narrative. Use the Academy entry when you need structured learning.</p>
-<div class="ai-actions"><a class="ai-button" href="/en/train/">Academy ↗</a><a class="ai-button primary" href="/en/tools/ieda-platform/">Back to product</a></div>
-</div></div></section>
+<h2>Talent training & knowledge → Academy</h2>
+<p>Courses and hands-on tutorials are no longer part of the product narrative. Enter via Academy when you need systematic learning (hosted on the same origin for now; may move later).</p>
+<div class="ai-actions"><a class="ai-button" href="/en/train/">Go to Academy ↗</a><a class="ai-button primary" href="/en/developers/">Continue to developer docs</a></div>
+</div>
+</div></section>
 <section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>Start with iEDA.ai</h2>
-<p>Clone the repo, run an iFlow sample, or bring a research problem to the community.</p>
+<h2>Ready to let your Agent drive chip design?</h2>
+<p>40+ headless EDA tools, a unified database, and a full Agent API—from RTL to GDS, your LLM can call every step.</p>
 <div class="ai-actions">
 <a class="ai-button primary" href="https://github.com/OSCC-Project/iEDA">Star on GitHub →</a>
-<a class="ai-button" href="/en/publicity/connection.html">Contact</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact & partner</a>
 </div>
 </div></div></section>
 </main>
 <footer class="ai-footer"><div class="ai-wrap">
 <div class="ai-footer-grid">
-<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>AI-native open EDA infrastructure and intelligent design stack.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/project/">Project</a><a href="/en/tools/ieda-platform/">Platform</a><a href="/en/tools/ieda-tools/">Tools</a></div><div class="ai-footer-col"><h3>AiEDA</h3><a href="/en/aieda/">Overview</a><a href="/en/aieda/model/">Models</a><a href="/en/aieda/dataset/">Datasets</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/">Hub</a><a href="/en/research/papers/">Papers</a><a href="/en/research/bench/">Benchmark</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/activities/tape-out/">Tape-outs</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
 </div>
-<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built by the iEDA.ai community</span></div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
 </div></footer>
 <script defer="" src="/assets/ai-site.js"></script>
 </body></html>

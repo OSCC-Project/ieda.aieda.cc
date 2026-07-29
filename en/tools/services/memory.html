@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Experience Memory · 经验记忆库 | iEDA.ai</title>
+<meta content="存储 Agent 运行的历史轨迹，支持按设计特征检索相似案例。经验只能产生先验/proposal——不是 oracle，不能替代确定性验证。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/en/tools/eda/"><strong>EDA tool matrix</strong><span>22 RTL→GDS point tools</span></a>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
+<a href="/en/tools/eda/imap.html"><strong>iMap</strong><span>Logic synthesis & tech mapping</span></a>
+<a href="/en/tools/eda/ifp.html"><strong>iFP</strong><span>Floorplan & IO/macros</span></a>
+<a href="/en/tools/eda/ipl.html"><strong>iPL</strong><span>Global / legalize / detailed place</span></a>
+<a href="/en/tools/eda/icts.html"><strong>iCTS</strong><span>Clock tree synthesis</span></a>
+<a href="/en/tools/eda/irt.html"><strong>iRT</strong><span>Global & detailed routing</span></a>
+<a href="/en/tools/eda/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
+<a href="/en/tools/eda/ito.html"><strong>iTO</strong><span>Timing & DRV optimization</span></a>
+<a href="/en/tools/eda/idrc.html"><strong>iDRC</strong><span>Design rule check</span></a>
+<a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
+<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/en/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>Experiment transactions, branches & decisions</span></a>
+<a href="/en/tools/infra/observer.html"><strong>Design Observer</strong><span>Design-state summarize/diff/explain</span></a>
+<a href="/en/tools/infra/router.html"><strong>Model Router</strong><span>Model registry, calibration & routing</span></a>
+<a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+<a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
+<a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop-panel">
+<a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
+<a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
+<a href="/en/developers/api/"><strong>API reference</strong><span>Python / MCP / Tcl</span></a>
+<a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
+<a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
+<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
+<a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
+<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop-panel">
+<a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
+<a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
+<a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
+<a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/tools/services/memory.html">中文</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/en/">首页</a><span>/</span><a href="/en/tools/">Toolchain</a><span>/</span><a href="/en/tools/services/">横向服务</a><span>/</span>Experience Memory</nav>
+<h1>Experience Memory · 可检索的设计经验</h1>
+<p class="ai-lead">存储 Agent 运行的历史轨迹，支持按设计特征检索相似案例。经验只能产生先验/proposal——不是 oracle，不能替代确定性验证。</p>
+<div class="ai-doc-meta">
+<span>Agent Service · D1 · Wave 1</span>
+<span class="ai-maturity-badge">开发中 · D1</span>
+<span>iEDA.ai L4</span>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>memory — retrieve — apply</span></div>
+<pre><span class="c"># store & retrieve design experience</span>
+<span class="p">$ memory.store(trajectory)</span>
+<span class="ok">[index] design features → vector space</span>
+<span class="ok">[query] similar timing closure cases (k=5)</span>
+<span class="v">→ prior only,  not deterministic answer</span></pre>
+</div>
+</div></section>
+
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<h2 id="core">核心能力</h2>
+
+<h3 id="trajectory">1. Trajectory Storage</h3>
+<p>完整记录 Agent 的运行轨迹：包括 <code>goal</code>、<code>plan</code>、每个 step 的输入/输出/耗时/结果、critic 报告、recovery 事件。轨迹以结构化 JSON 存储，关联 <code>design_hash</code> 和 <code>design_features</code>（单元数、宏数、利用率、Clock频率等）。</p>
+
+<h3 id="similarity">2. Similarity Search</h3>
+<p>按设计特征检索相似历史案例。将当前设计的 feature vector（单元数、面积、利用率、Clock域数、拥塞热点）与历史案例进行余弦相似度匹配。返回 top-k 相似案例及其完整轨迹和执行结果。</p>
+
+<h3 id="failure-base">3. Failure Case Base</h3>
+<p>失败案例库与已知修复方案。每次 Agent 执行失败/触发 recovery 后，自动归类失败模式（如 timing-violation/routing-congestion/drc-hotspot）并关联最终成功的修复步骤。检索时优先返回同类失败的成功修复方案。</p>
+
+<h3 id="applicability">4. Applicability</h3>
+<p>历史经验对当前设计的适用性评估。相似度匹配后，对候选案例评估适用性：工艺节点是否一致、设计规模是否可比、约束条件差异。输出<code>applicability_score</code>（0-1），低于阈值（如 0.6）的经验标记为<code>low_confidence</code>。</p>
+
+<h3 id="forgetting">5. Forgetting</h3>
+<p>过时/不适用经验的淘汰策略。基于时间衰减、适用性变化和冗余度执行 forgetting：超过 N 个月未被检索的经验降低权重；新工艺节点的经验积累后淘汰旧节点的 low-confidence 案例；重复/冗余轨迹进行合并去重。</p>
+
+<h2 id="invocation">Agent 调用方式</h2>
+
+<div class="ai-tabs">
+<button class="ai-tab active" data-tab="py">Python</button>
+<button class="ai-tab" data-tab="mcp">MCP</button>
+<button class="ai-tab" data-tab="tcl">Tcl</button>
+</div>
+
+<div class="ai-panel" id="panel-py">
+<pre><code>from ieda.agent import ExperienceMemory, DesignFeatures
+
+memory = ExperienceMemory()
+
+# 存储运行轨迹
+trajectory = planner.execution_trace  # from Agent Planner
+memory.store(
+    trajectory=trajectory,
+    design_features=DesignFeatures(
+        cells=1_200_000,
+        macros=48,
+        utilization=0.72,
+        clock_domains=5,
+        clock_period_ns=0.85
+    ),
+    result="success",
+    tags=["timing-closure", "post-route", "hold-fix"]
+)
+
+# 相似案例检索
+features = DesignFeatures(cells=1_350_000, macros=52, utilization=0.74)
+cases = memory.search(features, k=5, mode="similarity")
+# cases[0]: {
+#   "similarity": 0.94, "applicability": 0.88,
+#   "plan_summary": "...", "success": true, "steps": 12
+# }
+
+# 失败案例检索
+failures = memory.search_failures(
+    features=features,
+    failure_mode="timing-violation",
+    min_applicability=0.6
+)
+
+# 淘汰过时经验
+memory.forget(older_than_months=12, min_applicability=0.3)</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-mcp" hidden>
+<pre><code>// MCP 协议：Agent 查询历史经验
+{
+  "method": "tools/call",
+  "params": {
+    "name": "memory.search",
+    "arguments": {
+      "design_features": {
+        "cells": 1350000,
+        "macros": 52,
+        "utilization": 0.74,
+        "clock_period_ns": 0.85
+      },
+      "k": 5,
+      "filters": {
+        "success": true,
+        "failure_mode": null,
+        "min_applicability": 0.6
+      }
+    }
+  }
+}</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-tcl" hidden>
+<pre><code># Tcl 接口：经验记忆查询
+ieda::memory store -trajectory $trace \
+  -cells 1200000 -macros 48 -util 0.72
+
+ieda::memory search -cells 1350000 -macros 52 -util 0.74 -k 5
+# case-1: sim=0.94  app=0.88  timing-closure  success
+# case-2: sim=0.87  app=0.82  post-route      success
+# ...
+
+ieda::memory failures -mode timing-violation
+# f-case-1: sim=0.91  fix=resize+buffer  steps=8</code></pre>
+</div>
+
+<h2 id="contract">输入/输出契约</h2>
+
+<table>
+<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>输入</td><td><code>trajectory</code></td><td>Trace</td><td>Agent 完整运行轨迹</td></tr>
+<tr><td>输入</td><td><code>design_features</code></td><td>DesignFeatures</td><td>设计特征向量（规模、利用率、频率等）</td></tr>
+<tr><td>输入</td><td><code>k</code></td><td>int</td><td>返回的相似案例数量</td></tr>
+<tr><td>输入</td><td><code>filters</code></td><td>dict</td><td>过滤条件（成功/失败、failure_mode、日期范围）</td></tr>
+<tr><td>输出</td><td><code>cases</code></td><td>list[MemoryCase]</td><td>相似案例列表，含 similarity/ applicability 评分</td></tr>
+<tr><td>输出</td><td><code>recommendation</code></td><td>PriorProposal</td><td>基于经验的先验建议（仅作参考）</td></tr>
+<tr><td>输出</td><td><code>forget_report</code></td><td>dict</td><td>淘汰操作的统计摘要</td></tr>
+</tbody>
+</table>
+
+<h2 id="related">相关资源</h2>
+<div class="ai-child-grid">
+<a class="ai-child-card" href="/en/tools/services/"><strong>Design Observer</strong><span>设计Observe与特征Extract</span></a>
+<a class="ai-child-card" href="/en/tools/services/"><strong>Data Oracle</strong><span>数据查询与标注</span></a>
+<a class="ai-child-card" href="/en/tools/services/planner.html"><strong>Agent Planner</strong><span>Goal decomposition & execution monitor</span></a>
+</div>
+
+</article>
+<aside class="ai-toc ai-reveal">
+<h2>目录</h2>
+<a href="#core">核心能力</a>
+<a class="level-3" href="#trajectory">Trajectory Storage</a>
+<a class="level-3" href="#similarity">Similarity Search</a>
+<a class="level-3" href="#failure-base">Failure Case Base</a>
+<a class="level-3" href="#applicability">Applicability</a>
+<a class="level-3" href="#forgetting">Forgetting</a>
+<a href="#invocation">Agent 调用方式</a>
+<a href="#contract">输入/输出契约</a>
+<a href="#related">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>EDA tooling built for IC design Agents.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/platform/">Unified base</a><a href="/en/tools/eda/">EDA tools</a><a href="/en/tools/infra/">Agent platform</a><a href="/en/aieda/">AiEDA intelligence layer</a></div><div class="ai-footer-col"><h3>Developers</h3><a href="/en/developers/quickstart/">Quickstart</a><a href="/en/developers/api/">API reference</a><a href="/en/developers/sdk/">SDK guide</a><a href="/en/developers/contracts/">Contract spec</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/papers/">Paper matrix</a><a href="/en/research/bench/">Benchmark</a><a href="/en/research/awesome/">Survey resources</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/community/">Blog</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built together by the iEDA.ai open-source community</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

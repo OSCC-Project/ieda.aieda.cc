@@ -151,7 +151,10 @@ img { display: block; max-width: 100%; }
   font-weight: 800;
   letter-spacing: -0.04em;
 }
-.ai-brand img { width: 34px; height: 34px; object-fit: contain; }
+.ai-brand img { width: auto; height: 34px; max-width: 168px; object-fit: contain; }
+.ai-brand .ai-brand-mark--light { display: none; }
+html[data-theme="light"] .ai-brand .ai-brand-mark--dark { display: none; }
+html[data-theme="light"] .ai-brand .ai-brand-mark--light { display: block; }
 .ai-brand span { font-size: 1.18rem; }
 .ai-brand em {
   color: var(--ai-accent);
@@ -1198,8 +1201,9 @@ html[data-theme="light"] .ai-doc pre { background: #0f172a; }
 
 /* ——— Product site: brand + dropdown + research matrix ——— */
 .ai-brand img.ai-brand-mark {
-  width: 34px;
+  width: auto;
   height: 34px;
+  max-width: 168px;
   object-fit: contain;
 }
 .ai-brand .ai-brand-text {
@@ -1433,12 +1437,11 @@ html[data-theme="light"] .ai-doc pre { background: #0f172a; }
 .ai-brand .ai-brand-text {
   display: inline-flex;
   align-items: baseline;
-  margin-left: 0.55rem;
+  margin-left: 0.2rem;
   font-size: 1.28rem;
   font-weight: 800;
   letter-spacing: -0.055em;
 }
-.ai-brand img.ai-brand-mark { width: 34px; height: 34px; }
 
 .ai-drop.mega > .ai-drop-panel {
   min-width: min(640px, 86vw);

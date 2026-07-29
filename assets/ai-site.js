@@ -8,6 +8,10 @@
 
   const applyTheme = (theme) => {
     root.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.content = theme === "dark" ? "#060b10" : "#f8fafc";
+    }
     if (themeButton) {
       themeButton.textContent = theme === "dark" ? "☼" : "☾";
       themeButton.setAttribute(
@@ -41,18 +45,62 @@
     }
   });
 
-  // Desktop/mobile dropdown menus
+  // Desktop: hover opens dropdown (no click needed). Mobile/touch: tap toggles.
+  // Toggle may be <a href> — on desktop, click still navigates to the section hub.
+  const desktopHoverMq = window.matchMedia(
+    "(hover: hover) and (pointer: fine) and (min-width: 1021px)",
+  );
+  const isDesktopHover = () => desktopHoverMq.matches;
+
+  const closeDrop = (drop) => {
+    drop.classList.remove("open");
+    drop.querySelector(".ai-drop-toggle")?.setAttribute("aria-expanded", "false");
+  };
+  const openDrop = (drop) => {
+    document.querySelectorAll(".ai-drop.open").forEach((other) => {
+      if (other !== drop) closeDrop(other);
+    });
+    drop.classList.add("open");
+    drop.querySelector(".ai-drop-toggle")?.setAttribute("aria-expanded", "true");
+  };
+
   document.querySelectorAll(".ai-drop").forEach((drop) => {
     const toggle = drop.querySelector(".ai-drop-toggle");
-    if (!(toggle instanceof HTMLButtonElement)) return;
+    if (!toggle) return;
+    let closeTimer = 0;
+
+    drop.addEventListener("mouseenter", () => {
+      if (!isDesktopHover()) return;
+      window.clearTimeout(closeTimer);
+      openDrop(drop);
+    });
+    drop.addEventListener("mouseleave", () => {
+      if (!isDesktopHover()) return;
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => closeDrop(drop), 140);
+    });
+
     toggle.addEventListener("click", (event) => {
-      event.preventDefault();
+      const isLink = toggle instanceof HTMLAnchorElement;
+      const mobileMenuOpen = navLinks?.classList.contains("open");
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
+      if (isLink && isDesktopHover() && !(mobileMenuOpen || coarse)) {
+        // Desktop hover menus: allow navigation to the hub page.
+        return;
+      }
+      if (isLink && (mobileMenuOpen || coarse || !isDesktopHover())) {
+        // Touch / narrow: first tap opens submenu; second tap on open item navigates.
+        if (!drop.classList.contains("open")) {
+          event.preventDefault();
+        } else {
+          return;
+        }
+      } else {
+        event.preventDefault();
+      }
       const willOpen = !drop.classList.contains("open");
       document.querySelectorAll(".ai-drop.open").forEach((other) => {
-        if (other !== drop) {
-          other.classList.remove("open");
-          other.querySelector(".ai-drop-toggle")?.setAttribute("aria-expanded", "false");
-        }
+        if (other !== drop) closeDrop(other);
       });
       drop.classList.toggle("open", willOpen);
       toggle.setAttribute("aria-expanded", String(willOpen));

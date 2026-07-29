@@ -6,125 +6,70 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
-<link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>5.4 Decap Cell | iEDA.ai</title>
+<title>5.4 Decap Cell | iEDA 学院</title>
 <meta content="Decap [Decoupling Capacitor : 去耦电容器] 单元是一种特殊的Filler cell。当电路中大量单元同时翻转时会导致冲放电瞬间电流增大，使得电路动态供电电压下降或地线电压升高，引起动态电压降，俗称IR-drop。为了避免IR-drop对电路性能的影响，通常在电源和地线之间放置由MOS管构成的电容，这种电容被称为去耦电容或者去耦单" name="description"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<link href="/assets/academy-site.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="ac-body">
 <a class="ai-skip" href="#main">跳到正文</a>
-<nav class="ai-nav"><div class="ai-nav-inner">
-<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
-<div class="ai-nav-links">
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
-<div class="ai-drop-panel">
-<div class="ai-drop-label">Product</div>
-<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
-<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
-<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
-<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<nav class="ac-nav" aria-label="学院导航">
+<div class="ac-nav-inner">
+<a class="ac-brand" href="/train/"><span class="ac-brand-mark">iEDA</span><span class="ac-brand-sub">学院</span></a>
+<div class="ac-nav-links">
+<div class="ac-drop"><a class="ac-drop-toggle" href="/train/eda/">课程路径</a>
+<div class="ac-drop-panel">
+<a href="/train/eda/"><strong>EDA 知识</strong><span>总览</span></a>
+<a href="/train/eda/chip-circuit/"><strong>芯片与电路</strong><span>流程、文件与标准单元</span></a>
+<a href="/train/eda/algorithm-data/"><strong>算法与数据结构</strong><span>图论、DP、几何与优化</span></a>
+<a href="/train/eda/eda-model/"><strong>EDA 模型</strong><span>布局等模型专题</span></a>
 </div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
-<div class="ai-drop-panel">
-<div class="ai-drop-label">Toolchain</div>
-<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
-<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
-<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
-<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
-<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
-<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
-<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
-<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
-<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
-<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
-<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+<div class="ac-drop"><a class="ac-drop-toggle" href="/train/water_drop/">水滴计划</a>
+<div class="ac-drop-panel">
+<a href="/train/water_drop/"><strong>计划总览</strong><span>四条学习线</span></a>
+<a href="/train/water_drop/C/"><strong>C 语言线</strong><span>Vibe 编程周次</span></a>
+<a href="/train/water_drop/eda/"><strong>EDA 线</strong><span>EDA 学习周次</span></a>
+<a href="/train/water_drop/rust/"><strong>Rust 线</strong><span>选修周次</span></a>
+<a href="/train/water_drop/ai/"><strong>AI 线</strong><span>机器学习周次</span></a>
 </div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
-<div class="ai-drop-panel">
-<div class="ai-drop-label">Agent Platform</div>
-<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
-<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
-<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
-<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
-<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
-<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
-<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
-<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+<div class="ac-drop"><a class="ac-drop-toggle" href="/train/practice/">工程实践</a>
+<div class="ac-drop-panel">
+<a href="/train/practice/"><strong>全部项目</strong><span>算法 · 模型 · 系统</span></a>
+<a href="/train/practice/algorithms/a1.html"><strong>算法实践</strong><span>A1–A7</span></a>
+<a href="/train/practice/models/m1.html"><strong>模型实践</strong><span>M1–M3</span></a>
+<a href="/train/practice/systems/s1.html"><strong>系统实践</strong><span>S1–S3</span></a>
 </div></div>
-<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
-<div class="ai-drop-panel">
-<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
-<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
-<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
-<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
-<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
-</div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
-<div class="ai-drop-panel">
-<div class="ai-drop-label">Research</div>
-<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
-<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
-<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
-<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
-<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
-</div></div>
-<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
-<div class="ai-drop-panel">
-<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
-<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
-<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
-<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+<div class="ac-drop"><a class="ac-drop-toggle" href="/train/course/">课程讲义</a>
+<div class="ac-drop-panel">
+<a href="/train/course/"><strong>讲义总览</strong><span>课程入口</span></a>
+<a href="/train/course/digital_circuit/"><strong>数字电路</strong><span>综合 · 物理设计 · 时序功耗</span></a>
+<a href="/train/course/photonic_IC/"><strong>光子 IC</strong><span>器件 · 版图</span></a>
 </div></div>
 </div>
-<div class="ai-nav-actions">
-<a class="ai-language" href="/en/">EN</a>
-<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
-<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
-<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
-</div></div></nav>
-<main class="ai-main" id="main">
-<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
-<div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/train/">train</a><span>/</span><a href="/train/eda/">eda</a><span>/</span><a href="/train/eda/chip-circuit/">chip circuit</a><span>/</span><a href="/train/eda/chip-circuit/Part_5-std_cell/">Part 5 std cell</a><span>/</span><span>5 4 物理设计中的DeCap单元</span></nav>
-<span class="ai-eyebrow">学习 · DOC</span>
-<h1>5.4 Decap Cell</h1>
-<p class="ai-lead">Decap [Decoupling Capacitor : 去耦电容器] 单元是一种特殊的Filler cell。当电路中大量单元同时翻转时会导致冲放电瞬间电流增大，使得电路动态供电电压下降或地线电压升高，引起动态电压降，俗称IR-drop。为了避免IR-drop对电路性能的影响，通常在电源和地线之间放置由MOS管构成的电容，这种电容被称为去耦电容或者去耦单</p>
-<div class="ai-actions">
-<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
-<a class="ai-button" href="/tools/">工具链</a>
+<div class="ac-nav-actions">
+<a class="ac-lang" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_4_物理设计中的DeCap单元.html">EN</a>
+<a class="ac-back" href="/">iEDA.ai</a>
+<button type="button" class="ac-menu-btn" data-ac-menu aria-expanded="false" aria-label="打开菜单">☰</button>
 </div>
-<div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
 </div>
-<div class="ai-terminal ai-reveal">
-<div class="ai-terminal-bar"><i></i><i></i><i></i><span>doc — 5_4_物理设计中的DeCap单元</span></div>
-<pre><span class="c"># open iEDA stack</span>
-<span class="p">$ ieda open 5_4_物理设计中的DeCap单元</span>
-<span class="ok">[nav ] module linked         ok</span>
-<span class="ok">[docs] pages indexed         ok</span>
-<span class="ok">[ai  ] state exportable      ok</span>
-<span class="v">→ continue exploring</span></pre>
+</nav>
+<main class="ai-main" id="main"><section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/train/">学院</a><span>/</span><a href="/train/eda/">eda</a><span>/</span><a href="/train/eda/chip-circuit/">芯片与电路</a><span>/</span><a href="/train/eda/chip-circuit/Part_5-std_cell/">5 · 标准单元</a><span>/</span><span>4 物理设计中的DeCap单元</span></nav><span class="ai-eyebrow">LESSON</span><h1>5.4 Decap Cell</h1><p class="ai-lead">Decap [Decoupling Capacitor : 去耦电容器] 单元是一种特殊的Filler cell。当电路中大量单元同时翻转时会导致冲放电瞬间电流增大，使得电路动态供电电压下降或地线电压升高，引起动态电压降，俗称IR-drop。为了避免IR-drop对电路性能的影响，通常在电源和地线之间放置由MOS管构成的电容，这种电容被称为去耦电容或者去耦单</p><div class="ai-actions"><a class="ai-button primary" href="#doc-body">阅读正文 →</a></div></div></section><section id="doc-body"><div class="ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree"><h2>本章目录</h2><div class="group">同级章节</div><a class="" href="/train/eda/chip-circuit/Part_1-chip_basic/">1 · 芯片基础</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/">2 · 设计文件</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/">3 · 设计流程</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/">4 · 关键概念</a><a class="active" href="/train/eda/chip-circuit/Part_5-std_cell/">5 · 标准单元</a><div class="group">本章课时</div><a href="/train/eda/chip-circuit/Part_5-std_cell/">本章概览</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_10_物理设计中的备用单元 .html">5.10 Spare Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_1_物理设计中的标准单元.html">5.1 标准单元</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_2_物理设计中的标准单元库.html">5.2 标准单元库</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_3_物理设计中的井栓单元.html">5.3 Well Tap Cell</a><a class="active" href="/train/eda/chip-circuit/Part_5-std_cell/5_4_物理设计中的DeCap单元.html">5.4 Decap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_5_物理设计中的边界单元.html">5.5 Endcap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_6_多比特触发器与单比特触发器的比较.html">5.6 多比特触发器与单比特触发器</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_7_VLSI中的集成时钟门控.html">5.7 集成时钟门控</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_8_物理设计中的连接单元.html">5.8 连接单元</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_9_Flip-flop和Latch：内部结构和功能.html">5.9 Flip-flop和Latch</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc"><p>Decap [Decoupling Capacitor : 去耦电容器] 单元是一种特殊的Filler cell。当电路中大量单元同时翻转时会导致冲放电瞬间电流增大，使得电路动态供电电压下降或地线电压升高，引起动态电压降，俗称IR-drop。为了避免IR-drop对电路性能的影响，通常在电源和地线之间放置由MOS管构成的电容，这种电容被称为去耦电容或者去耦单元，它的作用是<strong>在瞬态电流增大，电压下降时向电路补充电流以保持电源和地线之间的电压稳定，防止电源线的电压降和地线电压的升高</strong>。</p><h2 id="decap单元的原理图和布局" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#decap单元的原理图和布局">#</a> Decap单元的原理图和布局：</h2><p>可以使用各种方法将MOS晶体管制成电容器，但最常用的结构如图1所示。</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/train_eda_5/decap.png" width="500"/><h4>图1 MOS电容和Decap单元原理图</h4></div><p>图1（a）显示了MOS晶体管内部的各种电容，如果将源、漏和体端子连接在一起，则所有这些电容将配置为并联电容，如图1（b）所示，并形成单个等效电容，如图1（c）所示。图1（d）显示了使用pMOS和nMOS晶体管的Decap电容器原理图。从这个原理图中，我们可以说由nMOS和pMOS引起的电容将并联并相加形成一个大电容器。图2显示了最简单的Decap单元的布局。</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/train_eda_5/decapLayout.png" width="500"/><h4>图2 Decap电容器布局</h4></div><p>pMOS晶体管的源和漏被短接在一起并连接到VDD，门连接到VSS。同样，nMOS晶体管的源和漏连接到VSS，门连接到VDD。</p><h2 id="decap单元的使用" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#decap单元的使用">#</a> Decap单元的使用：</h2><p>在CMOS逻辑操作中有一个输入转换区域，在这个区域内，nMOS和pMOS同时导通，如图3（a）所示。瞬间会流过大的短路电流Isc。如果大量这样的单元放置在一起并一起切换，则需要大量电流，如图3（b）所示。这种大电流需求可能会降低VDD或增加地面电压，这称为电压下降或地面反弹，如图3（c）所示。</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/train_eda_5/decapNeed.png" width="500"/><h4>图3 Decap单元的使用</h4></div><p>电压下降或地面反弹可能会导致连接的标准单元的延迟发生变化。因为延迟与供应电压成正比。延迟的变化可能会进一步影响设计的时序，如果供应电压下降很大，则标准单元的功能可能会受到影响。因此，为了支持电源传递，我们添加了Decap单元。Decap单元作为电荷储备池，支持电源传递网络并使其更加健壮，如图3（d）所示。</p><h2 id="decap单元的放置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#decap单元的放置">#</a> Decap单元的放置：</h2><p>Decap单元通常放置在电源规划之后、标准单元放置之前，即在预放置阶段。在此阶段，在整个设计中均匀地放置这些单元。如果需要，Decap单元也可以放置在后路阶段中。</p><p>Decap单元唯一的问题是会出现泄漏，并增加设计的泄漏功率，因此必须谨慎使用。</p><h2 id="谢谢" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#谢谢">#</a> 谢谢</h2><p>原文链接：<a href="https://teamvlsi.com/2020/08/decap-cell-in-physical-design.html" rel="noopener noreferrer" target="_blank">https://teamvlsi.com/2020/08/decap-cell-in-physical-design.html<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a><br/><a href="https://blog.csdn.net/Tao_ZT/article/details/102456733" rel="noopener noreferrer" target="_blank">https://blog.csdn.net/Tao_ZT/article/details/102456733<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></p></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-2" href="#decap单元的原理图和布局">Decap单元的原理图和布局：</a><a class="level-2" href="#decap单元的使用">Decap单元的使用：</a><a class="level-2" href="#decap单元的放置">Decap单元的放置：</a><a class="level-2" href="#谢谢">谢谢</a></aside></div><div class="ac-pager"><a href="/train/eda/chip-circuit/Part_5-std_cell/5_3_物理设计中的井栓单元.html"><span>上一篇</span><strong>5.3 Well Tap Cell</strong></a><a class="next" href="/train/eda/chip-circuit/Part_5-std_cell/5_5_物理设计中的边界单元.html"><span>下一篇</span><strong>5.5 Endcap Cell</strong></a></div></div></div></section></main>
+<footer class="ac-footer">
+<div class="ac-footer-inner">
+<div>
+<a class="ac-brand" href="/train/"><span class="ac-brand-mark">iEDA</span><span class="ac-brand-sub">学院</span></a>
+<p>开源 EDA 学习与实践。内容托管于本仓库 <code>/train/</code>。</p>
 </div>
-</div></section>
-<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
-<section class="ai-section" id="doc-body"><div class="ai-wrap">
-<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>9</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
-</div></section>
-<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><div class="group">EDA课程</div><a href="/train/course/">概览</a><a class="" href="/train/course/digital_circuit/logic_synthesis.html">逻辑综合</a><a class="" href="/train/course/digital_circuit/physical_design.html">物理设计</a><a class="" href="/train/course/digital_circuit/timing_power.html">时序功耗</a><a class="" href="/train/course/photonic_IC/device.html">硅光器件设计</a><a class="" href="/train/course/photonic_IC/layout.html">版图设计和验证</a><div class="group">EDA知识</div><a href="/train/eda/">概览</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_1_vector.html">向量</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_2_matrix.html">矩阵</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_3_heap.html">6.3 堆</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_4_AVL-tree.html">AVL树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_5_binary-search-tree.html">6.5 二叉查找树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_6_KD-tree.html">6.6 KD树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_7_partition_tree.html">划分树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_8_segement_tree.html">基本概念</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/test.html">Data Structure Test</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/多边形三角剖分 (Triangulation).html">多边形三角剖分 (Triangulation)</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/扫描线 (sweep line)算法.html">7.1.3 扫描线下</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/扫描线.html">扫描线</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/几何规划.html">几何规划</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/区间DP.html">7.2.4 区间DP</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/整数规划.html">7.2.2 整数规划</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/树形DP.html">7.2.3 树形DP</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/状态压缩DP.html">7.2.5 状态压缩DP</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/背包DP.html">7.2.1  背包问题</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/FFT.html">FFT快速傅里叶</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/康托展开.html">康托展开</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/张量.html">张量</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/拉格朗日插值.html">拉格朗日插值</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数值优化SIMD.html">数值优化SIMD</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（1）排列组合基础.html">数列（1）排列组合基础</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（2）卡特兰数.html">数列（2）卡特兰数</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（3）第一类斯特林数.html">数列（3）第一类斯特林数</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（4）第二类斯特林数.html">数列（4）第二类斯特林数</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/求凸包.html">凸包</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/牛顿迭代法.html">牛顿迭代法</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/特征多项式.html">7.3.13 特征多项式</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/高斯消元.html">高斯消元</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_10_Floyd算法求多源最短路.html">Floyd算法求多源最短路</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html">7.4.11 强连通分量和Kosaraju算法</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_12_最小费用流.html">7.4.12 最小费用流</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_1_图基础.html">7.4.1 图论基础</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_2_搜索回溯.html">7.4.2 搜索回溯</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_3_DFS算法与BFS算法.html">DFS算法</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_4_上下界网络流.html">7.4.4 上下界网络</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_5_二分图最大权匹配.html">7.4.5 二分图最大权匹配</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html">二分图的最大匹配</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_7_双向搜索.html">7.4.7 双向搜索</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html">哈密顿回路和哈密顿路径</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_9_图染色与匈牙利算法.html">图染色与匈牙利算法</a><a class="" href="/train/eda/chip-circuit/Part_1-chip_basic/1_1_chip_types.html">1.1 芯片类型</a><a class="" href="/train/eda/chip-circuit/Part_1-chip_basic/1_2_VLSI_flow.html">1.2 VLSI 设计流程</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_1_summary.html">2.1 VLSI 设计常用文件格式</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_2_SDC.html">2.2 SDC文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_3_LEF.html">2.3 LEF文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_4_DEF.html">2.4 DEF文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_5_LIB.html">2.5 LIB文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_5_copt.html">2.5 物理设计中的CCO文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_6_Input_files.html">2.6 各阶段输入文件</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_1_logic_synthesis.html">3.1 逻辑综合阶段</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_2_floorplan_pdn.html">3.2 布图规划与电源规划</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_3_palcement.html">3.3 布局阶段</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_4_clock_tree.html">3.5 时钟树综合</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_5_routing.html">3.5 布线阶段</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_1_闩锁效应.html">1 预备知识：三极管</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_2_IR降压分析.html">4.2 IR压降分析</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_3_天线效应.html">4.3 天线效应</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_4_VLSI设计中的电迁移效应.html">4.4 电迁移效应</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_5_VLSI中的信号完整性和串扰效应.html">4.5 信号完整性与串扰效应</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_6_交叉干扰噪声和交叉干扰延迟.html">4.6 Crosstalk</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_7_物理设计中的OCV.html">4.7 理解和应对OCV</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_8_在VLSI中的OCV、AOCV和POCV：一项比较分析.html">4.8 OCV、AOCV和POCV对比</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_10_物理设计中的备用单元 .html">5.10 Spare Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_1_物理设计中的标准单元.html">5.1 标准单元</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_2_物理设计中的标准单元库.html">5.2 标准单元库</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_3_物理设计中的井栓单元.html">5.3 Well Tap Cell</a><a class="active" href="/train/eda/chip-circuit/Part_5-std_cell/5_4_物理设计中的DeCap单元.html">5.4 Decap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_5_物理设计中的边界单元.html">5.5 Endcap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_6_多比特触发器与单比特触发器的比较.html">5.6 多比特触发器与单比特触发器</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_7_VLSI中的集成时钟门控.html">5.7 集成时钟门控</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_8_物理设计中的连接单元.html">5.8 连接单元</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_9_Flip-flop和Latch：内部结构和功能.html">5.9 Flip-flop和Latch</a><a class="" href="/train/eda/eda-model/8_3_palcement.html">8.3 布局问题与建模</a><div class="group">其他学习</div><a href="/train/others/">概览</a><div class="group">3 预期学习成果</div><a href="/train/practice/">概览</a><a class="" href="/train/practice/algorithms/a1.html">A1-布局合法化算法实现</a><a class="" href="/train/practice/algorithms/a2.html">A2-功能向量时序电路故障模拟</a><a class="" href="/train/practice/algorithms/a3.html">A3-增量式时序优化算法</a><a class="" href="/train/practice/algorithms/a4.html">A4-FPGA工艺映射算法及优化</a><a class="" href="/train/practice/algorithms/a5.html">A5-GPU加速布局优化算法</a><a class="" href="/train/practice/algorithms/a6.html">A6-GPU加速方程求解</a><a class="" href="/train/practice/algorithms/a7.html">A7-VLSI 电路单元的自动布局</a><a class="" href="/train/practice/models/m1.html">M1-布局线长预测时延</a><a class="" href="/train/practice/models/m2.html">M2-时序矫正</a><a class="" href="/train/practice/models/m3.html">M3-3D电容提取</a><a class="" href="/train/practice/systems/s1.html">S1-数据流处理与分析</a><a class="" href="/train/practice/systems/s2.html">S2-标准格式文件压缩</a><a class="" href="/train/practice/systems/s3.html">S3-内存数据拷贝与恢复</a><div class="group">水滴计划</div><a href="/train/water_drop/">概览</a><a class="" href="/train/water_drop/C/w1_C.html">Vibe编程学习-Week1</a><a class="" href="/train/water_drop/C/w2_C.html">Vibe编程学习-Week2</a><a class="" href="/train/water_drop/C/w3_C.html">Vibe编程学习-Week3</a><a class="" href="/train/water_drop/ai/w11_ML.html">AI学习-Week1</a><a class="" href="/train/water_drop/ai/w12_ML.html">AI学习-Week2</a><a class="" href="/train/water_drop/ai/w13_ML.html">AI学习-Week3</a><a class="" href="/train/water_drop/application.html">水滴计划报名</a><a class="" href="/train/water_drop/eda/w4_EDA.html">EDA学习-Week1</a><a class="" href="/train/water_drop/eda/w5_EDA.html">EDA学习-Week2</a><a class="" href="/train/water_drop/eda/w6_EDA.html">EDA学习-Week3</a><a class="" href="/train/water_drop/rust/w10_RUST.html">Rust学习-Week3(选)</a><a class="" href="/train/water_drop/rust/w8_RUST.html">Rust学习-Week1(选)</a><a class="" href="/train/water_drop/rust/w9_RUST.html">Rust学习-Week2(选)</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><p>Decap [Decoupling Capacitor : 去耦电容器] 单元是一种特殊的Filler cell。当电路中大量单元同时翻转时会导致冲放电瞬间电流增大，使得电路动态供电电压下降或地线电压升高，引起动态电压降，俗称IR-drop。为了避免IR-drop对电路性能的影响，通常在电源和地线之间放置由MOS管构成的电容，这种电容被称为去耦电容或者去耦单元，它的作用是<strong>在瞬态电流增大，电压下降时向电路补充电流以保持电源和地线之间的电压稳定，防止电源线的电压降和地线电压的升高</strong>。</p><h2 id="decap单元的原理图和布局" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#decap单元的原理图和布局">#</a> Decap单元的原理图和布局：</h2><p>可以使用各种方法将MOS晶体管制成电容器，但最常用的结构如图1所示。</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/train_eda_5/decap.png" width="500"/><h4>图1 MOS电容和Decap单元原理图</h4></div><p>图1（a）显示了MOS晶体管内部的各种电容，如果将源、漏和体端子连接在一起，则所有这些电容将配置为并联电容，如图1（b）所示，并形成单个等效电容，如图1（c）所示。图1（d）显示了使用pMOS和nMOS晶体管的Decap电容器原理图。从这个原理图中，我们可以说由nMOS和pMOS引起的电容将并联并相加形成一个大电容器。图2显示了最简单的Decap单元的布局。</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/train_eda_5/decapLayout.png" width="500"/><h4>图2 Decap电容器布局</h4></div><p>pMOS晶体管的源和漏被短接在一起并连接到VDD，门连接到VSS。同样，nMOS晶体管的源和漏连接到VSS，门连接到VDD。</p><h2 id="decap单元的使用" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#decap单元的使用">#</a> Decap单元的使用：</h2><p>在CMOS逻辑操作中有一个输入转换区域，在这个区域内，nMOS和pMOS同时导通，如图3（a）所示。瞬间会流过大的短路电流Isc。如果大量这样的单元放置在一起并一起切换，则需要大量电流，如图3（b）所示。这种大电流需求可能会降低VDD或增加地面电压，这称为电压下降或地面反弹，如图3（c）所示。</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/train_eda_5/decapNeed.png" width="500"/><h4>图3 Decap单元的使用</h4></div><p>电压下降或地面反弹可能会导致连接的标准单元的延迟发生变化。因为延迟与供应电压成正比。延迟的变化可能会进一步影响设计的时序，如果供应电压下降很大，则标准单元的功能可能会受到影响。因此，为了支持电源传递，我们添加了Decap单元。Decap单元作为电荷储备池，支持电源传递网络并使其更加健壮，如图3（d）所示。</p><h2 id="decap单元的放置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#decap单元的放置">#</a> Decap单元的放置：</h2><p>Decap单元通常放置在电源规划之后、标准单元放置之前，即在预放置阶段。在此阶段，在整个设计中均匀地放置这些单元。如果需要，Decap单元也可以放置在后路阶段中。</p><p>Decap单元唯一的问题是会出现泄漏，并增加设计的泄漏功率，因此必须谨慎使用。</p><h2 id="谢谢" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#谢谢">#</a> 谢谢</h2><p>原文链接：<a href="https://teamvlsi.com/2020/08/decap-cell-in-physical-design.html" rel="noopener noreferrer" target="_blank">https://teamvlsi.com/2020/08/decap-cell-in-physical-design.html<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a><br/><a href="https://blog.csdn.net/Tao_ZT/article/details/102456733" rel="noopener noreferrer" target="_blank">https://blog.csdn.net/Tao_ZT/article/details/102456733<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></p><div class="ai-actions" style="margin-top:1.5rem"><a class="ai-button" href="./5_3_物理设计中的井栓单元.html">← 5.3 Well Tap Cell</a><a class="ai-button primary" href="./5_5_物理设计中的边界单元.html">5.5 Endcap Cell →</a></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-2" href="#decap单元的原理图和布局">Decap单元的原理图和布局：</a><a class="level-2" href="#decap单元的使用">Decap单元的使用：</a><a class="level-2" href="#decap单元的放置">Decap单元的放置：</a><a class="level-2" href="#谢谢">谢谢</a></aside></div></div></div></section>
-<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>邻近页面</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./5_10_物理设计中的备用单元 .html"><span class="ai-pill">页面</span><h3>5.10 Spare Cell</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./5_1_物理设计中的标准单元.html"><span class="ai-pill">页面</span><h3>5.1 标准单元</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./5_2_物理设计中的标准单元库.html"><span class="ai-pill">页面</span><h3>5.2 标准单元库</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./5_3_物理设计中的井栓单元.html"><span class="ai-pill">页面</span><h3>5.3 Well Tap Cell</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./5_5_物理设计中的边界单元.html"><span class="ai-pill">页面</span><h3>5.5 Endcap Cell</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./5_6_多比特触发器与单比特触发器的比较.html"><span class="ai-pill">页面</span><h3>5.6 多比特触发器与单比特触发器</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./5_7_VLSI中的集成时钟门控.html"><span class="ai-pill">页面</span><h3>5.7 集成时钟门控</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./5_8_物理设计中的连接单元.html"><span class="ai-pill">页面</span><h3>5.8 连接单元</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a></div></div></section>
-<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>用开放中间状态继续构建</h2>
-<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
-<div class="ai-actions">
-<a class="ai-button primary" href="/aieda/">AiEDA →</a>
-<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+<div class="ac-footer-links">
+<a href="/train/eda/">EDA 知识</a>
+<a href="/train/water_drop/">水滴计划</a>
+<a href="/train/practice/">工程实践</a>
+<a href="/">产品站</a>
 </div>
-</div></div></section>
-</main>
-<footer class="ai-footer"><div class="ai-wrap">
-<div class="ai-footer-grid">
-<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
 </div>
-<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
-</div></footer>
-<script defer="" src="/assets/ai-site.js"></script>
+</footer>
+<script defer src="/assets/academy-site.js"></script>
+<script defer src="/assets/ai-site.js"></script>
+<script defer src="/assets/academy-site.js"></script>
 </body>
 </html>

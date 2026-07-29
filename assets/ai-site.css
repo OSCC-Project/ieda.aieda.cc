@@ -200,6 +200,14 @@ html[data-theme="light"] .ai-brand .ai-brand-mark--light { display: block; }
   transition: 180ms ease;
 }
 .ai-language { padding-inline: 0.72rem; }
+.ai-icon-button.ai-github {
+  color: var(--ai-muted);
+}
+.ai-icon-button .ai-github-mark {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
 .ai-icon-button:hover, .ai-language:hover {
   border-color: var(--ai-line-strong);
   color: var(--ai-text);
@@ -1235,7 +1243,11 @@ html[data-theme="light"] .ai-doc pre { background: #0f172a; }
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
   transition: 180ms ease;
+}
+a.ai-drop-toggle {
+  color: var(--ai-muted);
 }
 .ai-drop-toggle::after {
   content: "";
@@ -1254,9 +1266,10 @@ html[data-theme="light"] .ai-doc pre { background: #0f172a; }
 }
 .ai-drop-panel {
   position: absolute;
-  top: calc(100% + 0.45rem);
+  /* Overlap the toggle so the cursor never leaves .ai-drop while moving into the panel */
+  top: calc(100% - 0.15rem);
   left: 50%;
-  z-index: 80;
+  z-index: 120;
   display: none;
   min-width: 280px;
   padding: 0.55rem;
@@ -1266,6 +1279,16 @@ html[data-theme="light"] .ai-doc pre { background: #0f172a; }
   box-shadow: var(--ai-shadow);
   backdrop-filter: blur(18px);
   transform: translateX(-50%);
+  pointer-events: auto;
+}
+/* Invisible hover bridge above the panel (covers any remaining gap under the nav item) */
+.ai-drop-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 0.75rem;
 }
 .ai-drop.wide > .ai-drop-panel { min-width: 420px; }
 .ai-drop.open > .ai-drop-panel,
@@ -1273,6 +1296,13 @@ html[data-theme="light"] .ai-doc pre { background: #0f172a; }
 .ai-drop:focus-within > .ai-drop-panel {
   display: grid;
   gap: 0.2rem;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 1021px) {
+  .ai-drop:hover > .ai-drop-panel,
+  .ai-drop:focus-within > .ai-drop-panel,
+  .ai-drop.open > .ai-drop-panel {
+    display: grid;
+  }
 }
 .ai-drop-panel a {
   display: grid;
@@ -1692,6 +1722,9 @@ html[data-theme="light"] .ai-doc pre { background: #0f172a; }
   .ai-nav-links.open .ai-drop { grid-column: 1 / -1; }
   .ai-nav-links.open .ai-drop-panel { margin-bottom: 0.4rem; }
 }
-@media (hover: hover) and (min-width: 1021px) {
-  .ai-drop.mega:hover > .ai-drop-panel { display: grid; }
+@media (hover: hover) and (pointer: fine) and (min-width: 1021px) {
+  .ai-drop:hover > .ai-drop-panel,
+  .ai-drop.mega:hover > .ai-drop-panel {
+    display: grid;
+  }
 }

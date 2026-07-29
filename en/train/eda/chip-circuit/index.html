@@ -6,120 +6,70 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#060b10" name="theme-color"/>
 <link href="/res/images/logo/ieda.png" rel="icon"/>
-<link href="/assets/ai-site.css" rel="stylesheet"/>
-<title>Chip Circuit | iEDA.ai</title>
+<title>Chip Circuitopen documentation | iEDA Academy</title>
 <meta content="Chip Circuit — learning path connecting EDA fundamentals to open practice." name="description"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<link href="/assets/academy-site.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="ac-body">
 <a class="ai-skip" href="#main">Skip to main content</a>
-<nav class="ai-nav"><div class="ai-nav-inner">
-<a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
-<div class="ai-nav-links">
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
-<div class="ai-drop-panel">
-<div class="ai-drop-label">Product</div>
-<a href="/en/project/"><strong>Overview</strong><span>iEDA.ai mission &amp; roadmap</span></a>
-<a href="/en/project/intro/"><strong>Introduction</strong><span>Infrastructure &amp; design ideas</span></a>
-<a href="/en/project/team/"><strong>Team</strong><span>Contributors &amp; network</span></a>
-<a href="/en/tools/ieda-platform/"><strong>Platform</strong><span>iDB / GUI / flow</span></a>
+<nav class="ac-nav" aria-label="Academy navigation">
+<div class="ac-nav-inner">
+<a class="ac-brand" href="/en/train/"><span class="ac-brand-mark">iEDA</span><span class="ac-brand-sub">Academy</span></a>
+<div class="ac-nav-links">
+<div class="ac-drop"><a class="ac-drop-toggle" href="/en/train/eda/">Learning paths</a>
+<div class="ac-drop-panel">
+<a href="/en/train/eda/"><strong>EDA knowledge</strong><span>Overview</span></a>
+<a href="/en/train/eda/chip-circuit/"><strong>Chip &amp; circuits</strong><span>Flow, files, standard cells</span></a>
+<a href="/en/train/eda/algorithm-data/"><strong>Algorithms &amp; data structures</strong><span>Graphs, DP, geometry</span></a>
+<a href="/en/train/eda/eda-model/"><strong>EDA models</strong><span>Placement topics</span></a>
 </div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
-<div class="ai-drop-panel">
-<div class="ai-drop-label">Toolchain</div>
-<a href="/en/tools/"><strong>Toolchain map</strong><span>RTL → GDS capabilities</span></a>
-<a href="/en/tools/ieda-platform/"><strong>iEDA Platform</strong><span>Unified DB &amp; viewer</span></a>
-<a href="/en/tools/ieda-tools/"><strong>Point tools</strong><span>iMap · iPL · iRT · iSTA …</span></a>
-<a href="/en/tools/ieda-tools/imap.html"><strong>iMap</strong><span>Logic synthesis &amp; mapping</span></a>
-<a href="/en/tools/ieda-tools/ipl.html"><strong>iPL</strong><span>Placement stack</span></a>
-<a href="/en/tools/ieda-tools/irt.html"><strong>iRT</strong><span>Global &amp; detailed routing</span></a>
-<a href="/en/tools/ieda-tools/ista.html"><strong>iSTA</strong><span>Static timing analysis</span></a>
-<a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end runs</span></a>
+<div class="ac-drop"><a class="ac-drop-toggle" href="/en/train/water_drop/">Water Drop</a>
+<div class="ac-drop-panel">
+<a href="/en/train/water_drop/"><strong>Overview</strong><span>Four tracks</span></a>
+<a href="/en/train/water_drop/C/"><strong>C track</strong><span>Vibe programming weeks</span></a>
+<a href="/en/train/water_drop/eda/"><strong>EDA track</strong><span>EDA learning weeks</span></a>
+<a href="/en/train/water_drop/rust/"><strong>Rust track</strong><span>Optional weeks</span></a>
+<a href="/en/train/water_drop/ai/"><strong>AI track</strong><span>ML weeks</span></a>
 </div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">AiEDA</button>
-<div class="ai-drop-panel">
-<div class="ai-drop-label">Intelligence</div>
-<a href="/en/aieda/"><strong>AiEDA</strong><span>State → vectors / models / data</span></a>
-<a href="/en/aieda/library/"><strong>Library</strong><span>Design-to-Vector API</span></a>
-<a href="/en/aieda/model/"><strong>Models</strong><span>In-flow predictors</span></a>
-<a href="/en/aieda/dataset/"><strong>Datasets</strong><span>Chip / problem / tool data</span></a>
-<a href="/en/aieda/ipcl/"><strong>iPCL</strong><span>Layout foundation model</span></a>
+<div class="ac-drop"><a class="ac-drop-toggle" href="/en/train/practice/">Practice</a>
+<div class="ac-drop-panel">
+<a href="/en/train/practice/"><strong>All projects</strong><span>Algorithms · models · systems</span></a>
+<a href="/en/train/practice/algorithms/a1.html"><strong>Algorithms</strong><span>A1–A7</span></a>
+<a href="/en/train/practice/models/m1.html"><strong>Models</strong><span>M1–M3</span></a>
+<a href="/en/train/practice/systems/s1.html"><strong>Systems</strong><span>S1–S3</span></a>
 </div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
-<div class="ai-drop-panel">
-<div class="ai-drop-label">Research</div>
-<a href="/en/research/"><strong>Research hub</strong><span>Card matrix</span></a>
-<a href="/en/research/papers/"><strong>Paper matrix</strong><span>Journal &amp; conference cards</span></a>
-<a href="/en/research/awesome/"><strong>Surveys</strong><span>AIEDA / EDA / PDA</span></a>
-<a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible eval</span></a>
-<a href="/en/research/subjects/"><strong>Subjects</strong><span>Open topics</span></a>
-<a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
+<div class="ac-drop"><a class="ac-drop-toggle" href="/en/train/course/">Courses</a>
+<div class="ac-drop-panel">
+<a href="/en/train/course/"><strong>Overview</strong><span>Course hub</span></a>
+<a href="/en/train/course/digital_circuit/"><strong>Digital circuits</strong><span>Synthesis · PD · timing</span></a>
+<a href="/en/train/course/photonic_IC/"><strong>Photonic IC</strong><span>Devices · layout</span></a>
 </div></div>
-<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
-<div class="ai-drop-panel">
-<a href="/en/activities/tape-out/"><strong>Tape-outs</strong><span>Silicon loop</span></a>
-<a href="/en/activities/"><strong>Activities</strong><span>Events &amp; contests</span></a>
-<a href="/en/publicity/"><strong>News</strong><span>Releases</span></a>
-<a href="/en/publicity/connection.html"><strong>Contact</strong><span>Collaborate</span></a>
-</div></div>
-<a class="ai-nav-ext" href="/en/train/" title="Academy (separate learning site entry)">Academy</a>
 </div>
-<div class="ai-nav-actions">
-<a class="ai-language" href="/train/eda/chip-circuit/index.html">中文</a>
-<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project">GH</a>
-<button aria-label="Switch theme" class="ai-icon-button" data-theme-toggle="">☼</button>
-<button aria-expanded="false" aria-label="Open menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
-</div></div></nav>
-<main class="ai-main" id="main">
-<section class="ai-hero"><div class="ai-wrap ai-hero-grid">
-<div class="ai-reveal">
-<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/train/">train</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><span>chip circuit</span></nav>
-<span class="ai-eyebrow">LEARN</span>
-<h1>Chip Circuit<br/><span class="ai-gradient">open documentation</span></h1>
-<p class="ai-lead">Chip Circuit — learning path connecting EDA fundamentals to open practice.</p>
-<div class="ai-actions">
-<a class="ai-button primary" href="./Part_1-chip_basic/">Enter section →</a>
-<a class="ai-button" href="/en/">Home</a>
+<div class="ac-nav-actions">
+<a class="ac-lang" href="/train/eda/chip-circuit/">中文</a>
+<a class="ac-back" href="/en/">iEDA.ai</a>
+<button type="button" class="ac-menu-btn" data-ac-menu aria-expanded="false" aria-label="Open menu">☰</button>
 </div>
-<div class="ai-inline-facts"><span>5 pages</span><span>Open docs</span><span>AI-ready</span><span>Bilingual</span></div>
 </div>
-<div class="ai-terminal ai-reveal">
-<div class="ai-terminal-bar"><i></i><i></i><i></i><span>ieda — chip-circuit</span></div>
-<pre><span class="c"># open iEDA stack</span>
-<span class="p">$ ieda open chip-circuit</span>
-<span class="ok">[nav ] module linked         ok</span>
-<span class="ok">[docs] pages indexed         ok</span>
-<span class="ok">[ai  ] state exportable      ok</span>
-<span class="v">→ continue exploring</span></pre>
+</nav>
+<main class="ai-main" id="main"><section class="ai-hero"><div class="ai-wrap"><nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/train/">Academy</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/chip-circuit/">芯片与电路</a><span>/</span><span>芯片与电路</span></nav><span class="ai-eyebrow">CATALOG</span><h1>Chip Circuitopen documentation</h1><p class="ai-lead">Chip Circuit — learning path connecting EDA fundamentals to open practice.</p></div></section><section class="ai-section"><div class="ai-wrap"><h2 style="font-family:var(--ac-font-display);letter-spacing:-0.02em;margin:0 0 1rem">In this section</h2><div class="ac-catalog-grid"><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_1-chip_basic/"><em>01</em><h3>芯片设计基础open documentation</h3><p>Chip design fundamentals — learning path connecting EDA fundamentals to open practice.</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_2-chip_files/"><em>02</em><h3>标准格式文件open documentation</h3><p>Standard format file — learning path connecting EDA fundamentals to open practice.</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_3-chip_flow/"><em>03</em><h3>芯片设计环节open documentation</h3><p>Chip design link — learning path connecting EDA fundamentals to open practice.</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/"><em>04</em><h3>芯片设计概念open documentation</h3><p>Chip design concepts — learning path connecting EDA fundamentals to open practice.</p></a><a class="ac-catalog-card" href="/en/train/eda/chip-circuit/Part_5-std_cell/"><em>05</em><h3>标准单元open documentation</h3><p>Standard unit — learning path connecting EDA fundamentals to open practice.</p></a></div></div></section></main>
+<footer class="ac-footer">
+<div class="ac-footer-inner">
+<div>
+<a class="ac-brand" href="/en/train/"><span class="ac-brand-mark">iEDA</span><span class="ac-brand-sub">Academy</span></a>
+<p>Open-source EDA learning &amp; practice. Content under <code>/train/</code>.</p>
 </div>
-</div></section>
-<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
-<section class="ai-section"><div class="ai-wrap">
-<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>5</strong><span>Pages here</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>Open flow</span></div><div class="ai-metric"><strong>AI</strong><span>Exportable state</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
-<div class="ai-section-heading ai-reveal" style="margin-top:5rem">
-<span class="ai-eyebrow">Section map</span>
-<h2>Pick a path into this module</h2>
-<p>Each card opens a maintained page in the open documentation set.</p>
+<div class="ac-footer-links">
+<a href="/en/train/eda/">EDA knowledge</a>
+<a href="/en/train/water_drop/">Water Drop</a>
+<a href="/en/train/practice/">Practice</a>
+<a href="/en/">iEDA.ai</a>
 </div>
-<div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./Part_1-chip_basic/"><span class="ai-pill">FOLDER</span><h3>芯片设计基础</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal" href="./Part_2-chip_files/"><span class="ai-pill">FOLDER</span><h3>标准格式文件</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal" href="./Part_3-chip_flow/"><span class="ai-pill">FOLDER</span><h3>芯片设计环节</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal" href="./Part_4-chip_concepts/"><span class="ai-pill">FOLDER</span><h3>芯片设计概念</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal wide accent" href="./Part_5-std_cell/"><span class="ai-pill">FOLDER</span><h3>标准单元</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a></div>
-</div></section>
-<section class="ai-section tint"><div class="ai-wrap">
-<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">RTL → GDSII</span><h2>One database across the entire flow</h2></div>
-<div class="ai-flow ai-reveal"><div class="ai-flow-step"><small>01</small><h3>iMap</h3><p>Logic synthesis</p></div><div class="ai-flow-step"><small>02</small><h3>iFP</h3><p>Floorplanning</p></div><div class="ai-flow-step"><small>03</small><h3>iPDN</h3><p>Power delivery</p></div><div class="ai-flow-step"><small>04</small><h3>iPL</h3><p>Placement</p></div><div class="ai-flow-step"><small>05</small><h3>iCTS</h3><p>Clock tree</p></div><div class="ai-flow-step"><small>06</small><h3>iTO</h3><p>Optimization</p></div><div class="ai-flow-step"><small>07</small><h3>iRT</h3><p>Routing</p></div><div class="ai-flow-step"><small>08</small><h3>iDRC</h3><p>Rule checks</p></div></div></div></section>
-<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">INDEX</span><h2>Learning tracks</h2><p>Grouped by track — open a week card to continue.</p></div><div class="ai-track-board"><div class="ai-track ai-reveal"><div class="ai-track-head"><h3>Chip design basics</h3><div><a href="/en/train/eda/chip-circuit/Part_1-chip_basic/">Open</a><span style="margin-left:.5rem">2 pages</span></div></div><div class="ai-track-weeks"><a class="ai-week" href="/en/train/eda/chip-circuit/Part_1-chip_basic/1_1_chip_types.html"><em>01</em><div><strong>1.1 Chip Types</strong><small>1_1_chip_types.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_1-chip_basic/1_2_VLSI_flow.html"><em>02</em><div><strong>1.2 VLSI design flow</strong><small>1_2_VLSI_flow.html</small></div></a></div></div><div class="ai-track ai-reveal"><div class="ai-track-head"><h3>Standard format file</h3><div><a href="/en/train/eda/chip-circuit/Part_2-chip_files/">Open</a><span style="margin-left:.5rem">7 pages</span></div></div><div class="ai-track-weeks"><a class="ai-week" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_1_summary.html"><em>01</em><div><strong>2.1 Common file formats for VLSI design</strong><small>2_1_summary.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_2_SDC.html"><em>02</em><div><strong>2.2 SDC file</strong><small>2_2_SDC.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_3_LEF.html"><em>03</em><div><strong>2.3 LEF file</strong><small>2_3_LEF.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_4_DEF.html"><em>04</em><div><strong>2.4 DEF file</strong><small>2_4_DEF.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_5_LIB.html"><em>05</em><div><strong>2.5 LIB file</strong><small>2_5_LIB.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_5_copt.html"><em>06</em><div><strong>2.5 CCO files in physical design</strong><small>2_5_copt.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_6_Input_files.html"><em>07</em><div><strong>2.6 Input files at each stage</strong><small>2_6_Input_files.html</small></div></a></div></div><div class="ai-track ai-reveal"><div class="ai-track-head"><h3>Chip design link</h3><div><a href="/en/train/eda/chip-circuit/Part_3-chip_flow/">Open</a><span style="margin-left:.5rem">5 pages</span></div></div><div class="ai-track-weeks"><a class="ai-week" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_1_logic_synthesis.html"><em>01</em><div><strong>3.1 Logic synthesis stage</strong><small>3_1_logic_synthesis.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_2_floorplan_pdn.html"><em>02</em><div><strong>3.2 Layout planning and power planning</strong><small>3_2_floorplan_pdn.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_3_palcement.html"><em>03</em><div><strong>3.3 Layout stage</strong><small>3_3_palcement.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_4_clock_tree.html"><em>04</em><div><strong>3.5 Clock tree synthesis</strong><small>3_4_clock_tree.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_5_routing.html"><em>05</em><div><strong>3.5 Routing Phase</strong><small>3_5_routing.html</small></div></a></div></div><div class="ai-track ai-reveal"><div class="ai-track-head"><h3>Chip design concept</h3><div><a href="/en/train/eda/chip-circuit/Part_4-chip_concepts/">Open</a><span style="margin-left:.5rem">8 pages</span></div></div><div class="ai-track-weeks"><a class="ai-week" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_1_闩锁效应.html"><em>01</em><div><strong>1 Preliminary knowledge: Transistor</strong><small>4_1_闩锁效应.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_2_IR降压分析.html"><em>02</em><div><strong>4.2 IR voltage drop analysis</strong><small>4_2_IR降压分析.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_3_天线效应.html"><em>03</em><div><strong>4.3 Antenna Effect</strong><small>4_3_天线效应.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_4_VLSI设计中的电迁移效应.html"><em>04</em><div><strong>4.4 Electromigration effect</strong><small>4_4_VLSI设计中的电迁移效应.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_5_VLSI中的信号完整性和串扰效应.html"><em>05</em><div><strong>4.5 Signal integrity and crosstalk effects</strong><small>4_5_VLSI中的信号完整性和串扰效应.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_6_交叉干扰噪声和交叉干扰延迟.html"><em>06</em><div><strong>4.6 Crosstalk</strong><small>4_6_交叉干扰噪声和交叉干扰延迟.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_7_物理设计中的OCV.html"><em>07</em><div><strong>4.7 Understanding and responding to OCV</strong><small>4_7_物理设计中的OCV.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_8_在VLSI中的OCV、AOCV和POCV：一项比较分析.html"><em>08</em><div><strong>4.8 Comparison of OCV, AOCV and POCV</strong><small>4_8_在VLSI中的OCV、AOCV和POCV：一项比较分析.html</small></div></a></div></div><div class="ai-track ai-reveal"><div class="ai-track-head"><h3>Standard unit</h3><div><a href="/en/train/eda/chip-circuit/Part_5-std_cell/">Open</a><span style="margin-left:.5rem">10 pages</span></div></div><div class="ai-track-weeks"><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_10_物理设计中的备用单元 .html"><em>01</em><div><strong>5.10 Spare Cell</strong><small>5_10_物理设计中的备用单元 .html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_1_物理设计中的标准单元.html"><em>02</em><div><strong>5.1 Standard Unit</strong><small>5_1_物理设计中的标准单元.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_2_物理设计中的标准单元库.html"><em>03</em><div><strong>5.2 Standard cell library</strong><small>5_2_物理设计中的标准单元库.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_3_物理设计中的井栓单元.html"><em>04</em><div><strong>5.3 Well Tap Cell</strong><small>5_3_物理设计中的井栓单元.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_4_物理设计中的DeCap单元.html"><em>05</em><div><strong>5.4 Decap Cell</strong><small>5_4_物理设计中的DeCap单元.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_5_物理设计中的边界单元.html"><em>06</em><div><strong>5.5 Endcap Cell</strong><small>5_5_物理设计中的边界单元.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_6_多比特触发器与单比特触发器的比较.html"><em>07</em><div><strong>5.6 Multi-bit flip-flop and single-bit flip-flop</strong><small>5_6_多比特触发器与单比特触发器的比较.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_7_VLSI中的集成时钟门控.html"><em>08</em><div><strong>5.7 Integrated clock gating</strong><small>5_7_VLSI中的集成时钟门控.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_8_物理设计中的连接单元.html"><em>09</em><div><strong>5.8 Connection unit</strong><small>5_8_物理设计中的连接单元.html</small></div></a><a class="ai-week" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_9_Flip-flop和Latch：内部结构和功能.html"><em>10</em><div><strong>5.9 Flip-flop and Latch</strong><small>5_9_Flip-flop和Latch：内部结构和功能.html</small></div></a></div></div></div></div></section><section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
-<h2>Keep exploring the open stack</h2>
-<p>Jump to tools, learning, or AiEDA from here.</p>
-<div class="ai-actions">
-<a class="ai-button primary" href="/en/tools/">Toolchain →</a>
-<a class="ai-button" href="/en/publicity/connection.html">Contact</a>
 </div>
-</div></div></section>
-</main>
-<footer class="ai-footer"><div class="ai-wrap">
-<div class="ai-footer-grid">
-<div class="ai-footer-brand"><a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a><p>AI-native open EDA infrastructure and intelligent design stack.</p></div><div class="ai-footer-col"><h3>Product</h3><a href="/en/project/">Project</a><a href="/en/tools/ieda-platform/">Platform</a><a href="/en/tools/ieda-tools/">Tools</a></div><div class="ai-footer-col"><h3>AiEDA</h3><a href="/en/aieda/">Overview</a><a href="/en/aieda/model/">Models</a><a href="/en/aieda/dataset/">Datasets</a></div><div class="ai-footer-col"><h3>Research</h3><a href="/en/research/">Hub</a><a href="/en/research/papers/">Papers</a><a href="/en/research/bench/">Benchmark</a></div><div class="ai-footer-col"><h3>More</h3><a href="/en/activities/tape-out/">Tape-outs</a><a href="/en/publicity/connection.html">Contact</a><a href="/en/train/">Academy ↗</a></div>
-</div>
-<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>Built by the iEDA.ai open-source community</span></div>
-</div></footer>
-<script defer="" src="/assets/ai-site.js"></script>
+</footer>
+<script defer src="/assets/academy-site.js"></script>
+<script defer src="/assets/ai-site.js"></script>
+<script defer src="/assets/academy-site.js"></script>
 </body>
 </html>

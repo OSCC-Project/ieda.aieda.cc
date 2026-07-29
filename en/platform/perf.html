@@ -15,7 +15,7 @@
 <nav class="ai-nav"><div class="ai-nav-inner">
 <a class="ai-brand" href="/en/"><img alt="iEDA.ai" class="ai-brand-mark ai-brand-mark--dark" src="/res/images/logo/ieda_logo_d.png"/><img alt="" aria-hidden="true" class="ai-brand-mark ai-brand-mark--light" src="/res/images/logo/ieda_logo_b.png"/><span class="ai-brand-text"><span class="dot">.ai</span></span></a>
 <div class="ai-nav-links">
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Product</button>
+<div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/platform/">Product</a>
 <div class="ai-drop-panel">
 <div class="ai-drop-label">Product</div>
 <a href="/en/platform/"><strong>Platform</strong><span>iDB · Interface · Evaluation · Perf</span></a>
@@ -23,7 +23,7 @@
 <a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
 <a href="/en/tools/services/"><strong>Agent services</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
 </div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Toolchain</button>
+<div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/eda/">Toolchain</a>
 <div class="ai-drop-panel">
 <div class="ai-drop-label">Toolchain</div>
 <a href="/en/tools/eda/"><strong>All point tools</strong><span>22 tools · full RTL→GDS coverage</span></a>
@@ -38,7 +38,7 @@
 <a href="/en/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>Power & IR-drop analysis</span></a>
 <a href="/en/tools/auto-scripts/"><strong>iFlow</strong><span>Scripted end-to-end flow</span></a>
 </div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent platform</button>
+<div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/tools/infra/">Agent platform</a>
 <div class="ai-drop-panel">
 <div class="ai-drop-label">Agent Platform</div>
 <a href="/en/tools/infra/"><strong>Agent infrastructure</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
@@ -50,7 +50,7 @@
 <a href="/en/tools/services/verify.html"><strong>Verification Hub</strong><span>Verification orchestration & certificates</span></a>
 <a href="/en/aieda/"><strong>AiEDA intelligence layer</strong><span>Library · Model · Dataset · iPCL</span></a>
 </div></div>
-<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Developers</button>
+<div class="ai-drop"><a class="ai-drop-toggle" href="/en/developers/">Developers</a>
 <div class="ai-drop-panel">
 <a href="/en/developers/"><strong>Developers overview</strong><span>SDK · API · integration guides</span></a>
 <a href="/en/developers/quickstart/"><strong>Quickstart</strong><span>5-minute quickstart</span></a>
@@ -58,26 +58,29 @@
 <a href="/en/developers/sdk/"><strong>SDK guide</strong><span>Install, configure & best practices</span></a>
 <a href="/en/developers/contracts/"><strong>Contract spec</strong><span>Typed API contracts</span></a>
 </div></div>
-<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Research</button>
+<div class="ai-drop mega"><a class="ai-drop-toggle" href="/en/research/">Research</a>
 <div class="ai-drop-panel">
 <div class="ai-drop-label">Research</div>
+<a href="/en/research/"><strong>Research hub</strong><span>Papers · Benchmark · subjects</span></a>
 <a href="/en/research/papers/"><strong>Paper matrix</strong><span>48+ journal & conference cards</span></a>
 <a href="/en/research/bench/"><strong>Benchmark</strong><span>Reproducible evals & leaderboards</span></a>
 <a href="/en/research/awesome/"><strong>Survey resources</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
 <a href="/en/research/subjects/"><strong>Open subjects</strong><span>Flow / PD research directions</span></a>
 <a href="/en/research/achieves/"><strong>Achievements</strong><span>Patents · software · awards</span></a>
 </div></div>
-<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">Community</button>
+<div class="ai-drop"><a class="ai-drop-toggle" href="/en/community/">Community</a>
 <div class="ai-drop-panel">
 <a href="/en/community/"><strong>Blog</strong><span>Tech posts & releases</span></a>
 <a href="/en/activities/"><strong>Activities</strong><span>Conferences · contests · meetups</span></a>
 <a href="/en/publicity/"><strong>News</strong><span>Releases & updates</span></a>
 <a href="/en/publicity/connection.html"><strong>Contact & partner</strong><span>Join the community</span></a>
 </div></div>
+<a class="ai-nav-ext" href="http://aieda.cc" target="_blank" rel="noopener" title="AiEDA research group">AiEDA</a>
+<a class="ai-nav-ext" href="/en/train/" title="Academy (separate learning site entry)">Academy</a>
 </div>
 <div class="ai-nav-actions">
 <a class="ai-language" href="/platform/perf.html">中文</a>
-<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<a aria-label="GitHub" class="ai-icon-button ai-github" href="https://github.com/OSCC-Project/iEDA" title="GitHub"><svg class="ai-github-mark" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
 <button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
 <button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
 </div></div></nav>
@@ -108,6 +111,7 @@
 <span class="v">  └ result_serialize:   17ms</span></pre>
 </div>
 </div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
 <section class="ai-doc-layout"><div class="ai-wrap">
 <aside class="ai-toc">
 <h4>目录</h4>

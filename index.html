@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iEDA.ai — 为 IC 设计 Agent 而生的 EDA 工具平台</title>
+<meta content="iEDA.ai：40+ 款 headless EDA 工具，统一数据库，完整 Agent API——让你的大模型直接驱动芯片设计。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<span class="ai-eyebrow">AGENT-NATIVE EDA PLATFORM</span>
+<h1>为 IC 设计 Agent 而生的<br/><span class="ai-gradient">EDA 工具平台</span></h1>
+<p class="ai-lead">40+ 款 headless EDA 工具，统一数据库，完整 Agent API——让你的大模型直接驱动芯片设计。从 RTL 到 GDS，每一步都可以被 Agent 调用、观察与决策。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/developers/quickstart/">开始使用 →</a>
+<a class="ai-button" href="/tools/">查看工具矩阵</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub ↗</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent.call</span></div>
+<pre><span class="c"># Agent 直接调用 EDA 工具</span>
+<span class="p">$ agent.call("iPL.place", {</span>
+<span class="p">    design: "aes_core",</span>
+<span class="p">    effort: "standard",</span>
+<span class="p">    intent: intent_ref</span>
+<span class="p">  })</span>
+<span class="v">→ PlacementResult { hpwl: 1245678, density: 0.72, ... }</span></pre>
+</div>
+</div></section>
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-stat-row ai-reveal">
+<div class="ai-stat"><strong>40+</strong><span>Agent 原生工具</span></div>
+<div class="ai-stat"><strong>1</strong><span>统一数据库 iDB</span></div>
+<div class="ai-stat"><strong>5</strong><span>真实流片验证</span></div>
+<div class="ai-stat"><strong>48+</strong><span>论文成果</span></div>
+<div class="ai-stat"><strong>400K+</strong><span>代码规模</span></div>
+<div class="ai-stat"><strong>GPL-3.0</strong><span>开源许可</span></div>
+</div>
+</div></section>
+<section class="ai-section tint"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">ARCHITECTURE</span>
+<h2>四层产品架构，Agent-Native by Design</h2>
+<p>从统一数据底座到 Agent 横向服务，每一层都为「被大模型调用」而设计。</p>
+</div>
+<div class="ai-showcase ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">L1 · 统一底座</span>
+<h3>iDB · Platform · Interface · Evaluation</h3>
+<p>以 iDB 统一数据库为中枢，所有工具共享同一份设计状态。标准化 Interface 将每款工具的能力暴露为 api 一等公民，配套 evaluation 框架度量工具与 Agent 的表现。</p>
+<p>对工具开发者：一套接口即可接入生态。对 Agent 开发者：所有工具共享同一语义空间。</p>
+<div class="ai-actions"><a class="ai-button primary" href="/platform/">平台文档 →</a><a class="ai-button" href="/tools/">工具总览</a></div>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">iDB · Platform · Interface · Evaluation</span>
+<pre>┌──────────────────────────────────────┐
+│              Interface               │
+│   (Python / MCP / Tcl 标准接口)      │
+├──────────────────────────────────────┤
+│                iDB                   │
+│   统一设计数据库 · 共享内存状态       │
+├──────────────────────────────────────┤
+│   Platform   ·   Evaluation          │
+│   流程编排       质量度量             │
+└──────────────────────────────────────┘
+    共享设计状态，API 一等公民</pre>
+</div>
+</div>
+<div class="ai-showcase reverse ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">L2 · Agent 原生 EDA 工具</span>
+<h3>22 款 RTL→GDS 全流程工具</h3>
+<p>综合、布图、电源、布局、时钟、优化、布线、时序、功耗、DRC、参数提取——每一款工具都是 headless 设计，提供统一 Agent API。可以被独立调用，也可由 iFlow 编排成端到端流。</p>
+<p>每个工具都可被 Agent 直接调用，返回结构化结果。</p>
+<div class="ai-actions"><a class="ai-button primary" href="/tools/">工具矩阵 →</a><a class="ai-button" href="/tools/eda/">EDA 工具目录</a></div>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">22 headless tools</span>
+<pre>RTL → iMap → iNO → iFP → iPDN
+         → iPL → iCTS → iTO → iRT
+         → iSTA → iPA → iDRC → iRCX
+              ↓
+         GDSII + reports
+   每个工具都可被 Agent 直接调用</pre>
+</div>
+</div>
+<div class="ai-showcase ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">L3 · Agent 基础设施</span>
+<h3>Runtime · Observer · Router · Oracle · Factory</h3>
+<p>Agent 运行时环境提供实验管理与状态观察；Observer 监控工具执行与中间状态变化；Router 根据任务特征调度最优模型；Oracle 提供 ground-truth 参考信号；Factory 批量生产训练样本。</p>
+<p>让 Agent 的实验可管理、状态可观察、模型智能路由。</p>
+<div class="ai-actions"><a class="ai-button primary" href="/tools/infra/">基础设施 →</a><a class="ai-button" href="/developers/">开发文档</a></div>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">Runtime · Observer · Router · Oracle · Factory</span>
+<pre>┌──────────────────────────────────────┐
+│  Runtime        Observer             │
+│  实验管理        状态观察             │
+├──────────────────────────────────────┤
+│  Router         Oracle               │
+│  模型路由        参考信号             │
+├──────────────────────────────────────┤
+│  Factory                             │
+│  样本生产                             │
+└──────────────────────────────────────┘
+  实验管理、状态观察、模型路由</pre>
+</div>
+</div>
+<div class="ai-showcase reverse ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">L4 · Agent 横向服务</span>
+<h3>Planner · Intent · Verify · Tech · Memory · Bridge</h3>
+<p>Planner 将自然语言设计意图分解为工具调用序列；Intent 捕捉与形式化设计约束；Verify 自动检查中间结果是否满足约束；Tech 注入工艺知识；Memory 跨会话保持设计上下文；Bridge 连接外部模型与知识库。</p>
+<p>计划、意图、验证、知识——让 Agent 真正理解芯片设计。</p>
+<div class="ai-actions"><a class="ai-button primary" href="/tools/services/">横向服务 →</a><a class="ai-button" href="/aieda/">AiEDA 智能层</a></div>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">Planner · Intent · Verify · Tech · Memory · Bridge</span>
+<pre>┌──────────────────────────────────────┐
+│  Planner    Intent      Verify       │
+│  任务分解    意图捕捉    自动验证      │
+├──────────────────────────────────────┤
+│  Tech       Memory      Bridge       │
+│  工艺知识    上下文记忆   模型连接     │
+└──────────────────────────────────────┘
+  计划、意图、验证、知识</pre>
+</div>
+</div>
+</div></section>
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">TOOL MATRIX</span>
+<h2>12 款核心 EDA 工具</h2>
+<p>覆盖从前端综合到后端签核的完整流程，每款工具均可被 Agent 直接调用。</p>
+</div>
+<div class="ai-tool-mosaic ai-reveal">
+<a class="ai-tool-chip" href="/tools/eda/imap.html"><em>综合</em><strong>iMap</strong><span>布尔优化与单元库映射，支持学习驱动的算子选择。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/ino.html"><em>网表</em><strong>iNO</strong><span>综合后扇出修复与缓冲，为物理实现准备干净网表。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/ifp.html"><em>布图</em><strong>iFP</strong><span>Die/Core、IO、宏单元与标准单元行生成。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/ipdn.html"><em>电源</em><strong>iPDN</strong><span>电源地网格规划，连接标准单元轨到顶层 mesh。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/ipl.html"><em>布局</em><strong>iPL</strong><span>解析全局布局、合法化与详细布局，优化线长与密度。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/icts.html"><em>时钟</em><strong>iCTS</strong><span>Skew / latency / load 感知的时钟树综合。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/ito.html"><em>优化</em><strong>iTO</strong><span>建立/保持修复、DRV 修复、缓冲与门尺寸调整。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/irt.html"><em>布线</em><strong>iRT</strong><span>引脚访问、轨道分配与规则约束下的详细布线。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/ista.html"><em>时序</em><strong>iSTA</strong><span>NLDM / Elmore / CCS；多周期、OCV 与路径诊断。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/ipa.html"><em>功耗</em><strong>iPA</strong><span>静态/动态功耗估计与 IR-drop 分析。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/idrc.html"><em>签核</em><strong>iDRC</strong><span>间距、宽度、包围与连通性等几何规则检查。</span></a>
+<a class="ai-tool-chip" href="/tools/eda/ircx.html"><em>提取</em><strong>iRCX</strong><span>寄生参数提取，3D 电容与电阻网络建模。</span></a>
+</div>
+<div class="ai-actions" style="text-align:center;margin-top:2rem;"><a class="ai-button primary" href="/tools/">查看全部 22 款工具 →</a></div>
+</div></section>
+<section class="ai-section tint"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">DEVELOPER JOURNEY</span>
+<h2>三步让你的 Agent 驱动芯片设计</h2>
+<p>从选择工具到集成大模型，统一的 Agent API 让整个过程顺畅无阻。</p>
+</div>
+<div class="ai-showcase ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">STEP 1</span>
+<h3>选择工具</h3>
+<p>浏览 40+ 款 Agent 原生工具矩阵——22 款 EDA 点工具覆盖 RTL 到 GDS 全流程，加上 Agent 基础设施与横向服务。每款工具都有清晰的 API 文档与调用示例。</p>
+<div class="ai-actions"><a class="ai-button primary" href="/tools/">浏览工具矩阵 →</a></div>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">40+ Agent-native tools</span>
+<pre>EDA 工具 (22)    基础设施 (8)    横向服务 (10+)
+─────────────────────────────────────────────
+iMap  iNO  iFP   Runtime         Planner
+iPDN  iPL  iCTS  Observer        Intent
+iTO   iRT  iSTA  Router          Verify
+iPA   iDRC iRCX  Oracle          Tech
+iFV   iEval ...  Factory  ...    Memory  ...</pre>
+</div>
+</div>
+<div class="ai-showcase reverse ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">STEP 2</span>
+<h3>调用 API</h3>
+<p>统一的 Agent API 支持 Python、MCP 与 Tcl 三语言。同一语义空间，同一返回格式——无论你用哪种方式调用，结果都可被 Agent 直接消费。</p>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">Python · MCP · Tcl</span>
+<div class="ai-tabs">
+<div class="ai-tab-bar"><button class="ai-tab active">Python</button><button class="ai-tab">MCP</button><button class="ai-tab">Tcl</button></div>
+<div class="ai-tab-panels">
+<div class="ai-tab-panel active">
+<pre><span class="p">from ieda import Agent
+
+agent = Agent("aes_core")
+result = agent.call("iPL.place",
+  effort="standard")
+# → PlacementResult { hpwl: 1245678,
+#     density: 0.72, ... }</span></pre>
+</div>
+<div class="ai-tab-panel">
+<pre><span class="p">{
+  "tool": "iPL.place",
+  "params": {
+    "design": "aes_core",
+    "effort": "standard",
+    "intent": "intent_ref"
+  }
+}
+→ PlacementResult { ... }</span></pre>
+</div>
+<div class="ai-tab-panel">
+<pre><span class="p">iPL::place -design aes_core \
+  -effort standard \
+  -intent $intent_ref
+# → PlacementResult { hpwl 1245678
+#     density 0.72 ... }</span></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="ai-showcase ai-reveal">
+<div class="ai-showcase-copy">
+<span class="ai-eyebrow">STEP 3</span>
+<h3>集成 Agent</h3>
+<p>将你的大模型接入 iEDA Agent API。Planner 把自然语言指令分解为工具调用序列，Runtime 管理实验与状态，Observer 提供中间结果反馈——你的 Agent 就能像资深工程师一样驱动芯片设计流程。</p>
+<div class="ai-actions"><a class="ai-button primary" href="/developers/">阅读开发文档 →</a><a class="ai-button" href="/developers/quickstart/">快速开始</a></div>
+</div>
+<div class="ai-showcase-visual">
+<span class="tag">LLM + iEDA Agent API</span>
+<pre>用户: "用标准约束跑 aes_core 布局"
+        ↓
+   ┌─────────────────────┐
+   │  你的大模型 (LLM)    │
+   └────────┬────────────┘
+            ↓
+   ┌─────────────────────┐
+   │  iEDA Agent API     │
+   │  Planner  →  iPL    │
+   │  Observer →  Verify │
+   └─────────────────────┘
+            ↓
+   PlacementResult + 反馈</pre>
+</div>
+</div>
+</div></section>
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">SILICON-PROVEN</span>
+<h2>真实流片验证</h2>
+<p>工具链已支撑多工艺节点、多颗芯片流片，硅数据持续回流到工程与数据集。</p>
+</div>
+<div class="ai-timeline ai-reveal">
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">01</div>
+<div class="ai-timeline-content">
+<h4>110nm 验证芯片</h4>
+<p>全流程打通，iEDA 工具链首次硅验证闭环，覆盖 RTL 到 GDS 全步骤。</p>
+</div>
+</div>
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">02</div>
+<div class="ai-timeline-content">
+<h4>28nm SoC 流片</h4>
+<p>先进工艺节点验证，时序收敛与功耗优化在真实硅片上获得确认。</p>
+</div>
+</div>
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">03</div>
+<div class="ai-timeline-content">
+<h4>28nm 加速器芯片</h4>
+<p>面向领域专用加速器的全流程实现，硅数据反馈优化工具算法。</p>
+</div>
+</div>
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">04</div>
+<div class="ai-timeline-content">
+<h4>110nm 混合信号芯片</h4>
+<p>数字与模拟混合设计流程验证，扩展工具链应用边界。</p>
+</div>
+</div>
+<div class="ai-timeline-row">
+<div class="ai-timeline-marker">05</div>
+<div class="ai-timeline-content">
+<h4>28nm 科研项目流片</h4>
+<p>持续迭代，硅数据回流驱动工具改进与数据集构建。</p>
+</div>
+</div>
+</div>
+<div class="ai-actions" style="text-align:center;margin-top:2rem;"><a class="ai-button primary" href="/activities/tape-out/">流片系列 →</a></div>
+</div></section>
+<section class="ai-section tint"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">RESEARCH</span>
+<h2>研究以卡片呈现</h2>
+<p>从设计表征到版图预训练，研究驱动工具演进。</p>
+</div>
+<div class="ai-research-grid ai-reveal">
+<a class="ai-research-card" data-kind="Journal" data-year="2025" href="/research/papers/items/j12.html"><div class="cover"><span class="id">J12 · TCAD</span></div><div class="body"><span class="meta"><span class="venue">Journal</span><time>2025</time></span><h3>AiEDA: Design-to-Vector Library</h3><p>开源 AI 辅助设计库，把设计状态导出为可学习向量。</p><span class="go">详情 →</span></div></a>
+<a class="ai-research-card" href="/research/papers/items/c30.html"><div class="cover"><span class="id">C30 · ASP-DAC</span></div><div class="body"><span class="meta"><span class="venue">Conference</span><time>2026</time></span><h3>iPCL: Pre-training for Chip Layout</h3><p>面向版图的预训练范式，连接表征、生成与评估。</p><span class="go">详情 →</span></div></a>
+<a class="ai-research-card" href="/research/papers/"><div class="cover"><span class="id">MATRIX</span></div><div class="body"><span class="meta"><span class="venue">All papers</span></span><h3>完整论文矩阵</h3><p>48+ 张卡片，支持按期刊/会议筛选，每张可进详情或原文。</p><span class="go">查看完整论文矩阵 →</span></div></a>
+</div>
+</div></section>
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-bridge ai-reveal">
+<h2>人才培训与知识传播 → 学院</h2>
+<p>课程、水滴计划与实践教程不再作为本站产品叙事的一部分。需要系统学习时，从学院入口进入（当前仍托管在同源路径，后续可独立域名）。</p>
+<div class="ai-actions"><a class="ai-button" href="/train/">前往学院 ↗</a><a class="ai-button primary" href="/developers/">继续浏览开发者文档</a></div>
+</div>
+</div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>准备好让你的 Agent 驱动芯片设计了？</h2>
+<p>40+ 款 headless EDA 工具，统一数据库，完整 Agent API——从 RTL 到 GDS，你的大模型可以直接调用每一步。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="https://github.com/OSCC-Project/iEDA">Star on GitHub →</a>
+<a class="ai-button" href="/publicity/connection.html">联系合作</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

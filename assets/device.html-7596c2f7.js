@@ -1,0 +1,1 @@
+import{_ as e}from"./plugin-vue_export-helper-c27b6911.js";import{o as t,c,d as o}from"./app-6c96145a.js";const _={},s=o("p",null,"TBD",-1),n=[s];function r(a,l){return t(),c("div",null,n)}const f=e(_,[["render",r],["__file","device.html.vue"]]);export{f as default};

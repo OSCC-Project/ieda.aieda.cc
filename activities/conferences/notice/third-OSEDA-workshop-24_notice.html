@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>2024年第三届OSEDA研讨会征稿通知 | iEDA.ai</title>
+<meta content="我们相信在未来，每一位芯片的设计者都可以通过开源设计工具（EDA）设计、验证、生产使用开源指令集（RISC-V）的芯片，就像使用开源GNU工具链编译 C 语言的代码一样方便快捷。为了实现这个共同的愿景，来自RISC-V开源社区和EDA研究领域的活跃贡献者发起成立了OSEDA社区，致力于研发开源EDA技术和推广开源EDA等开源芯片开发工具在RISC-V社区的使" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到正文</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/activities/">activities</a><span>/</span><a href="/activities/conferences/">conferences</a><span>/</span><a href="/activities/conferences/notice/">notice</a><span>/</span><span>third OSEDA workshop 24 notice</span></nav>
+<span class="ai-eyebrow">活动 · DOC</span>
+<h1>2024年第三届OSEDA研讨会征稿通知</h1>
+<p class="ai-lead">我们相信在未来，每一位芯片的设计者都可以通过开源设计工具（EDA）设计、验证、生产使用开源指令集（RISC-V）的芯片，就像使用开源GNU工具链编译 C 语言的代码一样方便快捷。为了实现这个共同的愿景，来自RISC-V开源社区和EDA研究领域的活跃贡献者发起成立了OSEDA社区，致力于研发开源EDA技术和推广开源EDA等开源芯片开发工具在RISC-V社区的使</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/tools/">工具链</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>doc — third-OSEDA-workshop-24_noti</span></div>
+<pre><span class="c"># open iEDA stack</span>
+<span class="p">$ ieda open third-OSEDA-workshop-24_notice</span>
+<span class="ok">[nav ] module linked         ok</span>
+<span class="ok">[docs] pages indexed         ok</span>
+<span class="ok">[ai  ] state exportable      ok</span>
+<span class="v">→ continue exploring</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>1</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
+</div></section>
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><div class="group">会议议程</div><a href="/activities/conferences/agenda/">概览</a><a class="" href="/activities/conferences/agenda/CCF-DAC-23-EDA-session.html">2023年CCF-DAC数字EDA算法和模型论坛</a><a class="" href="/activities/conferences/agenda/CCF-chip-24-EDA-session.html">2024年第二届CCF 芯片大会</a><a class="" href="/activities/conferences/agenda/ORSC-MA-24-EDA-session.html">2024年第一届数学与智能分会</a><a class="" href="/activities/conferences/agenda/first-GBA-EDA-workshop-23.html">2023年第一届大湾区EDA论坛</a><a class="" href="/activities/conferences/agenda/second-OSEDA-workshop-23.html">2023年第二届OSEDA研讨会议程</a><div class="group">会议通知</div><a href="/activities/conferences/notice/">概览</a><a class="" href="/activities/conferences/notice/second-OSEDA-workshop-23_notice.html">2023年第二届OSEDA研讨会征稿通知</a><a class="active" href="/activities/conferences/notice/third-OSEDA-workshop-24_notice.html">2024年第三届OSEDA研讨会征稿通知</a></aside><div class="ai-doc-main"><div class="ai-doc-layout no-toc"><article class="ai-doc ai-reveal"><p><strong>OSEDA研讨会及社区介绍</strong></p><p>我们相信在未来，每一位芯片的设计者都可以通过开源设计工具（EDA）设计、验证、生产使用开源指令集（RISC-V）的芯片，就像使用开源GNU工具链编译 C 语言的代码一样方便快捷。为了实现这个共同的愿景，来自RISC-V开源社区和EDA研究领域的活跃贡献者发起成立了OSEDA社区，致力于研发开源EDA技术和推广开源EDA等开源芯片开发工具在RISC-V社区的使用、推动国内外开源EDA开发者和RISC-V芯片设计者之间的交流、促进开源EDA技术社区（尤其是国内技术社区）的发展壮大。OSEDA社区的短期目标是在2025年之前吸引超过一千名、在2035年之前吸引超过一万名开发人员加入开源EDA社区，为开源项目贡献代码。</p><p>为促进国内外开源EDA开发者和使用者的交流与互动，OSEDA社区计划在2024年8月20日（周二）下午举办第三届开源EDA研讨会(The Third OSEDA Workshop)。本次研讨会将会作为第四届RISC-V中国峰会的同期活动。</p><blockquote><ul><li>社区网站： <a href="https://ieda.oscc.cc/" rel="noopener noreferrer" target="_blank">https://ieda.oscc.cc/<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></li></ul></blockquote><blockquote><ul><li>代码地址： <ul><li><a href="https://gitee.com/oscc-project" rel="noopener noreferrer" target="_blank">https://gitee.com/oscc-project<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></li><li><a href="https://github.com/cnrv/OSEDA" rel="noopener noreferrer" target="_blank">https://github.com/cnrv/OSEDA<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></li></ul></li><li>报名问卷 <ul><li><a href="https://www.wenjuan.com/s/UZBZJvFH93/" rel="noopener noreferrer" target="_blank">https://www.wenjuan.com/s/UZBZJvFH93/<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></li></ul></li></ul></blockquote><p><strong>时间及地点：</strong></p><blockquote><p>会议时间： 2024年8月20日 14:00 -- 17:00</p></blockquote><blockquote><p>会议地点：杭州</p></blockquote><p><strong>主办单位：</strong></p><blockquote><p>北京开源芯片研究院，中国科学院计算技术研究所，鹏城实验室，iEDA社区</p></blockquote><p><strong>程序委员会：</strong></p><blockquote><p>荣誉主席：周平强 上海科技大学，解壁伟 中科科学院计算所、鹏城实验室，吴伟 OSDT社区、PLCT实验室<br/> 主席：李兴权 鹏城实验室, 王昊 中国科学院计算所</p></blockquote><p><strong>征稿说明及要求：</strong></p><p>研讨会接收的演讲议题（包括但不限于）</p><ul><li>在EDA相关技术领域的最新成果及进展；</li><li>围绕EDA领域所涉及的学科理论和算法技术的发展与应用；</li><li>在开源EDA项目中的贡献，包含新特性实现、工具质量优化、社区运营等；</li><li>使用开源EDA工具进行芯片设计和流片的技术分享；</li><li>开源EDA在教学领域的实践。</li></ul><p>投稿要求：</p><ul><li>本次研讨会通过邮件投稿。投稿邮件请发送至“ieda.oscc@gmail.com”，并满足以下要求：</li><li>标题：请按照 <strong>"[OSEDA]-演讲标题-演讲者姓名"</strong> 格式</li></ul><p>正文：请包含以下内容：</p><ol><li>演讲标题</li><li>演讲人姓名及所属单位或组织（学生请填写学校）</li><li>演讲内容介绍（200～500字）</li><li>演讲者介绍（100～300字）</li></ol><p>请注意本次研讨会并非学术出版物，尚未发表的学术研究成果请谨慎投稿。</p><p><strong>重要日期：</strong></p><blockquote><p>投稿截止日期： 2024年8月8日</p></blockquote><blockquote><p>录取通知时间： 2024年8月12日</p></blockquote><blockquote><p>关于投稿等问题可以联系李兴权：fzulxq@gmail.com，王昊：wanghao@ict.ac.cn。</p></blockquote><div class="ai-actions" style="margin-top:1.5rem"><a class="ai-button" href="./second-OSEDA-workshop-23_notice.html">← 2023年第二届OSEDA研讨会征稿通知</a></div></article></div></div></div></section>
+<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>邻近页面</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./second-OSEDA-workshop-23_notice.html"><span class="ai-pill">页面</span><h3>2023年第二届OSEDA研讨会征稿通知</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a></div></div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/aieda/">AiEDA →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

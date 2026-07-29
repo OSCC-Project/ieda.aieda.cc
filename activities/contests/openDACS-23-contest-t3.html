@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>2023年openDACS开源EDA与芯片大赛-赛题三 | iEDA.ai</title>
+<meta content="承办单位： 开放原子开源基金会、央视网、江苏省工业和信息化厅、无锡市人民政府、江苏软件产业人才发展基金会、苏州工业园区、无锡高新区等" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到正文</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/activities/">activities</a><span>/</span><a href="/activities/contests/">contests</a><span>/</span><span>openDACS 23 contest t3</span></nav>
+<span class="ai-eyebrow">活动 · DOC</span>
+<h1>2023年openDACS开源EDA与芯片大赛-赛题三</h1>
+<p class="ai-lead">承办单位： 开放原子开源基金会、央视网、江苏省工业和信息化厅、无锡市人民政府、江苏软件产业人才发展基金会、苏州工业园区、无锡高新区等</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/tools/">工具链</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>doc — openDACS-23-contest-t3</span></div>
+<pre><span class="c"># open iEDA stack</span>
+<span class="p">$ ieda open openDACS-23-contest-t3</span>
+<span class="ok">[nav ] module linked         ok</span>
+<span class="ok">[docs] pages indexed         ok</span>
+<span class="ok">[ai  ] state exportable      ok</span>
+<span class="v">→ continue exploring</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>3</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
+</div></section>
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><a class="" href="/activities/contests/EDA_elite_challenge-23-t2.html">集成电路EDA精英挑战赛-赛题二</a><a class="" href="/activities/contests/openDACS-23-contest-t1.html">2023年openDACS开源EDA与芯片大赛-赛题一</a><a class="" href="/activities/contests/openDACS-23-contest-t2.html">2023年openDACS开源EDA与芯片大赛-赛题二</a><a class="active" href="/activities/contests/openDACS-23-contest-t3.html">2023年openDACS开源EDA与芯片大赛-赛题三</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h2 id="赛题3-fpga工艺映射算法及优化介绍" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#赛题3-fpga工艺映射算法及优化介绍">#</a> 赛题3：FPGA工艺映射算法及优化介绍</h2><p><strong>主办单位：</strong> 工业和信息化部、江苏省人民政府、湖南省人民政府</p><p><strong>承办单位：</strong> 开放原子开源基金会、央视网、江苏省工业和信息化厅、无锡市人民政府、江苏软件产业人才发展基金会、苏州工业园区、无锡高新区等</p><p><strong>联合承办单位：</strong> openDACS工作委员会、中国科学院计算技术研究所、中国科学院微电子研究所、北京大学、复旦大学、清华大学、北京开源芯片研究院、深圳微纳研究院、深圳华秋电子有限公司</p><p><strong>本赛项聚焦：</strong> 集成电路产业的数字设计、模拟设计、芯片制造、芯片封装、处理器设计自动化、生成式芯片设计等领域，对促进产业高质量发展具有重要意义。</p><p><strong>本赛项包含：</strong> 五个方向共计10道赛题。</p><p><strong>出题单位：</strong> 鹏城实验室，openDACS工委会SIG2</p><p><strong>赛题Chair：</strong> 罗国杰</p><h2 id="_1-赛题背景" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-赛题背景">#</a> 1. 赛题背景</h2><p>随着芯片设计日益复杂和先进技术的不断发展，如图1所示，FPGA（现场可编程门阵列）在芯片原型验证和嵌入式系统中的应用越来越广泛。FPGA工艺映射是将逻辑电路映射到可编程逻辑查找表（LUT）的必不可少的过程，对FPGA设计的性能、功耗和面积（PPA）至关重要，图2是FPGA的基本结构。</p><figure><img alt="" src="/res/images/activities/contest/openDACS-23-t3/fig1.png" tabindex="0"/><figcaption></figcaption></figure> <figure><img alt="" src="/res/images/activities/contest/openDACS-23-t3/fig2.png" tabindex="0"/><figcaption></figcaption></figure> <p>然而，随着设计规模的增加和性能要求的提高，传统的工艺映射算法面临着挑战。这些算法在应对庞大的搜索空间、时序约束的优化、资源利用率的提升以及功耗的降低方面可能存在不足。为了提高FPGA设计的性能和资源利用率，对FPGA工艺映射算法进行优化是必要的。</p><h2 id="_2-赛题描述" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-赛题描述">#</a> 2. 赛题描述</h2><h3 id="_2-1-描述" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-1-描述">#</a> 2.1 描述</h3><figure><img alt="" src="/res/images/activities/contest/openDACS-23-t3/fig3.png" tabindex="0"/><figcaption></figcaption></figure> <p>如图3所示是一个传统的FPGA工艺映射算法的概要图，其主要流程是对原始电路的每个节点进行CUT组的枚举，然后通过面积、深度等特性对每个节点的CUT组进行排序后，选择每个节点上最优的CUT，从而实现对整个电路面积的覆盖。从传统算法的流程来看，其还有很多可以进一步改进以及优化的地方。</p><figure><img alt="" src="/res/images/activities/contest/openDACS-23-t3/fig4.png" tabindex="0"/><figcaption></figcaption></figure> <p>如图4所示，本赛题聚焦于基于智能CUT选择的工艺映射算法设计。该算法将利用智能筛选和优先割技术，以减少不必要的搜索空间并提高工艺映射的效率。通过对逻辑电路的结构和特性进行分析，算法能够智能地选择最优的割集（Cut Set）作为候选映射目标。同时，算法还将优化割集的选择顺序，以进一步减少搜索空间并提高映射效果。</p><p>该赛题的目标是设计一个高效的智能筛选优先割的工艺映射算法，能够在大规模和复杂的FPGA设计中提供优秀的PPA性能。算法需要考虑多个因素，如逻辑电路的规模、时序要求、资源限制和功耗约束等。该算法的设计将充分利用智能筛选和优先割技术，结合先进的优化方法，以实现高效的工艺映射和优化。</p><h3 id="_2-2-赛题case" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-2-赛题case">#</a> 2.2 赛题case</h3><figure><img alt="" src="/res/images/activities/contest/openDACS-23-t3/fig5.png" tabindex="0"/><figcaption></figcaption></figure> <p>每个案例的输入文件为AIG（And-Inverter Graph）格式的组合逻辑电路。AIG电路中的每个基本门为与门或者非门，如图5所示，与门和非门是逻辑完备组，可以表示其它所有基本门单元。</p><blockquote><p>一个典型的输入文件如图5所示（本次赛题只针对组合逻辑网表，所以第三项L总是 0）：</p></blockquote><figure><img alt="" src="/res/images/activities/contest/openDACS-23-t3/fig6.png" tabindex="0"/><figcaption></figcaption></figure> <h3 id="_2-3-输出要求" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-3-输出要求">#</a> 2.3 输出要求</h3><p>输出文件为 LUTs 组成的网表。一个K输入的 LUT本质上是一个K位地址的单输出RAM，可以通过存储真值表的方式实现任意K输入的布尔逻辑。</p><blockquote><p>一个典型的输出文件如图7所示，其中o0 = i0&amp;i1&amp;i2&amp;i3&amp;i4&amp;i5; o1 = i0 | i2 | i4。</p></blockquote><figure><img alt="" src="/res/images/activities/contest/openDACS-23-t3/fig7.png" tabindex="0"/><figcaption></figcaption></figure> <h3 id="_2-4-比赛环境" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-4-比赛环境">#</a> 2.4 比赛环境</h3><p><strong>（1）运行环境</strong></p><ul><li><p>操作系统：linux系统；</p></li><li><p>硬件环境：64位x86CPU、128GB运行内存、1TB硬盘、NVIDIA-GPU；</p></li><li><p>软件环境：gcc7.5.0、g++7.5.0、glibc2.27、python3.7、cuda-驱动。</p></li></ul><p><strong>（2）参考工具</strong></p><blockquote><p>iMAP：<a href="https://gitee.com/oscc-project/iMAP%E3%80%82" rel="noopener noreferrer" target="_blank">https://gitee.com/oscc-project/iMAP。<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></p></blockquote><figure><img alt="" src="/res/images/activities/contest/openDACS-23-t3/fig8.png" tabindex="0"/><figcaption></figcaption></figure> <p>如图8所示，iMAP支持“.aig”文件的读写以及FPGA网表的写出。对于参赛队伍只需要关注FPGA工艺映射环节的算法即可。</p><h2 id="_3-评分标准" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_3-评分标准">#</a> 3. 评分标准</h2><blockquote><p>（1）必备要求：通过等价性检查。保证输出的FPGA网表和原始输入AIG的逻辑等价，否则该题计0分。</p></blockquote><blockquote><p>（2）加权评分：cost=50%*runtime+30%*delay + 20%*area， cost越低表示结果质量越好，则对应case的得分就越高。</p></blockquote><h2 id="_4-参赛作品要求" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_4-参赛作品要求">#</a> 4. 参赛作品要求</h2><h3 id="_4-1-初赛作品" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_4-1-初赛作品">#</a> 4.1 初赛作品</h3><p>参赛队伍（成员1~3名）提交该赛题的设计文档及作品源代码。</p><p>（1）设计文档要求是PDF文档，在文档中应写清楚技术实现细节并提供测试案例上的测试结果，包含以下几点：</p><p>• 功能描述</p><p>• 整体设计框架</p><p>• 功能模块细节设计</p><p>• 方案的优势和挑战</p><p>• 测试结果与数据分析</p><p>（2）作品源代码需要包含以下几项：</p><p>• 源代码</p><p>• 编译好的code二进制文件</p><p>• readme（对最终提交算法的基本说明，包括运行方式、输入格式说明等）</p><p>• 依赖的第三方库（如果有的话需要一并提供，防止由于版本不同而带来的结果差异）</p><h3 id="_4-2-决赛作品" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_4-2-决赛作品">#</a> 4.2 决赛作品</h3><p>参赛队伍在初赛作品的基础上，进一步完善作品，如提升关键算法的性能，优化代码的实现，增强代码可读性，符合开源代码规范性等，并提交最终源代码及设计文档参加决赛。</p><h3 id="_4-3-作品提交通道" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_4-3-作品提交通道">#</a> 4.3 作品提交通道</h3><p>参赛队伍提交作品前，需将队长在大赛官网上的注册邮箱、用户名、姓名、手机号码等信息邮件发送给本赛题工作人员（联系邮箱：Johnhw_2019@qq.com，邮件主题命名为：“队伍名称”建仓申请），工作人员将为该队伍在 AtomGit 上创建一个私有仓库，并将队长添加为该仓库管理员。参赛队伍完成作品后，将作品相关文档及源代码提交至该仓库即可。提交作品命名方式为：赛题名称+队伍名称+作品标题。</p><blockquote><p>赛题3的AtomGit网址：<a href="https://atomgit.com/opendacs/competition-t3" rel="noopener noreferrer" target="_blank">https://atomgit.com/opendacs/competition-t3<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></p></blockquote><h2 id="_5-奖励方案" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_5-奖励方案">#</a> 5. 奖励方案</h2><p>（1）初赛评选冠军1名，奖励5万奖金；开源EDA新秀奖2名，奖励0.5万元；各颁发证书。</p><p>（2）初赛冠军将进入开源EDA与芯片赛项总决赛，在2024年4月进行总决赛路演，有机会获得“openDACS开源之星”及额外奖金2万元。</p><p>（3）为所有获奖队伍提供北京开源芯片研究院、上海安路信息科技有限公司、鹏城实验室、北京大学等关联单位实习机会。</p><h2 id="_6-参考文献" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_6-参考文献">#</a> 6. 参考文献</h2><blockquote><p>[1] S. Chatterjee, A. Mishchenko, R. Brayton, X. Wang and T. Kam, "Reducing structural bias in technology mapping", IEEE TCAD<br/> 2006.</p></blockquote><blockquote><p>[2] D. Chen and J. Cong, "DAOmap: a depth-optimal area optimization mapping algorithm for FPGA designs", ICCAD 2004.</p></blockquote><blockquote><p>[3] A. Mishchenko; S. Cho; S. Chatterjee; R. Brayton. Combinational and sequential mapping with priority cuts.”, ICCAD 2007.</p></blockquote><h2 id="附1-10个赛题总体介绍" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#附1-10个赛题总体介绍">#</a> 附1：10个赛题总体介绍</h2><p>本赛项包含五个方向共计10道赛题，分别如下：</p><h3 id="数字芯片eda方向" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#数字芯片eda方向">#</a> <strong>数字芯片EDA方向：</strong></h3><p>赛题1：功能向量的时序电路故障模拟器</p><p>赛题2：增量式时序优化算法</p><p>赛题3：FPGA工艺映射算法及优化</p><h3 id="模拟芯片eda方向" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#模拟芯片eda方向">#</a> <strong>模拟芯片EDA方向：</strong></h3><p>赛题4：模拟电路优化算法</p><p>赛题5：运算放大器自动化设计</p><h3 id="芯片制造eda方向" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#芯片制造eda方向">#</a> <strong>芯片制造EDA方向：</strong></h3><p>赛题6：基于BSIM-CMG模型的器件模型提参</p><h3 id="处理器设计自动化eda方向" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#处理器设计自动化eda方向">#</a> <strong>处理器设计自动化EDA方向：</strong></h3><p>赛题7：ASIP基于OpenHarmony软总线特性的硬化IP设计</p><p>赛题8：基于开源PDK的硅基板互连设计</p><h3 id="生成式芯片设计方向" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#生成式芯片设计方向">#</a> <strong>生成式芯片设计方向：</strong></h3><p>赛题9：基于自动芯片生成框架AutoChip（ChipGPT 2.0）的流水线CPU设计</p><p>赛题10：AutoChip（ChipGPT 2.0）芯片创意设计</p><h2 id="附2-赛制-赛程" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#附2-赛制-赛程">#</a> 附2：赛制/赛程</h2><h3 id="_1-竞赛流程" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-竞赛流程">#</a> 1. 竞赛流程</h3><ul><li>2023.09 -2023.11 在大赛官网、openDACS公众号、CCF集成电路设计专委公众号发布各个赛题</li><li>2023.09.30 - 2024.2.28 参赛队伍报名参赛，提交作品，并由出题方辅导改进</li><li>2023.10.15 在CCFDAC2023大会开源EDA专题论坛现场进行赛题答疑</li><li>2023.10.15 - 2023.12.30 在指定单位安排讲座（中科院、北大、复旦、清华、武汉理工、深圳技术大学等）；在电子发烧友网站安排1-2次在线讲座</li><li>2024.03.31 初赛评审，评选各个赛题冠军及新秀奖，出题方辅导冠军队伍改进</li><li>2024.04.01 - 2024.04.15 决赛作品提交</li><li>2024.04 决赛评审，十个赛题冠军汇总评选出3名openDACS开源之星奖</li><li>2024.06（暂定） 开放原子开发者大会，公布获奖名单与线下颁奖</li></ul><h3 id="_2-竞赛咨询" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-竞赛咨询">#</a> 2. 竞赛咨询</h3><p>请参赛队伍加入本赛项微信交流群“openDACS开源EDA与芯片大赛”，微信群二维码：</p> <blockquote></blockquote> <p>如微信群二维码过期，可直接联系本赛项负责人微信：WinPolestar，申请加入交流群。</p><blockquote><p>参赛队伍在报名及提交作品后，可将报名信息、参赛作品发至<br/><a href="mailto:Johnhw_2019@qq.com">Johnhw_2019@qq.com</a>。</p></blockquote><h3 id="_3-参赛队伍须知" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_3-参赛队伍须知">#</a> 3. 参赛队伍须知</h3><p>本赛项正式开始比赛的要求为：报名队伍数量至少达到10支，且提交作品数量至少达到5个。若未达到报名队伍或提交作品的数量要求，则本赛项可能被延期或暂停，届时将由本赛项各共建方（中科院计算技术研究所、中国科学院微电子研究所、北京大学、复旦大学、清华大学、北京开源芯片研究院、深圳微纳研究院、深圳华秋电子有限公司）向您发出书面通知。</p><h2 id="附3-作品提交要求" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#附3-作品提交要求">#</a> 附3：作品提交要求</h2><h3 id="_1-参赛作品内容要求" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-参赛作品内容要求">#</a> 1. 参赛作品内容要求</h3><p>各赛题具体作品内容要求详见“赛题”栏目中各赛题描述。</p><h3 id="_2-参赛作品规范要求" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-参赛作品规范要求">#</a> 2. 参赛作品规范要求</h3><p>（1）参赛作品须符合本届大赛赛项要求及主题，作品名称应能体现作品主要特征。</p><p>（2）参赛作品必须为原创作品，不可侵犯任何他人的专利权、著作权、商标权及其他知识产权，且不得违反国家相关法律法规。</p><p>（3）作品必须可分离原开发环境，具备可演示的运行环境，能够在组委会提供的测试账户上编译/运行或自行提供编译/运行环境。</p><p>（4） 作品允许使用他人开源代码，但必须在保持原有版权的基础上，注明出处和其它开源代码的依赖关系。提交作品时,必须在分析设计文档中明确说明作品中其他开源代码的作用及所占比例。</p><p>（5）作品应能正确运行并可达到预期结果。作品应与设计文档描述的功能一致，如未能实现设计文档中描述的所有功能，应注明未实现功能及其所占比例和重要程度。</p><h3 id="_3-参赛作品提交要求" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_3-参赛作品提交要求">#</a> 3. 参赛作品提交要求</h3><p>（1）参赛队伍提交作品前，需将队长在大赛官网上的注册邮箱、用户名、姓名、手机号码等信息邮件发送给本赛题工作人员（联系邮箱：Johnhw_2019@qq.com，邮件主题命名为：“队伍名称”建仓申请），工作人员将为该队伍在 AtomGit 上创建一个私有仓库，并将队长添加为该仓库管理员。参赛队伍完成作品后，将作品相关文档及源代码提交至该仓库即可。提交作品命名方式为：赛题名称+队伍名称+作品标题。AtomGit网址：<a href="https://atomgit.com/%E3%80%82" rel="noopener noreferrer" target="_blank">https://atomgit.com/。<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></p><p>（2）参赛队伍均可在不改变作品名称和主要功能的基础上，持续推进作品迭代升级，对应赛程最后一次提交的作品为参赛作品。</p><p>（3）评审期间，参赛队伍须按照组委会的要求补充提交作品相关材料。</p><p>（4）所有已提交的参赛作品和相关材料原则上不予退还。</p><h2 id="附4-评审规则与评审专家组" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#附4-评审规则与评审专家组">#</a> 附4：评审规则与评审专家组</h2><h3 id="_1-评审规则" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-评审规则">#</a> 1. 评审规则</h3><p>（1）各赛题评审细则详见"赛题"栏目中，每道赛题的验收标准。</p><p>（2）完成参赛作品文档说明，文档技术路径可行，并被方向专家评审后通过。</p><p>（3）代码功能完成指标要求，并提交规范的代码和详实的文档，最后经过评审代码合入到对应仓库。</p><p>（4）根据每道赛题中验收标准说明获得对应奖项。</p><h3 id="_2-评审专家组" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-评审专家组">#</a> 2. 评审专家组</h3><p>李华伟（组长，openDACS工委会主任兼SIG1负责人，中国科学院计算技术研究所研究员，处理器芯片全国重点实验室副主任，负责赛题1）</p><p>何均宏（联合组长，openDACS工委会联合主任兼执行总监，负责本赛题赛事组织运作，参与赛题7-10评选）</p><p>李兴权（鹏城实验室副研究员。负责赛题2）</p><p>罗国杰（openDACS工委会SIG2负责人，北京大学信息科学技术学院长聘副教授、高能效计算与应用中心执行主任。负责赛题3）</p><p>杨 帆（openDACS工委会SIG3负责人，复旦大学微电子学院教授，博士生导师。参与赛题2评选）</p><p>解壁伟（openDACS工委会SIG4负责人，中国科学院计算技术研究所和鹏城实验室助理研究员，参与和负责“一生一芯”和开源EDA等项目。参与赛题2\3评选）</p><p>叶佐昌（openDACS工委会SIG7负责人，清华大学集成电路学院副研究员，负责赛题4、5）</p><p>李志强（openDACS工委会SIG5负责人，中国科学院微电子研究所研究员，EDA中心负责人，负责赛题6）</p><p>刘永新（深圳市微纳集成电路与系统应用研究院助理院长，负责赛题7）</p><p>王郁杰（之江实验室，研究专家，负责Chiplet等分离制设计方法的计算核设计、互连系统设计、EDA设计等工作，负责赛题8）</p><p>樊嘉祺（华进半导体，封装设计经理，负责2.5D/3D集成封装、晶圆级扇出封装、三维异质集成等封装设计、仿真技术研究。负责赛题8）</p><p>王 颖（openDACS工委会SIG8负责人，中国科学院计算技术研究所研究员，负责赛题9-10）</p><p>黄 宇（华为半导体科学家，深圳海思EDA首席架构师和EDA实验室主任。参与赛题1/4/8评选）</p><p>杨 凡（深圳国微芯科技有限公司研发副总裁，参与赛题2评选）</p><p>刘 勇（深圳华秋电子有限公司旗下电子发烧友平台社区运营负责人，负责线上讲座，参与赛题7-10评选）</p><div class="ai-actions" style="margin-top:1.5rem"><a class="ai-button" href="./openDACS-23-contest-t2.html">← 2023年openDACS开源EDA与芯片大赛-赛题二</a></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-2" href="#赛题3-fpga工艺映射算法及优化介绍">赛题3：FPGA工艺映射算法及优化介绍</a><a class="level-2" href="#_1-赛题背景">1. 赛题背景</a><a class="level-2" href="#_2-赛题描述">2. 赛题描述</a><a class="level-3" href="#_2-1-描述">2.1 描述</a><a class="level-3" href="#_2-2-赛题case">2.2 赛题case</a><a class="level-3" href="#_2-3-输出要求">2.3 输出要求</a><a class="level-3" href="#_2-4-比赛环境">2.4 比赛环境</a><a class="level-2" href="#_3-评分标准">3. 评分标准</a><a class="level-2" href="#_4-参赛作品要求">4. 参赛作品要求</a><a class="level-3" href="#_4-1-初赛作品">4.1 初赛作品</a><a class="level-3" href="#_4-2-决赛作品">4.2 决赛作品</a><a class="level-3" href="#_4-3-作品提交通道">4.3 作品提交通道</a><a class="level-2" href="#_5-奖励方案">5. 奖励方案</a><a class="level-2" href="#_6-参考文献">6. 参考文献</a><a class="level-2" href="#附1-10个赛题总体介绍">附1：10个赛题总体介绍</a><a class="level-3" href="#数字芯片eda方向">数字芯片EDA方向：</a><a class="level-3" href="#模拟芯片eda方向">模拟芯片EDA方向：</a><a class="level-3" href="#芯片制造eda方向">芯片制造EDA方向：</a><a class="level-3" href="#处理器设计自动化eda方向">处理器设计自动化EDA方向：</a><a class="level-3" href="#生成式芯片设计方向">生成式芯片设计方向：</a><a class="level-2" href="#附2-赛制-赛程">附2：赛制/赛程</a><a class="level-3" href="#_1-竞赛流程">1. 竞赛流程</a><a class="level-3" href="#_2-竞赛咨询">2. 竞赛咨询</a><a class="level-3" href="#_3-参赛队伍须知">3. 参赛队伍须知</a><a class="level-2" href="#附3-作品提交要求">附3：作品提交要求</a><a class="level-3" href="#_1-参赛作品内容要求">1. 参赛作品内容要求</a><a class="level-3" href="#_2-参赛作品规范要求">2. 参赛作品规范要求</a><a class="level-3" href="#_3-参赛作品提交要求">3. 参赛作品提交要求</a><a class="level-2" href="#附4-评审规则与评审专家组">附4：评审规则与评审专家组</a><a class="level-3" href="#_1-评审规则">1. 评审规则</a><a class="level-3" href="#_2-评审专家组">2. 评审专家组</a></aside></div></div></div></section>
+<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>邻近页面</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./EDA_elite_challenge-23-t2.html"><span class="ai-pill">页面</span><h3>集成电路EDA精英挑战赛-赛题二</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./openDACS-23-contest-t1.html"><span class="ai-pill">页面</span><h3>2023年openDACS开源EDA与芯片大赛-赛题一</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./openDACS-23-contest-t2.html"><span class="ai-pill">页面</span><h3>2023年openDACS开源EDA与芯片大赛-赛题二</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a></div></div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/aieda/">AiEDA →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Agent Planner · 计划引擎 | iEDA.ai</title>
+<meta content="将自然语言或结构化目标分解为可执行的 typed plan，在运行中实时 critic 与调整。可由确定性规则 baseline 起步。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">工具链</a><span>/</span><a href="/tools/services/">横向服务</a><span>/</span>Agent Planner</nav>
+<h1>Agent Planner · 目标分解与执行监控</h1>
+<p class="ai-lead">将自然语言或结构化目标分解为可执行的 typed plan，在运行中实时 critic 与调整。可由确定性规则 baseline 起步——不要求 LLM 才能运行。</p>
+<div class="ai-doc-meta">
+<span>Agent Service · D1 · Wave 1</span>
+<span class="ai-maturity-badge">开发中 · D1</span>
+<span>iEDA.ai L4</span>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>planner — critic — recovery</span></div>
+<pre><span class="c"># decompose goal into typed plan</span>
+<span class="p">$ planner.plan("优化关键路径时序")</span>
+<span class="ok">[step 1] STA identify critical paths</span>
+<span class="ok">[step 2] Resize cells on path top-3</span>
+<span class="ok">[step 3] Verify timing delta</span>
+<span class="v">→ critic monitors, recovery on failure</span></pre>
+</div>
+</div></section>
+
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<h2 id="core">核心能力</h2>
+
+<h3 id="plan-gen">1. Plan Generation</h3>
+<p>将目标（自然语言或结构化 DSL）分解为子任务序列：目标→子任务分解→工具选择→依赖排序。每个子任务明确输入/输出契约和预期结果阈值。支持<code>sequential</code>、<code>parallel</code>、<code>conditional</code> 三种依赖类型。</p>
+
+<h3 id="critic">2. Critic</h3>
+<p>在每个子任务完成后实时监控执行结果，判断是否偏离原始目标。Critic 不直接修改计划——它产生评估报告（<code>on-track</code> / <code>deviation-detected</code> / <code>goal-violated</code>），供 Planner 决策。</p>
+
+<h3 id="recovery">3. Recovery</h3>
+<p>子任务失败时自动生成替代方案。Recovery 策略包括：回退上一 checkpoint 重试、替换工具链、调整参数范围、降级目标（如面积放宽 5% 换取时序收敛）。所有 recovery 路径需经过 Gate 评估。</p>
+
+<h3 id="stop-criteria">4. Stop Criteria</h3>
+<p>区分硬性门禁与软性门禁：</p>
+<ul>
+<li><strong>硬性门禁</strong>：约束违规（如面积超限）、预算耗尽（wall-clock 或工具调用次数）、不可恢复错误。</li>
+<li><strong>软性门禁</strong>：收益递减（连续 N 轮改善 &lt; 阈值）、达到目标但继续微调无显著收益。</li>
+</ul>
+
+<h2 id="invocation">Agent 调用方式</h2>
+
+<div class="ai-tabs">
+<button class="ai-tab active" data-tab="py">Python</button>
+<button class="ai-tab" data-tab="mcp">MCP</button>
+<button class="ai-tab" data-tab="tcl">Tcl</button>
+</div>
+
+<div class="ai-panel" id="panel-py">
+<pre><code>from ieda.agent import Planner, Goal, StopCriteria
+
+planner = Planner()
+
+goal = Goal(
+    target="优化关键路径时序，面积增加不超过 5%",
+    constraints={"area_budget_pct": 5.0},
+    quality={"timing_slack_ps": -50}
+)
+
+plan = planner.plan(goal)
+
+# plan.result: TypedPlan {
+#   steps: [Step("sta-analyze", tool="iSTA"),
+#           Step("resize-critical", tool="iPL", deps=["sta-analyze"]),
+#           Step("verify", tool="iSTA", deps=["resize-critical"])],
+#   stop: HardStop("area_budget_pct <= 5.0"),
+#   critic: OnStepComplete("verify") -> CompareDelta("timing_slack_ps")
+# }
+
+result = planner.execute(plan, db=current_idb)
+# critic runs after each step, recovery triggers on failure</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-mcp" hidden>
+<pre><code>// MCP 协议：Agent 通过标准接口调用 Planner
+{
+  "method": "tools/call",
+  "params": {
+    "name": "planner.plan",
+    "arguments": {
+      "goal": "优化关键路径时序，面积增加不超过 5%",
+      "tool_capabilities": ["iSTA", "iPL", "iCTS"],
+      "design_snapshot": "checkpoint:v3",
+      "stop": {
+        "hard": ["area_budget_pct <= 5.0", "runtime_sec <= 3600"],
+        "soft": ["delta_timing_pct < 0.5"]
+      }
+    }
+  }
+}</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-tcl" hidden>
+<pre><code># Tcl 接口：通过 iEDA flow 脚本调用 Planner
+ieda::planner plan \
+  -goal "优化关键路径时序" \
+  -constraint {area_budget_pct 5.0} \
+  -quality {timing_slack_ps -50} \
+  -tools {iSTA iPL iCTS}
+
+ieda::planner execute -db current_idb -monitor on
+
+# 查看计划状态
+ieda::planner status  ;# running | completed | failed | recovered</code></pre>
+</div>
+
+<h2 id="contract">输入/输出契约</h2>
+
+<table>
+<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>输入</td><td><code>goal</code></td><td>str | Goal</td><td>自然语言或结构化目标描述</td></tr>
+<tr><td>输入</td><td><code>constraints</code></td><td>dict</td><td>硬约束：面积、功耗、时间预算</td></tr>
+<tr><td>输入</td><td><code>tool_capabilities</code></td><td>list[str]</td><td>可用工具列表（用于工具选择）</td></tr>
+<tr><td>输入</td><td><code>design_snapshot</code></td><td>str</td><td>设计 checkpoint 标识</td></tr>
+<tr><td>输出</td><td><code>plan</code></td><td>TypedPlan</td><td>包含 steps、deps、stop、critic 的完整计划</td></tr>
+<tr><td>输出</td><td><code>execution_trace</code></td><td>Trace</td><td>每个 step 的输入/输出/耗时/结果</td></tr>
+<tr><td>输出</td><td><code>recovery_log</code></td><td>list[Recovery]</td><td>所有 recovery 事件及替代方案</td></tr>
+</tbody>
+</table>
+
+<h2 id="related">相关资源</h2>
+<div class="ai-child-grid">
+<a class="ai-child-card" href="/tools/services/"><strong>Agent Runtime</strong><span>Agent 执行引擎与状态管理</span></a>
+<a class="ai-child-card" href="/tools/services/intent.html"><strong>Intent Scenario</strong><span>不可变设计意图与约束管理</span></a>
+<a class="ai-child-card" href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+</div>
+
+</article>
+<aside class="ai-toc ai-reveal">
+<h2>目录</h2>
+<a href="#core">核心能力</a>
+<a class="level-3" href="#plan-gen">Plan Generation</a>
+<a class="level-3" href="#critic">Critic</a>
+<a class="level-3" href="#recovery">Recovery</a>
+<a class="level-3" href="#stop-criteria">Stop Criteria</a>
+<a href="#invocation">Agent 调用方式</a>
+<a href="#contract">输入/输出契约</a>
+<a href="#related">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

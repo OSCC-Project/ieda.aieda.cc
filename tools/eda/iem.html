@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iEM/iReliability · 可靠性分析 | iEDA.ai</title>
+<meta content="电迁移、老化与可靠性分析引擎。Agent 可以对关键网络做 EM stress 评估、获取 lifetime context、生成 mitigation 方案。当前为 GREENFIELD 规划，从 adapter 起步。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">tools</a><span>/</span><a href="/tools/eda/">eda</a><span>/</span><span>iem</span></nav>
+<span class="ai-eyebrow">Reliability Engine · <strong style="color:var(--ai-accent)">规划中</strong> · GREENFIELD</span>
+<h1>iEM/iReliability · 可靠性分析</h1>
+<p class="ai-lead">电迁移、老化与可靠性分析引擎。Agent 可以对关键网络做 EM stress 评估、获取 lifetime context、生成 mitigation 方案。当前为 GREENFIELD 规划，从 adapter 起步。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">查看详情 →</a>
+<a class="ai-button" href="/tools/eda/">EDA 工具</a>
+</div>
+<div class="ai-doc-meta"><span>规划中 · D3</span><span>Wave 3</span><span>GREENFIELD</span><span>Adapter 起步</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — iem (规划中)</span></div>
+<pre><span class="c"># 可靠性分析 (规划中)</span>
+<span class="p">$ agent call iEM.check</span>
+<span class="ok">[em   ] stress analysis         planned</span>
+<span class="ok">[aging] lifetime estimation     planned</span>
+<span class="v">→ GREENFIELD · 从 adapter 起步</span></pre>
+</div>
+</div></section>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<ul>
+<li><strong>电迁移 (EM) 分析</strong>：基于电流密度和线宽评估金属互连的 EM 寿命，识别高风险网络。</li>
+<li><strong>老化分析</strong>：考虑 NBTI/PBTI/HCI 等老化效应对器件阈值电压和驱动能力的影响。</li>
+<li><strong>Lifetime Context</strong>：为关键路径提供不同工作条件下的预期寿命评估，辅助设计裕量决策。</li>
+<li><strong>Mitigation 方案</strong>：针对 EM/老化热点生成缓解策略——加宽金属、增加 via、器件 sizing。</li>
+<li><strong>GREENFIELD 路线</strong>：当前从外部 EM 工具 adapter 起步，逐步建立自研分析模型。</li>
+</ul>
+<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<div class="ai-tabs">
+<button class="ai-tab active">Python</button>
+<button class="ai-tab">Tcl</button>
+</div>
+<pre><code>em = client.call("iEM.check",
+    design_ref="snap_7f3a",
+    scenario="worst_current"
+)
+
+# em.em_hotspots          → list[dict] (EM 风险网络列表)
+# em.lifetime_estimate    → dict (关键路径 MTF 估计)
+# em.mitigation_plan      → list[dict] (缓解建议)
+</code></pre>
+<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+<table>
+<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>输入</td><td><code>design_ref</code></td><td>str</td><td>设计快照引用（布线后）</td></tr>
+<tr><td>输入</td><td><code>scenario</code></td><td>str</td><td>工作场景：worst_current | typical | high_temp</td></tr>
+<tr><td>输入</td><td><code>lifetime_target</code></td><td>float (可选)</td><td>目标寿命 (年)，默认 10 年</td></tr>
+<tr><td>输出</td><td><code>em_hotspots</code></td><td>list</td><td>EM 风险热点：net, current_density, j_max, margin</td></tr>
+<tr><td>输出</td><td><code>lifetime_estimate</code></td><td>dict</td><td>MTF 估计：最差路径、平均寿命、温度依赖系数</td></tr>
+<tr><td>输出</td><td><code>mitigation_plan</code></td><td>list</td><td>缓解方案：net, action, expected_lifetime_gain</td></tr>
+</tbody>
+</table>
+<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<div class="ai-flow">
+<div class="ai-flow-step"><small>01 物理设计</small><h3>iFP · iPL · iCTS · iRT</h3><p>布局布线全流程</p></div>
+<div class="ai-flow-step"><small>02 电源分析</small><h3>iPA · iIR · iPDN</h3><p>功耗与 IR-drop 分析</p></div>
+<div class="ai-flow-step"><small>03 可靠性</small><h3>iEM · iThermal</h3><p>EM/老化/热联合评估</p></div>
+<div class="ai-flow-step"><small>04 签核</small><h3>iSTA · iDRC · iLVS</h3><p>含可靠性约束的最终签核</p></div>
+</div>
+<p>iEM 位于签核阶段，在电源分析和热分析之后介入，为最终签核提供可靠性维度的评估。与 iThermal 联合考虑温度依赖的 EM 加速效应。</p>
+<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<ul>
+<li><a href="/tools/ieda-tools/ipa.html">iPA — 功耗分析</a>：电流数据是 EM 分析的核心输入。</li>
+<li><a href="/tools/eda/ithermal.html">iThermal — 热分析</a>：温度分布直接影响 EM 寿命，联合分析更准确。</li>
+<li><a href="/tools/ieda-tools/ipdn.html">iPDN — 电源网络规划</a>：电源网络是 EM 分析的主要对象。</li>
+<li><a href="/tools/eda/">EDA 工具总览</a>：22 款点工具能力地图。</li>
+</ul>
+</article>
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>On this page</h2>
+<a class="level-2" href="#核心能力">核心能力</a>
+<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
+<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
+<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
+<a class="level-2" href="#相关资源">相关资源</a>
+</aside>
+</div>
+</div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/tools/eda/">EDA 工具 →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

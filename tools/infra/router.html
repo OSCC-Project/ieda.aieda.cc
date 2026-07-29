@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Model Router · 模型路由器 | iEDA.ai</title>
+<meta content="管理所有 AI 模型的注册、校准、适用域和 OOD 检测。当模型不确定时自动回落确定性引擎——不让一个不可靠的预测流入物理实现。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/infra/">Agent 基础设施</a><span>/</span><span>Model Router</span></nav>
+<span class="ai-eyebrow">Agent Platform · D1 · Wave 1</span>
+<h1>Model Router<span class="ai-gradient"> · 智能模型调度</span></h1>
+<p class="ai-lead">管理所有 AI 模型的注册、校准、适用域和 OOD 检测。当模型不确定时自动回落确定性引擎——不让一个不可靠的预测流入物理实现。</p>
+<div class="ai-doc-meta">
+<span class="ai-pill">Agent Platform</span>
+<span class="ai-pill">D1</span>
+<span class="ai-pill">Wave 1</span>
+</div>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/tools/infra/">基础设施总览</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>router — model dispatch</span></div>
+<pre><span class="c"># Agent requests AI model for routing estimation</span>
+<span class="p">$ router route --family congestion_nn --fidelity F2</span>
+<span class="ok">[registry] model congestion_nn_v3.1   calibrated</span>
+<span class="ok">[ood     ] input in-domain (p=0.94)   boundary ok</span>
+<span class="ok">[route   ] → congestion_nn_v3.1   confidence=0.87</span>
+<span class="c"># OOD scenario triggers fallback</span>
+<span class="p">$ router route --family timing_nn --features x_new</span>
+<span class="ok">[ood     ] OOD DETECTED (mahalanobis=4.2 &gt; 3.0)</span>
+<span class="ok">[fallback] → deterministic iSTA engine</span>
+<span class="v">→ no unreliable prediction enters physical flow</span></pre>
+</div>
+</div></section>
+
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<section id="capabilities">
+<h2 id="core-capabilities" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#core-capabilities">#</a> 核心能力</h2>
+
+<h3 id="cap-registry" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-registry">#</a> 1. Model Registry</h3>
+<p>注册所有 AI 模型的完整元信息：类型（NN/RL/GBDT/GNN/LLM）、版本、适用域（design family、PDK node、scenario type）、训练数据范围、已知限制。每个模型有唯一的 <code>model_tag</code>，路由决策基于 Registry 中的校准数据而非硬编码规则。</p>
+
+<h3 id="cap-calibration" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-calibration">#</a> 2. Calibration</h3>
+<p>学习各模型的 calibrated probability 和误差关联矩阵。不只记录模型精度——记录模型在各类输入下的系统偏置模式（例如某个 model 总是高估 small design 的 congestion、某个 model 在 7nm 数据上偏乐观）。误差关联矩阵用于 ensemble：两个独立误差的模型融合效果优于两个同向偏差的模型。</p>
+
+<h3 id="cap-ood" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-ood">#</a> 3. OOD Detection</h3>
+<p>检测输入是否在模型适用域内。使用 Mahalanobis distance + density-based 双重检测——输入特征到训练分布中心的马氏距离超过阈值（默认 3.0），或落入密度空白区域，即标记为 OOD。OOD 时强制回落确定性引擎，不做有风险的预测。</p>
+
+<h3 id="cap-fidelity" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-fidelity">#</a> 4. F0-F4 Routing</h3>
+<p>按 fidelity 档位路由——F0（estimate NN，快速粗糙预测）→ F2（in-design hybrid，中精度辅助决策）→ F4（correlated deterministic，高精度确定性执行）。Agent 在 experiment 早期用 F0 快速筛选 candidate，收窄后用 F2 精细评估，最终由 F4 确定性工具出金标结果。</p>
+
+<h3 id="cap-ensemble" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#cap-ensemble">#</a> 5. Ensemble</h3>
+<p>多模型融合时考虑误差相关性，不做简单投票。两个完全独立的模型（误差相关性 ~0）融合效果好于两个 co-linear 模型（误差相关性高）。Router 在 ensemble 时优先选择误差独立性高的模型组合，最大化融合增益。</p>
+</section>
+
+<section id="agent-api">
+<h2 id="agent-call" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-call">#</a> Agent 调用方式</h2>
+<p>Model Router 暴露统一的 inference 入口——Agent 不需要知道自己最终用的是哪个具体模型，只需描述需求。</p>
+
+<div class="ai-tabs">
+<div class="ai-tab active" data-tab="python">Python</div>
+<div class="ai-tab" data-tab="mcp">MCP</div>
+<div class="ai-tab" data-tab="tcl">Tcl</div>
+</div>
+
+<div class="ai-panel active" data-panel="python">
+<h3>Python SDK</h3>
+<div class="ai-code-panel">
+<pre><span class="kn">from</span> <span class="nn">ieda.router</span> <span class="kn">import</span> <span class="n">ModelRouter</span>
+
+<span class="n">router</span> <span class="o">=</span> <span class="n">ModelRouter</span><span class="p">(</span><span class="s2">"http://localhost:9120"</span><span class="p">)</span>
+
+<span class="c1"># Register a new model</span>
+<span class="n">router</span><span class="o">.</span><span class="n">register</span><span class="p">(</span>
+    <span class="n">model_tag</span><span class="o">=</span><span class="s2">"congestion_nn_v3.1"</span><span class="p">,</span>
+    <span class="n">model_type</span><span class="o">=</span><span class="s2">"NN"</span><span class="p">,</span>
+    <span class="n">applicable_domain</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"design_family"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"riscv"</span><span class="p">,</span> <span class="s2">"soc"</span><span class="p">],</span>
+        <span class="s2">"pdk"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"sky130"</span><span class="p">,</span> <span class="s2">"nangate45"</span><span class="p">],</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+
+<span class="c1"># Route inference request</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">router</span><span class="o">.</span><span class="n">route</span><span class="p">(</span>
+    <span class="n">model_family</span><span class="o">=</span><span class="s2">"congestion_nn"</span><span class="p">,</span>
+    <span class="n">input_features</span><span class="o">=</span><span class="n">design_features</span><span class="p">,</span>
+    <span class="n">required_fidelity</span><span class="o">=</span><span class="s2">"F2"</span><span class="p">,</span>
+    <span class="n">fallback_policy</span><span class="o">=</span><span class="s2">"deterministic"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">selected_model</span><span class="p">)</span>      <span class="c1"># "congestion_nn_v3.1"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">confidence</span><span class="p">)</span>         <span class="c1"># 0.87</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">ood_flag</span><span class="p">)</span>           <span class="c1"># False</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">fallback_triggered</span><span class="p">)</span> <span class="c1"># False</span>
+</pre>
+</div>
+</div>
+
+<div class="ai-panel" data-panel="mcp" style="display:none">
+<h3>MCP (Model Context Protocol)</h3>
+<div class="ai-code-panel">
+<pre><span class="c1">// Route inference request</span>
+<span class="p">{</span>
+  <span class="nt">"jsonrpc"</span><span class="p">:</span> <span class="s2">"2.0"</span><span class="p">,</span>
+  <span class="nt">"method"</span><span class="p">:</span> <span class="s2">"tools/call"</span><span class="p">,</span>
+  <span class="nt">"params"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nt">"name"</span><span class="p">:</span> <span class="s2">"router.route"</span><span class="p">,</span>
+    <span class="nt">"arguments"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nt">"model_family"</span><span class="p">:</span> <span class="s2">"congestion_nn"</span><span class="p">,</span>
+      <span class="nt">"required_fidelity"</span><span class="p">:</span> <span class="s2">"F2"</span><span class="p">,</span>
+      <span class="nt">"fallback_policy"</span><span class="p">:</span> <span class="s2">"deterministic"</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Response</span>
+<span class="p">{</span>
+  <span class="nt">"selected_model"</span><span class="p">:</span> <span class="s2">"congestion_nn_v3.1"</span><span class="p">,</span>
+  <span class="nt">"confidence"</span><span class="p">:</span> <span class="mf">0.87</span><span class="p">,</span>
+  <span class="nt">"calibration_metadata"</span><span class="p">:</span> <span class="p">{</span><span class="nt">"ece"</span><span class="p">:</span> <span class="mf">0.03</span><span class="p">,</span> <span class="nt">"bias"</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">},</span>
+  <span class="nt">"ood_flag"</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+  <span class="nt">"fallback_triggered"</span><span class="p">:</span> <span class="kc">false</span>
+<span class="p">}</span>
+</pre>
+</div>
+</div>
+
+<div class="ai-panel" data-panel="tcl" style="display:none">
+<h3>Tcl 命令行</h3>
+<div class="ai-code-panel">
+<pre><span class="c1"># Register model</span>
+<span class="nv">router</span> register -tag congestion_nn_v3.1 \
+  -type <span class="nv">NN</span> -domain <span class="o">{</span>riscv soc<span class="o">}</span> -pdk <span class="o">{</span>sky130 nangate45<span class="o">}</span>
+
+<span class="c1"># Route with fidelity F2</span>
+<span class="nv">router</span> route -family congestion_nn -fidelity <span class="nv">F2</span> \
+  -fallback deterministic
+
+<span class="c1"># Force recalibration</span>
+<span class="nv">router</span> calibrate -family congestion_nn
+</pre>
+</div>
+</div>
+</section>
+
+<section id="io-contract">
+<h2 id="io-schema" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#io-schema">#</a> 输入/输出契约</h2>
+
+<h3>RouteRequest</h3>
+<table>
+<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>model_family</code></td><td>string</td><td>是</td><td>模型族名称——如 "congestion_nn"、"timing_nn"、"macro_placer"</td></tr>
+<tr><td><code>input_features</code></td><td>object</td><td>是</td><td>输入特征向量——由 AiEDA Library 导出的结构化特征</td></tr>
+<tr><td><code>required_fidelity</code></td><td>"F0" | "F1" | "F2" | "F3" | "F4"</td><td>是</td><td>要求的保真度档位</td></tr>
+<tr><td><code>fallback_policy</code></td><td>"deterministic" | "best_effort" | "reject"</td><td>是</td><td>fallback 策略——deterministic 回落引擎；best_effort 选同类最优；reject 拒绝预测</td></tr>
+</tbody>
+</table>
+
+<h3>RouteResult</h3>
+<table>
+<thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>selected_model</code></td><td>string</td><td>选中的模型 tag</td></tr>
+<tr><td><code>confidence</code></td><td>float</td><td>校准后的置信度 (0.0 ~ 1.0)</td></tr>
+<tr><td><code>calibration_metadata</code></td><td>object</td><td>ECE (Expected Calibration Error)、bias 等校准指标</td></tr>
+<tr><td><code>ood_flag</code></td><td>boolean</td><td>输入是否被判定为 OOD</td></tr>
+<tr><td><code>fallback_triggered</code></td><td>boolean</td><td>是否触发了 fallback</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="resources">
+<h2 id="related-resources" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#related-resources">#</a> 相关资源</h2>
+
+<div class="ai-related">
+<div class="ai-child-card">
+<h3>相关基础设施</h3>
+<p>Model Router 依赖 Data Oracle (47) 提供校准所需的配对数据、依赖 Design Observer (44) 做 OOD 检测的输入特征提取、依赖 Evaluation (12) 评估模型预测质量。</p>
+<div class="ai-actions">
+<a class="ai-button" href="/tools/infra/oracle.html">Data Oracle (47)</a>
+<a class="ai-button" href="/tools/infra/observer.html">Design Observer (44)</a>
+<a class="ai-button" href="/tools/services/eval.html">Evaluation (12)</a>
+</div>
+</div>
+</div>
+</section>
+
+</article>
+
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>本页目录</h2>
+<a class="level-2" href="#core-capabilities">核心能力</a>
+<a class="level-3" href="#cap-registry">Model Registry</a>
+<a class="level-3" href="#cap-calibration">Calibration</a>
+<a class="level-3" href="#cap-ood">OOD Detection</a>
+<a class="level-3" href="#cap-fidelity">F0-F4 Routing</a>
+<a class="level-3" href="#cap-ensemble">Ensemble</a>
+<a class="level-2" href="#agent-call">Agent 调用方式</a>
+<a class="level-2" href="#io-schema">输入/输出契约</a>
+<a class="level-2" href="#related-resources">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>不让一个不可靠的预测流入物理实现</h2>
+<p>Model Router 是 AI 模型与确定性 EDA 引擎之间的安全网关——校准、检测、路由、回落。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/tools/infra/">基础设施总览 →</a>
+<a class="ai-button" href="/tools/infra/oracle.html">Data Oracle →</a>
+</div>
+</div></div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

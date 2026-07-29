@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>7.4.11 强连通分量和Kosaraju算法 | iEDA.ai</title>
+<meta content="回想一下我们在无向图的时候，当时我们就利用深度优先搜索解决了一幅无向图的连通问题。根据深搜能够到达所有连通的顶点，我们很容易解决这个问题。但是，问题变成有向图，就没有那么简单了！下面分别是无向图和有向图的两个例子：" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到正文</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/train/">train</a><span>/</span><a href="/train/eda/">eda</a><span>/</span><a href="/train/eda/algorithm-data/">algorithm data</a><span>/</span><a href="/train/eda/algorithm-data/Part_7_algorithm/">Part 7 algorithm</a><span>/</span><a href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/">7 4 graph</a><span>/</span><span>7 4 11 拓扑排序与Kosaraju算法</span></nav>
+<span class="ai-eyebrow">学习 · DOC</span>
+<h1>7.4.11 强连通分量和Kosaraju算法</h1>
+<p class="ai-lead">回想一下我们在无向图的时候，当时我们就利用深度优先搜索解决了一幅无向图的连通问题。根据深搜能够到达所有连通的顶点，我们很容易解决这个问题。但是，问题变成有向图，就没有那么简单了！下面分别是无向图和有向图的两个例子：</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/tools/">工具链</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>doc — 7_4_11_拓扑排序与Kosaraju算法</span></div>
+<pre><span class="c"># open iEDA stack</span>
+<span class="p">$ ieda open 7_4_11_拓扑排序与Kosaraju算法</span>
+<span class="ok">[nav ] module linked         ok</span>
+<span class="ok">[docs] pages indexed         ok</span>
+<span class="ok">[ai  ] state exportable      ok</span>
+<span class="v">→ continue exploring</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>11</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
+</div></section>
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><div class="group">EDA课程</div><a href="/train/course/">概览</a><a class="" href="/train/course/digital_circuit/logic_synthesis.html">逻辑综合</a><a class="" href="/train/course/digital_circuit/physical_design.html">物理设计</a><a class="" href="/train/course/digital_circuit/timing_power.html">时序功耗</a><a class="" href="/train/course/photonic_IC/device.html">硅光器件设计</a><a class="" href="/train/course/photonic_IC/layout.html">版图设计和验证</a><div class="group">EDA知识</div><a href="/train/eda/">概览</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_1_vector.html">向量</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_2_matrix.html">矩阵</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_3_heap.html">6.3 堆</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_4_AVL-tree.html">AVL树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_5_binary-search-tree.html">6.5 二叉查找树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_6_KD-tree.html">6.6 KD树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_7_partition_tree.html">划分树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_8_segement_tree.html">基本概念</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/test.html">Data Structure Test</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/多边形三角剖分 (Triangulation).html">多边形三角剖分 (Triangulation)</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/扫描线 (sweep line)算法.html">7.1.3 扫描线下</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/扫描线.html">扫描线</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/几何规划.html">几何规划</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/区间DP.html">7.2.4 区间DP</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/整数规划.html">7.2.2 整数规划</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/树形DP.html">7.2.3 树形DP</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/状态压缩DP.html">7.2.5 状态压缩DP</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/背包DP.html">7.2.1  背包问题</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/FFT.html">FFT快速傅里叶</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/康托展开.html">康托展开</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/张量.html">张量</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/拉格朗日插值.html">拉格朗日插值</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数值优化SIMD.html">数值优化SIMD</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（1）排列组合基础.html">数列（1）排列组合基础</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（2）卡特兰数.html">数列（2）卡特兰数</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（3）第一类斯特林数.html">数列（3）第一类斯特林数</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（4）第二类斯特林数.html">数列（4）第二类斯特林数</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/求凸包.html">凸包</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/牛顿迭代法.html">牛顿迭代法</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/特征多项式.html">7.3.13 特征多项式</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/高斯消元.html">高斯消元</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_10_Floyd算法求多源最短路.html">Floyd算法求多源最短路</a><a class="active" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html">7.4.11 强连通分量和Kosaraju算法</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_12_最小费用流.html">7.4.12 最小费用流</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_1_图基础.html">7.4.1 图论基础</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_2_搜索回溯.html">7.4.2 搜索回溯</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_3_DFS算法与BFS算法.html">DFS算法</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_4_上下界网络流.html">7.4.4 上下界网络</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_5_二分图最大权匹配.html">7.4.5 二分图最大权匹配</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html">二分图的最大匹配</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_7_双向搜索.html">7.4.7 双向搜索</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html">哈密顿回路和哈密顿路径</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_9_图染色与匈牙利算法.html">图染色与匈牙利算法</a><a class="" href="/train/eda/chip-circuit/Part_1-chip_basic/1_1_chip_types.html">1.1 芯片类型</a><a class="" href="/train/eda/chip-circuit/Part_1-chip_basic/1_2_VLSI_flow.html">1.2 VLSI 设计流程</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_1_summary.html">2.1 VLSI 设计常用文件格式</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_2_SDC.html">2.2 SDC文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_3_LEF.html">2.3 LEF文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_4_DEF.html">2.4 DEF文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_5_LIB.html">2.5 LIB文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_5_copt.html">2.5 物理设计中的CCO文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_6_Input_files.html">2.6 各阶段输入文件</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_1_logic_synthesis.html">3.1 逻辑综合阶段</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_2_floorplan_pdn.html">3.2 布图规划与电源规划</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_3_palcement.html">3.3 布局阶段</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_4_clock_tree.html">3.5 时钟树综合</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_5_routing.html">3.5 布线阶段</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_1_闩锁效应.html">1 预备知识：三极管</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_2_IR降压分析.html">4.2 IR压降分析</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_3_天线效应.html">4.3 天线效应</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_4_VLSI设计中的电迁移效应.html">4.4 电迁移效应</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_5_VLSI中的信号完整性和串扰效应.html">4.5 信号完整性与串扰效应</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_6_交叉干扰噪声和交叉干扰延迟.html">4.6 Crosstalk</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_7_物理设计中的OCV.html">4.7 理解和应对OCV</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_8_在VLSI中的OCV、AOCV和POCV：一项比较分析.html">4.8 OCV、AOCV和POCV对比</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_10_物理设计中的备用单元 .html">5.10 Spare Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_1_物理设计中的标准单元.html">5.1 标准单元</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_2_物理设计中的标准单元库.html">5.2 标准单元库</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_3_物理设计中的井栓单元.html">5.3 Well Tap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_4_物理设计中的DeCap单元.html">5.4 Decap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_5_物理设计中的边界单元.html">5.5 Endcap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_6_多比特触发器与单比特触发器的比较.html">5.6 多比特触发器与单比特触发器</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_7_VLSI中的集成时钟门控.html">5.7 集成时钟门控</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_8_物理设计中的连接单元.html">5.8 连接单元</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_9_Flip-flop和Latch：内部结构和功能.html">5.9 Flip-flop和Latch</a><a class="" href="/train/eda/eda-model/8_3_palcement.html">8.3 布局问题与建模</a><div class="group">其他学习</div><a href="/train/others/">概览</a><div class="group">3 预期学习成果</div><a href="/train/practice/">概览</a><a class="" href="/train/practice/algorithms/a1.html">A1-布局合法化算法实现</a><a class="" href="/train/practice/algorithms/a2.html">A2-功能向量时序电路故障模拟</a><a class="" href="/train/practice/algorithms/a3.html">A3-增量式时序优化算法</a><a class="" href="/train/practice/algorithms/a4.html">A4-FPGA工艺映射算法及优化</a><a class="" href="/train/practice/algorithms/a5.html">A5-GPU加速布局优化算法</a><a class="" href="/train/practice/algorithms/a6.html">A6-GPU加速方程求解</a><a class="" href="/train/practice/algorithms/a7.html">A7-VLSI 电路单元的自动布局</a><a class="" href="/train/practice/models/m1.html">M1-布局线长预测时延</a><a class="" href="/train/practice/models/m2.html">M2-时序矫正</a><a class="" href="/train/practice/models/m3.html">M3-3D电容提取</a><a class="" href="/train/practice/systems/s1.html">S1-数据流处理与分析</a><a class="" href="/train/practice/systems/s2.html">S2-标准格式文件压缩</a><a class="" href="/train/practice/systems/s3.html">S3-内存数据拷贝与恢复</a><div class="group">水滴计划</div><a href="/train/water_drop/">概览</a><a class="" href="/train/water_drop/C/w1_C.html">Vibe编程学习-Week1</a><a class="" href="/train/water_drop/C/w2_C.html">Vibe编程学习-Week2</a><a class="" href="/train/water_drop/C/w3_C.html">Vibe编程学习-Week3</a><a class="" href="/train/water_drop/ai/w11_ML.html">AI学习-Week1</a><a class="" href="/train/water_drop/ai/w12_ML.html">AI学习-Week2</a><a class="" href="/train/water_drop/ai/w13_ML.html">AI学习-Week3</a><a class="" href="/train/water_drop/application.html">水滴计划报名</a><a class="" href="/train/water_drop/eda/w4_EDA.html">EDA学习-Week1</a><a class="" href="/train/water_drop/eda/w5_EDA.html">EDA学习-Week2</a><a class="" href="/train/water_drop/eda/w6_EDA.html">EDA学习-Week3</a><a class="" href="/train/water_drop/rust/w10_RUST.html">Rust学习-Week3(选)</a><a class="" href="/train/water_drop/rust/w8_RUST.html">Rust学习-Week1(选)</a><a class="" href="/train/water_drop/rust/w9_RUST.html">Rust学习-Week2(选)</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h3 id="_1-强连通的定义" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-强连通的定义">#</a> 1.强连通的定义</h3><p>回想一下我们在无向图的时候，当时我们就利用深度优先搜索解决了一幅无向图的连通问题。根据深搜能够到达所有连通的顶点，我们很容易解决这个问题。但是，问题变成有向图，就没有那么简单了！下面分别是无向图和有向图的两个例子：</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_27.png" width="200"/><h4>图1 强连通</h4></div><p>无向图的各连通分量</p><blockquote><p>定义。如果两个顶点<code>v</code>和<code>w</code>是互相可达的，则称它们为强连通的。也就是说，既存在一条从<code>v</code>到<code>w</code>的有向路径，也存在一条从<code>w</code>到<code>v</code>的有向路径。如果一幅有向图中的任意两个顶点都是强<br/> 连通的，则称这幅有向图也是强连通的。</p></blockquote><p>以下是另一些强连通的例子：</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_28.png" width="200"/><h4>图2 强连通例子</h4></div><p>强连通的有向图</p><h3 id="_2-强连通分量" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-强连通分量">#</a> 2.强连通分量</h3><p>在有向图中，强连通性其实是顶点之间的一种等价关系，因为它有以下性质</p><ul><li>自反性：任意顶点 v 和自己都是强连通的</li><li>对称性：如果 v 和 w 是强连通的，那么 w 和 v 也是强连通的</li><li>传递性：如果 v 和 w 是强连通的且 w 和 x 也是强连通的，那<br/> 么 v 和 x 也是强连通的</li></ul><p>因为等价，所以和无向图一样，我们可以将一幅图分为若干个强连通分量，每一个强连通分量中的所有顶点都是强连通的。这样的话，<strong>任意给定两个顶点判断它们之间的强连通关系，我们就直接判断它们是否在同一个强连通分量中就可以了！</strong></p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_29.png" width="200"/><h4>图3 强连通分量</h4></div><p>有向图的强连通分量</p><p>接下来，我们需要设计一种算法来实现我们的目标————<strong>将一幅图分为若干个强连通分量</strong>。我们先来总结一下我们的目标：</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_30.png" width="200"/><h4>图4 强连通分量例子</h4></div><hr/><h3 id="_3-kosaraju算法" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_3-kosaraju算法">#</a> 3.Kosaraju算法</h3><p>Kosaraju算法就是一种经典的解决强连通性问题的算法，它实现很简单，但是不好理解<strong>why</strong>，希望你打起精神，我希望我能够把它讲明白（也只是希望，我会尽量，如果不清楚的话，强烈建议结合<strong>算法4</strong>一起食用）</p><hr/><p>回忆一下我们之前在无向图的部分如何解决连通性问题的，<strong>一次dfs能够恰好遍历一个连通分量</strong>，所以我们可以通过<code>dfs</code>来计数，获取每个顶点的<code>id[]</code>;所以，我们在解决有向图的强连通性问题时，也希望能够利用<strong>一次dfs能够恰好遍历一个连通分量</strong>的性质；不过，在有向图中，它失效了，来看一下图：</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_31.png" width="200"/><h4>图5 连通分量</h4></div><p>在图中，<code>dfs遍历</code>会存在两种情况：</p><p>第一种情况：如果<code>dfs</code>的起点时<code>顶点A</code>，那么一次<code>dfs遍历</code>会遍历整个区域一和区域二，但是区域一与区域二并不是强连通的，这就是有向图给我们带来的困难！</p><p>第二种情况：<strong>如果<code>dfs</code>的起点是<code>顶点D</code>，则第一次<code>dfs</code>会遍历区域二，第二次<code>dfs</code>会遍历区域一</strong>，这不就是我们想要的吗？</p><p>所以，第二个情况给了我们一个努力的方向！也就是<strong>如果我们人为地，将所有的可能的情况都变成第二种情况，事情不就解决了！</strong></p><p>有了方向，那么接下来，我们来看一幅真实的有向图案例，如图所示，这是一幅有向图，它的各个强连通分量在图中用灰色标记；我们的操作是将每个强连通分量看成一个<strong>顶点（比较大而已）</strong>，那么会产生什么后果呢？<strong>我们的原始的有向图就会变成一个有向无环图！</strong></p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_32.png" width="200"/><h4>图6 有向无环图</h4></div><p>ps:想一想为什么不能存在环呢？因为前提我们把所有的强连通分量看成了一个个顶点，如果<code>顶点A</code>和<code>顶点B</code>之间存在环，那<code>A</code>和<code>B</code>就会构成一个更大的强连通分量！它们本应属于一个顶点！</p><p>在得到一幅有向无环图（DAG）之后，事情没有那么复杂了。现在，我们再回想一下我们的目的————<strong>在图一中，我们希望区域二先进行<code>dfs</code>，也就是箭头指向的区域先进行<code>dfs</code></strong>。在将一个个区域抽象成点后，问题归结于<strong>在一幅有向无环图中，我们要找到一种顺序，这种顺序的规则是箭头指向的顶点排在前</strong>！</p><p>到这儿，我们稍微好好想想，我们的任务就是找到一种进行<code>dfs</code>的顺序，这种顺序，是不是和我们在前面讲到的<strong>某种排序</strong>十分相似呢？我想你已经不难想到了，就是<strong>拓扑排序</strong>！但是<strong>和拓扑排序是完全相反的。</strong></p><p>我们把箭头理解为优先级，对于顶点A指向顶点B，则A的优先级高于B。那么对于拓扑排序，<strong>优先级高者在前</strong>；对于我们的任务，<strong>优先级低者在前</strong>（我们想要的结果就是dfs不会从优先级低的地方跑到优先级高的地方）</p><p>我们想要的结果如图所示：</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_33.png" width="200"/><h4>图7 有向无环图</h4></div><p>如果我们从<code>顶点1</code>开始进行<code>dfs</code>，依次向右，那么永远不会发生我们不希望的情况！因为箭头是单向的！</p><p>我想，到这儿，你应该差不多理解我的意思了。我们还有最后一个小问题————<strong>如何获取拓扑排序的反序？</strong></p><p>其实解决方法很简单：对于一个有向图<code>G</code>,我们先取反（reverse方法），将图<code>G</code>的所有边的顺序颠倒，然后获取取反后的图的<strong>逆后序排序（我们不能称为拓扑排序，因为真实情况是有环的）</strong>；最后，我们利用刚才获得的顶点顺序对原图<code>G</code>进行<code>dfs</code>即可，这时它的原理与上一篇文章无向图的完全一致！</p><p>最后，总结一下Kosaraju算法的实现步骤：</p><ul><li>1.在给定的一幅有向图 G 中，使用 DepthFirstOrder 来计算它的反向图 GR 的逆后序排列。</li><li>2.在 G 中进行标准的深度优先搜索，但是要按照刚才计算得到的顺序而非标准的顺序来访问<br/> 所有未被标记的顶点。</li></ul><p>具体的实现代码只在无向图的实现<code>CC类</code>中增加了两行代码（改变dfs的顺序）</p><p>最后，附上一幅具体的操作过程：</p><div style="text-align:center;"><img alt="ASIC Flow" src="/res/images/eda_algorithm/graph/graph_34.png" width="200"/><h4>图8 操作过程</h4></div><div class="language-c++ line-numbers-mode" data-ext="c++"><pre class="language-c++"><code>#include&lt;iostream&gt;
+#include&lt;cstdio&gt;
+#include&lt;vector&gt;
+#include&lt;cstring&gt;
+ 
+using namespace std;
+ 
+const int max_v=100;
+ 
+int V;
+vector&lt;int&gt;g[max_v];
+vector&lt;int&gt;rg[max_v];
+vector&lt;int&gt;vs;
+bool used[max_v];
+int cmp[max_v];
+ 
+void add_edge(int from,int to)
+{
+    g[from].push_back(to);
+    rg[to].push_back(from);
+}
+ 
+void dfs(int v)
+{
+    used[v]=true;
+    for(int i=0;i&lt;g[v].size();i++){
+        if(!used[g[v][i]]){
+            dfs(g[v][i]);
+        }
+    }
+    vs.push_back(v);
+}
+ 
+void rdfs(int v,int k)
+{
+    used[v]=true;
+    cmp[v]=k;
+    for(int i=0;i&lt;rg[v].size();i++){
+        if(!used[rg[v][i]]){
+            rdfs(rg[v][i],k);
+        }
+    }
+}
+ 
+int scc()
+{
+    memset(used,0,sizeof(used));
+    vs.clear();
+    for(int v=0;v&lt;V;v++){
+        if(!used[v]){
+            dfs(v);
+        }
+    }
+    memset(used,0,sizeof(used));
+    int k=0;
+    for(int i=vs.size()-1;i&gt;=0;i--){
+        if(!used[vs[i]]){
+            rdfs(vs[i],k++);
+        }
+    }
+    return k;
+}
+ 
+int main()
+{
+    scanf("%d",&amp;V);
+    int m;
+    scanf("%d",&amp;m);
+    int u,v;
+    for(int i=0;i&lt;m;i++){
+        scanf("%d%d",&amp;u,&amp;v);
+        add_edge(u,v);
+    }
+    int ans=scc();
+    printf("%d\n",ans);
+    return 0;
+}
+
+</code></pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><div class="ai-actions" style="margin-top:1.5rem"><a class="ai-button" href="./7_4_10_Floyd算法求多源最短路.html">← Floyd算法求多源最短路</a><a class="ai-button primary" href="./7_4_12_最小费用流.html">7.4.12 最小费用流 →</a></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-3" href="#_1-强连通的定义">1.强连通的定义</a><a class="level-3" href="#_2-强连通分量">2.强连通分量</a><a class="level-3" href="#_3-kosaraju算法">3.Kosaraju算法</a></aside></div></div></div></section>
+<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>邻近页面</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./7_4_10_Floyd算法求多源最短路.html"><span class="ai-pill">页面</span><h3>Floyd算法求多源最短路</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./7_4_12_最小费用流.html"><span class="ai-pill">页面</span><h3>7.4.12 最小费用流</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./7_4_1_图基础.html"><span class="ai-pill">页面</span><h3>7.4.1 图论基础</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./7_4_2_搜索回溯.html"><span class="ai-pill">页面</span><h3>7.4.2 搜索回溯</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./7_4_3_DFS算法与BFS算法.html"><span class="ai-pill">页面</span><h3>DFS算法</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./7_4_4_上下界网络流.html"><span class="ai-pill">页面</span><h3>7.4.4 上下界网络</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./7_4_5_二分图最大权匹配.html"><span class="ai-pill">页面</span><h3>7.4.5 二分图最大权匹配</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./7_4_6_二分图的最大匹配.html"><span class="ai-pill">页面</span><h3>二分图的最大匹配</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a></div></div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/aieda/">AiEDA →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

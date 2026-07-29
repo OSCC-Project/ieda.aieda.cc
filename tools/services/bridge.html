@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>External Tool Bridge · 外部工具桥接 | iEDA.ai</title>
+<meta content="为每个商业/开源外部工具提供独立的进程沙箱、协议化结果解析、版本探测与 license 管理。让 Agent 安全地调用非 iEDA 原生的工具。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">工具链</a><span>/</span><a href="/tools/services/">横向服务</a><span>/</span>External Tool Bridge</nav>
+<h1>External Tool Bridge · 安全的外部工具接入</h1>
+<p class="ai-lead">为每个商业/开源外部工具提供独立的进程沙箱、协议化结果解析、版本探测与 license 管理。让 Agent 安全地调用非 iEDA 原生的工具。</p>
+<div class="ai-doc-meta">
+<span>Agent Service · D0/DRAFT · Wave 0</span>
+<span class="ai-maturity-badge">规划中 · D0</span>
+<span>iEDA.ai L4</span>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>bridge — sandbox — protocol</span></div>
+<pre><span class="c"># sandboxed external tool invocation</span>
+<span class="p">$ bridge.call("magic", args=["drc", "check"])</span>
+<span class="ok">[sandbox] process isolated, mem=4G</span>
+<span class="ok">[parse]  DRC violations → structured</span>
+<span class="v">→ agent never touches raw tool I/O</span></pre>
+</div>
+</div></section>
+
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<h2 id="core">核心能力</h2>
+
+<h3 id="sandbox">1. Process Sandbox</h3>
+<p>每个外部工具运行在独立进程沙箱中，具备资源限制（CPU 核心数、内存上限、磁盘 IO 配额、运行时间上限）。沙箱间完全隔离，一个工具的崩溃不影响其他工具或 iEDA 主进程。支持容器化（Docker/Podman）和原生 cgroups 两种模式。</p>
+
+<h3 id="protocol">2. Protocol Adapter</h3>
+<p>标准化不同外部工具的输入/输出格式。每个 adapter 定义 <code>input_schema</code>（工具接受的参数与文件格式）和 <code>output_schema</code>（工具输出的结构化表示）。Adapter 负责将 iEDA 内部数据（iDB）转换为外部工具所需格式，以及将外部工具输出解析回 iEDA 内部表示。</p>
+
+<h3 id="version">3. Version Detection</h3>
+<p>自动探测外部工具版本与 capability。启动时查询工具的 <code>--version</code> 输出并解析为结构化版本号。维护 capability registry：某个功能在哪个版本引入、哪些参数在哪个版本废弃。Agent 调用前自动检查版本兼容性。</p>
+
+<h3 id="license">4. License Management</h3>
+<p>商业工具的 license 池化、租约与抢占。Agent 调用商业工具前需获取 license lease（带超时的租约）。支持优先级队列：高优先级任务可抢占低优先级 lease（需安全退出）。License 使用情况持续监控并记录审计日志。</p>
+
+<h3 id="parsing">5. Result Parsing</h3>
+<p>结构化解析外部工具的报告和日志。将工具原始输出（text/log/XML/JSON）解析为统一的<code>ToolResult</code> 对象，包含：<code>status</code>（success/warning/error）、<code>violations</code>（结构化违规列表）、<code>metrics</code>（数值化的度量指标）、<code>raw_log</code>（原始日志备份）。</p>
+
+<h2 id="invocation">Agent 调用方式</h2>
+
+<div class="ai-tabs">
+<button class="ai-tab active" data-tab="py">Python</button>
+<button class="ai-tab" data-tab="mcp">MCP</button>
+<button class="ai-tab" data-tab="tcl">Tcl</button>
+</div>
+
+<div class="ai-panel" id="panel-py">
+<pre><code>from ieda.agent import ExternalToolBridge, SandboxConfig
+
+bridge = ExternalToolBridge()
+
+# 注册外部工具 adapter
+bridge.register(
+    name="magic",
+    binary="/usr/local/bin/magic",
+    adapter="magic_adapter_v2",
+    sandbox=SandboxConfig(
+        cpu_cores=4, memory_gb=8, timeout_sec=3600,
+        isolation="docker"
+    )
+)
+
+# 版本探测
+version = bridge.detect_version("magic")
+# version: {major: 8, minor: 3, patch: 463, capabilities: [...]}
+
+# License 获取（商业工具）
+lease = bridge.acquire_license(
+    tool="genus", feature="Innovus_Impl_System", timeout_sec=7200
+)
+# lease: {id: "lease-42", expires: "2025-07-30T14:00:00", priority: "normal"}
+
+# 安全调用外部工具
+result = bridge.call(
+    tool="magic",
+    args=["drc", "check", "-design", "top"],
+    input_files={"/in/top.def": def_bytes},
+    sandbox=SandboxConfig(memory_gb=4)
+)
+# result: ToolResult {
+#   status: "success",
+#   violations: [{type: "min_width", layer: "m2", location: ...}],
+#   metrics: {total_drc: 12, elapsed_sec: 45.3}
+# }
+
+# 释放 license
+bridge.release_license(lease.id)</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-mcp" hidden>
+<pre><code>// MCP 协议：Agent 通过 Bridge 调用外部工具
+{
+  "method": "tools/call",
+  "params": {
+    "name": "bridge.execute",
+    "arguments": {
+      "tool": "magic",
+      "command": ["drc", "check", "-design", "top"],
+      "sandbox": {
+        "memory_gb": 8,
+        "cpu_cores": 4,
+        "timeout_sec": 3600
+      },
+      "license": {
+        "feature": "DRC_Engine",
+        "priority": "normal",
+        "timeout_sec": 7200
+      },
+      "callback": "agent.on_tool_complete"
+    }
+  }
+}</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-tcl" hidden>
+<pre><code># Tcl 接口：外部工具桥接
+ieda::bridge register -name magic -bin /usr/local/bin/magic
+
+ieda::bridge version magic
+# magic 8.3.463 (capabilities: drc extract lvs)
+
+ieda::bridge call magic -args {drc check -design top} -mem 8G -timeout 3600
+# result: success, 12 DRC violations, 45.3s
+
+ieda::bridge license acquire -tool genus -feature Innovus_Impl_System
+# lease-42 acquired, expires 2025-07-30T14:00:00</code></pre>
+</div>
+
+<h2 id="contract">输入/输出契约</h2>
+
+<table>
+<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>输入</td><td><code>tool</code></td><td>str</td><td>已注册的外部工具名称</td></tr>
+<tr><td>输入</td><td><code>args</code></td><td>list[str]</td><td>工具命令行参数</td></tr>
+<tr><td>输入</td><td><code>sandbox</code></td><td>SandboxConfig</td><td>资源限制与隔离配置</td></tr>
+<tr><td>输入</td><td><code>input_files</code></td><td>dict[str, bytes]</td><td>传递给工具的输入文件映射</td></tr>
+<tr><td>输入</td><td><code>license_feature</code></td><td>str</td><td>需要的 license feature 名称</td></tr>
+<tr><td>输出</td><td><code>result</code></td><td>ToolResult</td><td>结构化工具执行结果</td></tr>
+<tr><td>输出</td><td><code>output_files</code></td><td>dict[str, bytes]</td><td>工具产生的输出文件</td></tr>
+<tr><td>输出</td><td><code>sandbox_stats</code></td><td>dict</td><td>沙箱资源使用统计</td></tr>
+</tbody>
+</table>
+
+<h2 id="related">相关资源</h2>
+<div class="ai-child-grid">
+<a class="ai-child-card" href="/tools/services/"><strong>Interface</strong><span>工具间接口与协议</span></a>
+<a class="ai-child-card" href="/tools/ieda-platform/"><strong>Platform</strong><span>统一平台与基础设施</span></a>
+<a class="ai-child-card" href="/tools/services/tech.html"><strong>Technology Knowledge</strong><span>PDK 语义与工艺能力</span></a>
+</div>
+
+</article>
+<aside class="ai-toc ai-reveal">
+<h2>目录</h2>
+<a href="#core">核心能力</a>
+<a class="level-3" href="#sandbox">Process Sandbox</a>
+<a class="level-3" href="#protocol">Protocol Adapter</a>
+<a class="level-3" href="#version">Version Detection</a>
+<a class="level-3" href="#license">License Management</a>
+<a class="level-3" href="#parsing">Result Parsing</a>
+<a href="#invocation">Agent 调用方式</a>
+<a href="#contract">输入/输出契约</a>
+<a href="#related">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

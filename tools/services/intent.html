@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Intent Scenario · 设计意图管理 | iEDA.ai</title>
+<meta content="SDC/UPF/MMMC/dont-touch 的版本化存储与完整性审计。设计意图是独立真值，Agent 不能把修改目标和修改约束混在一起。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">工具链</a><span>/</span><a href="/tools/services/">横向服务</a><span>/</span>Intent Scenario</nav>
+<h1>Intent Scenario · 不可变设计意图</h1>
+<p class="ai-lead">SDC/UPF/MMMC/dont-touch 的版本化存储与完整性审计。设计意图是独立真值——Agent 不能把"修改目标"和"修改约束"混在一起。</p>
+<div class="ai-doc-meta">
+<span>Agent Service · D0/DRAFT · Wave 0</span>
+<span class="ai-maturity-badge">规划中 · D0</span>
+<span>iEDA.ai L4</span>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>intent — immutable truth</span></div>
+<pre><span class="c"># intent is immutable source of truth</span>
+<span class="p">$ intent.store("sdc/v2", sdc_constraints)</span>
+<span class="ok">[audit] version v2 committed</span>
+<span class="ok">[check] MMMC completeness: PASS</span>
+<span class="v">→ agent proposals never bypass intent</span></pre>
+</div>
+</div></section>
+
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<h2 id="core">核心能力</h2>
+
+<h3 id="storage">1. Intent Storage</h3>
+<p>不可变版本化的设计意图存储。每次 SDC/UPF/MMMC 更新产生新版本（append-only），旧版本永久可追溯。存储结构区分<strong>设计目标</strong>（target frequency、area budget）与<strong>设计约束</strong>（clock period、max transition），防止 Agent 混淆二者。</p>
+
+<h3 id="completeness">2. Completeness Check</h3>
+<p>MMMC 约束完整性验证：检查每个 corner/mode 是否绑定了完整的时钟定义、输入/输出延迟、驱动/负载模型。缺失约束生成<code>WARNING</code> 级别 lint 报告，允许流程继续但标记设计状态为 <code>incomplete</code>。</p>
+
+<h3 id="audit">3. Audit Trail</h3>
+<p>每次意图修改写入可审计的 immutability log：<code>who</code>（Agent/User/Script）、<code>when</code>（timestamp）、<code>what</code>（diff）、<code>why</code>（关联的 proposal ID）。日志为 append-only，支持按时间范围和 proposal 过滤。</p>
+
+<h3 id="isolation">4. Constraint Isolation</h3>
+<p>Agent proposal 不能绕过意图层直接修改约束文件。所有约束变更必须通过 Intent Scenario 的 <code>propose()</code> 接口。Proposal 进入 pending 状态，需经过 Gate 评估和人工/自动审批后写入。</p>
+
+<h3 id="reduction">5. Scenario Reduction</h3>
+<p>从全 MMMC 场景中选取代表性子集，基于 corner 间的相关性分析和 user-specified 优先级。支持<code>worst-case</code>（仅保留最差 corner）、<code>representative</code>（基于聚类选取代表性 corner）、<code>full</code>（全部保留）三种模式。</p>
+
+<h2 id="invocation">Agent 调用方式</h2>
+
+<div class="ai-tabs">
+<button class="ai-tab active" data-tab="py">Python</button>
+<button class="ai-tab" data-tab="mcp">MCP</button>
+<button class="ai-tab" data-tab="tcl">Tcl</button>
+</div>
+
+<div class="ai-panel" id="panel-py">
+<pre><code>from ieda.agent import IntentStore, IntentVersion
+
+store = IntentStore(db=current_idb)
+
+# 存储新版本（append-only）
+ver = store.store(
+    name="sdc",
+    content=sdc_bytes,
+    metadata={"source": "user", "proposal_id": "prop-v7"}
+)
+
+# 完整性检查
+report = store.check_completeness(ver.hash)
+# report.missing: [{"corner": "wc_cmax", "missing": ["input_delay"]}]
+
+# 查询历史
+history = store.history("sdc", since=ver.hash)
+# history.versions: [v1, v2, v3]
+
+# Agent proposal——必须通过 intend 层
+intent_store.propose(
+    constraint="set_clock_period",
+    new_value="1.2ns",
+    reason="timing closure requires freq reduction",
+    proposal_id="prop-v8"
+)  # → pending, requires gate approval</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-mcp" hidden>
+<pre><code>// MCP 协议：Agent 通过 intent 层读写约束
+{
+  "method": "tools/call",
+  "params": {
+    "name": "intent.propose",
+    "arguments": {
+      "constraint": "set_clock_period",
+      "current_value": "1.0ns",
+      "proposed_value": "1.2ns",
+      "reason": "timing closure requires frequency relaxation",
+      "impact_analysis": {
+        "affected_corners": ["wc_cmax"],
+        "regression_risk": "low"
+      }
+    }
+  }
+}</code></pre>
+</div>
+
+<div class="ai-panel" id="panel-tcl" hidden>
+<pre><code># Tcl 接口：版本化意图管理
+ieda::intent store -name sdc -file ./constraints/v3.sdc
+
+ieda::intent check -name sdc -mode completeness
+# → MMMC completeness: WARNING - input_delay missing for wc_cmax
+
+ieda::intent history -name sdc
+# v1  2025-01-15  user:initial
+# v2  2025-03-22  agent:prop-v7 (approved)
+# v3  2025-06-10  user:update corner</code></pre>
+</div>
+
+<h2 id="contract">输入/输出契约</h2>
+
+<table>
+<thead><tr><th>方向</th><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>输入</td><td><code>name</code></td><td>str</td><td>意图集合名称（sdc / upf / mmc）</td></tr>
+<tr><td>输入</td><td><code>content</code></td><td>bytes</td><td>约束文件原始内容</td></tr>
+<tr><td>输入</td><td><code>metadata</code></td><td>dict</td><td>来源、关联 proposal ID</td></tr>
+<tr><td>输入</td><td><code>proposal</code></td><td>IntentProposal</td><td>Agent 提交的约束修改提案</td></tr>
+<tr><td>输出</td><td><code>version</code></td><td>IntentVersion</td><td>不可变版本对象（hash、timestamp）</td></tr>
+<tr><td>输出</td><td><code>completeness_report</code></td><td>dict</td><td>每个 corner/mode 的约束覆盖状态</td></tr>
+<tr><td>输出</td><td><code>audit_log</code></td><td>list[AuditEntry]</td><td>可审计的修改记录</td></tr>
+</tbody>
+</table>
+
+<h2 id="related">相关资源</h2>
+<div class="ai-child-grid">
+<a class="ai-child-card" href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a class="ai-child-card" href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书管理</span></a>
+<a class="ai-child-card" href="/tools/ieda-tools/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+</div>
+
+</article>
+<aside class="ai-toc ai-reveal">
+<h2>目录</h2>
+<a href="#core">核心能力</a>
+<a class="level-3" href="#storage">Intent Storage</a>
+<a class="level-3" href="#completeness">Completeness Check</a>
+<a class="level-3" href="#audit">Audit Trail</a>
+<a class="level-3" href="#isolation">Constraint Isolation</a>
+<a class="level-3" href="#reduction">Scenario Reduction</a>
+<a href="#invocation">Agent 调用方式</a>
+<a href="#contract">输入/输出契约</a>
+<a href="#related">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

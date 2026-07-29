@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iFP-版图规划 | iEDA.ai</title>
+<meta content="git clone --recursive cd iEDA mkdir build cd build cmake .. make" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到正文</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">tools</a><span>/</span><a href="/tools/ieda-tools/">ieda tools</a><span>/</span><span>ifp</span></nav>
+<span class="ai-eyebrow">工具链 · DOC</span>
+<h1>iFP-版图规划</h1>
+<p class="ai-lead">git clone --recursive cd iEDA mkdir build cd build cmake .. make</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/tools/">工具链</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>doc — ifp</span></div>
+<pre><span class="c"># open iEDA stack</span>
+<span class="p">$ ieda open ifp</span>
+<span class="ok">[nav ] module linked         ok</span>
+<span class="ok">[docs] pages indexed         ok</span>
+<span class="ok">[ai  ] state exportable      ok</span>
+<span class="v">→ continue exploring</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>10</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
+</div></section>
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><a class="" href="/tools/ieda-tools/icts.html">iCTS-时钟树综合</a><a class="" href="/tools/ieda-tools/idrc.html">iDRC-设计规则检查</a><a class="active" href="/tools/ieda-tools/ifp.html">iFP-版图规划</a><a class="" href="/tools/ieda-tools/imap.html">iMap-工艺映射</a><a class="" href="/tools/ieda-tools/ino.html">iNO 功能文档</a><a class="" href="/tools/ieda-tools/ipa.html">iPower用户手册</a><a class="" href="/tools/ieda-tools/ipdn.html">iPDN-电源网络规划</a><a class="" href="/tools/ieda-tools/ipl.html">iPL布局工具介绍</a><a class="" href="/tools/ieda-tools/irt.html">iRT 介绍</a><a class="" href="/tools/ieda-tools/ista.html">iSTA用户指南</a><a class="" href="/tools/ieda-tools/ito.html">iTO 功能文档</a></aside><div class="ai-doc-main"><div class="ai-doc-layout no-toc"><article class="ai-doc ai-reveal"><h2 id="fp-tcl命令使用手册" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#fp-tcl命令使用手册">#</a> <strong>FP_TCL命令使用手册</strong></h2><p><strong>Dependencies</strong></p><ul><li>sudo apt-get install libunwind-dev</li><li>sudo apt-get install libspdlog-dev(env : ubuntu20.04)</li><li>sudo apt-get install boost 1.71</li><li>sudo apt-get install eigen</li></ul><p><strong>Build</strong></p><p>git clone --recursive<br/> cd iEDA<br/> mkdir build<br/> cd build<br/> cmake ..<br/> make</p><p><strong>Run</strong></p><p>cd iEDA/bin</p><p>./FP gtest.tcl</p><p><strong>工具更新</strong></p><p>cd iEDA</p><p>git pull</p><p>rm -rf build</p><p>mkdir build</p><p>cd build</p><p>cmake ..</p><p>make</p><p><strong>#1.init_floorplan</strong></p><ul><li>-die_area die的面积，一个字符串，以空格区分每个值，此处的值为没有乘DBU的</li><li>-core_area core的面积，一个字符串，以空格区分每个值，此处的值为没有乘DBU的</li><li>-core_site core的site选取</li><li>-io_site 针对110工艺，此处为<strong>可选参数</strong>，会默认选择“IOSite”</li></ul><p><strong>##示例：</strong></p><p>set DIE_AREA "0.0 0.0 2843 2843"</p><p>set CORE_AREA "150 150 2693 2693"</p><p>set PLACE_SITE HD_CoreSite</p><p>set IO_SITE IOSite</p><p>init_floorplan \</p><p>​ -die_area $DIE_AREA \</p><p>​ -core_area $CORE_AREA \</p><p>​ -core_site $PLACE_SITE \</p><p>​ -io_site $IO_SITE</p><p><strong>#2.placeInst</strong></p><p>已测试的功能包括：</p><ol><li>摆放IOCELL</li><li>摆放电源CELL</li><li>摆放IOFILLER</li><li>摆放CORNER</li></ol><p>在摆放以上四种时，会进行摆放检查，规则是是否按照IOSite摆放以及是否在DIE BOUNDARY上</p><p>5.摆放标准单元</p><ul><li>-inst_name instance的名字</li><li>-llx 左下角横坐标，此时的数值是绝对坐标，即需设置乘过DBU的值</li><li>-lly 左下角纵坐标</li><li>-orient 朝向，可使用（N，S，W，E）或（R0，R180，R90，R270）</li><li>-cellmaster cell的种类</li></ul><p><strong>##示例：</strong></p><p>placeInst <br/> -inst_name u0_clk <br/> -llx 0 <br/> -lly 2510940 <br/> -orient E <br/> -cellmaster PX1W</p><p><strong>#3.placePort</strong></p><p>该命令只针对与IOCELL连接的IOPIN的port生成，电源CELL的port不使用该接口</p><ul><li>-pin_name iopin名字<br/> ​- -offset_x 相对于所连接的IOCELL的左下角坐标的偏移量，此处需设置绝对长度，即乘过DBU之后的值<br/> ​- -offset_y 相对于所连接的IOCELL的左下角坐标的偏移量，此处需设置绝对长度，即乘过DBU之后的值<br/> ​- -width 矩形宽度，相对于所连接的IOCELL的左下角坐标的偏移量，此处需设置绝对长度，即乘过DBU之后的值<br/> ​- -height 矩形高度，相对于所连接的IOCELL的左下角坐标的偏移量，此处需设置绝对长度，即乘过DBU之后的值<br/> ​- -layer 所在的层的名字</li></ul><p><strong>##示例：</strong></p><p>placePort <br/> -pin_name osc_in_pad <br/> -offset_x 9000 <br/> -offset_y 71500 <br/> -width 58000 <br/> -height 58000 <br/> -layer ALPA</p><p><strong>#4.placeIoFiller</strong></p><p>摆放IOFiller，支持四个边自动填充</p><p>必选参数：-filler_types IOFiller的种类</p><p>可选参数：</p><ul><li>-prefix 生成的filler的名字的前缀，默认为IOFill</li><li>-edge 设定在哪一个边填充，不设置则为全局填充</li><li>-begin_pos 设定在某边某一个线段内进行填充，如果不设置，则默认该边全部填充</li><li>-end_pos 此处begin与pos的值为double，为没有乘DBU之前的值，与init类似</li></ul><p><strong>##示例：</strong></p><p>placeIoFiller <br/> -filler_types "PFILL50W PFILL20W PFILL10W PFILL5W PFILL2W PFILL01W PFILL001W"</p><p>​ #-prefix</p><p>​ #-edge</p><p>​ #-begin_pos</p><p>​ #-end_pos</p><p><strong>#5.tapcell</strong></p><p>放置tapcell以及endcap</p><ul><li>-tapcell 设置tapcell的种类</li><li>-distance 32.5 设置tapcell的间距，此处为没有乘DBU的值</li><li>-endcap endcap的种类</li></ul><p><strong>##示例：</strong></p><p>tapcell <br/> -tapcell LVT_FILLTIEHD <br/> -distance 32.5 <br/> -endcap LVT_F_FILLHD1</p><p><strong>#6.global_net_connect</strong></p><p>创建电源net</p><ul><li>-net_name 电源网络名称</li><li>-instance_pin_name instance连接该网络的pin的名称。当前还不支持指定某些instance的该pin连接到该电源网络，默认为全局含有该pin的instance都连接到该网络</li><li>-is_power 需设置为1或0： 1代表use power，0代表use ground</li></ul><p><strong>##示例：</strong></p><p>global_net_connect <br/> -net_name VDD <br/> -instance_pin_name VDD <br/> -is_power 1</p><p>global_net_connect <br/> -net_name VDD <br/> -instance_pin_name VDDIO <br/> -is_power 1</p><p>global_net_connect <br/> -net_name VSS <br/> -instance_pin_name VSS <br/> -is_power 0</p><p><strong>#7.add_pdn_io</strong></p><p>为电源NET添加IOPIN</p><ul><li>-net_name 电源网络名称</li><li>-direction 参数（INPUT、OUTPUT、INOUT、FEEDTHRU、OUTTRI），pin的数据direction</li><li>-pin_name 可选参数，默认为电源网络名称</li></ul><p><strong>##示例：</strong></p><p>add_pdn_io <br/> -net_name VDD <br/> -direction INOUT</p><p>​ #-pin_name VDD</p><p><strong>#8.place_pdn_Port</strong></p><p>为电源网络的IOPIN添加PORT</p><ul><li>-pin_name iopin名字</li><li>-io_cell_name io io cell的名字</li><li>-offset_x 相对io cell的port矩形的左下角坐标</li><li>-offset_y 相对io cell的port矩形的左下角坐标</li><li>-width 矩形宽度</li><li>-height 矩形高度</li><li>-layer port所属绕线层</li></ul><p><strong>##示例：</strong></p><p>place_pdn_Port <br/> -pin_name VDD <br/> -io_cell_name xxx<br/> -offset_x 10 <br/> -offset_y 10 <br/> -width 100 <br/> -height 100 <br/> -layer ALPA</p><p>place_pdn_Port <br/> -pin_name VDD <br/> -io_cell_name xxx<br/> -offset_x 20 <br/> -offset_y 20 <br/> -width 200 <br/> -height 200 <br/> -layer ALPA 这两个命令可以为VDD pin添加两个port</p> ![image-20211028162925571](pic/image-20211028162925571.png) <p><strong>#9.create_grid</strong></p><p>生成标准单元供电线，会生成绕线信息</p><ul><li>-layer_name 生成电源网格的层</li><li>-net_name_power power net name</li><li>-net_name_ground ground net name</li><li>-width 线宽。是没有乘DBU的数值</li><li>-offset 相对于core边界的偏移量，建议设置为0，仅测试过偏移为0的情况。是没有乘DBU的数值</li></ul><p><strong>##示例：</strong></p><p>create_grid <br/> -layer_name "METAL1" <br/> -net_name_power VDD <br/> -net_name_ground VSS <br/> -width 0.24 <br/> -offset 0</p><p><strong>#10.create_stripe</strong></p><p>生成标准单元条形电源线</p><ul><li>-layer_name 生成电源线的层</li><li>-net_name_power power net name</li><li>-net_name_ground ground net name</li><li>-width 线宽。是没有乘DBU的数值</li><li>-pitch 同类型电源线的间距。对于标准单元来说，同层的power线与ground线间距为0.5*pitch</li><li>-offset 相对于core边界的偏移量。是没有乘DBU的数值</li></ul><p><strong>##示例：</strong></p><p>create_stripe <br/> -layer_name "METAL5" <br/> -net_name_power VDD <br/> -net_name_ground VSS <br/> -width 1.64 <br/> -pitch 13.12 <br/> -offset 3.895</p><p><strong>#11.connect_two_layer</strong></p><p>连接指定的两层的电源线</p><ul><li>-layers ：可以一对一对的输入，也可以将全部需要连接的层信息一起输入</li></ul><p><strong>##示例：</strong></p><p>set connect1 "METAL1 METAL4" <br/> set connect2 "METAL4 METAL5" <br/> set connect3 "METAL5 METAL6" <br/> set connect4 "METAL6 METAL7" <br/> set connect5 "METAL7 METAL8" <br/> set connect6 "METAL8 ALPA" <br/> connect_two_layer <br/> -layers [concat $connect1 ​$connect2 ​$connect3 ​$connect4 ​$connect5 $connect6]</p><ol><li>connect_two_layer <br/> -layers [concat $connect1 $connect2]</li><li>connect_two_layer <br/> -layers "METAL1 METAL4"<br/> connect_two_layer <br/> -layers "METAL4 METAL5" <strong>序号1，2的效果是一样的</strong></li></ol><p><strong>PS：被连接的两层需要含有电源线</strong></p><p><strong>#12.connect_io_pin_to_pdn</strong></p><p>将电源NET的IOPIN的Port连接至Core内电源线。(会对Port的坐标进行检查)</p><ul><li>-point_list 连接关系所经过的拐角处的坐标点（起点和终点的坐标也需要有），也可以只输入起点和终点坐标</li><li>-layer 想要进行连线的层</li></ul><p><strong>##示例：</strong><br/> connect_io_pin_to_pdn <br/> -point_list "998 2802 915 2598" <br/> -layer METAL1</p><p><strong>#13.connect_pdn_stripe</strong></p><ul><li>-point_list 连接关系所经过的拐角处的坐标点（起点和终点的坐标也需要有）</li><li>-net_name 想要连接到的电源网络的名称</li><li>-layer 想要进行连线的层<br/><strong>##示例：</strong><br/> connect_pdn_stripe <br/> -point_list "2675.606 1998.707 2680.606 1998.707 2680.606 1892.165 2803.686 1892.165" <br/> -net_name VDD <br/> -layer ALPA</li></ul><p>connect_pdn_stripe <br/> -point_list "2675.606 1998.707 2680.606 1998.707" <br/> -net_name VDD <br/> -layer ALPA <br/> -width 100<br/> connect_pdn_stripe <br/> -point_list "2680.606 1892.165 2803.686 1892.165" <br/> -net_name VDD <br/> -layer ALPA <br/> -width 100</p><p><strong>#14. add_segment_via</strong><br/> 给电源线增加通孔</p><ul><li>-net_name 电源线的名称</li><li>-layer 通孔所在层</li><li>-top_layer metal层 top层</li><li>-bottom_layer metal层 bottom层<br/> ​- -offset_x 相对于所连接的IOCELL的左下角坐标的偏移量，此处需设置绝对长度，即乘过DBU之后的值<br/> ​- -offset_y 相对于所连接的IOCELL的左下角坐标的偏移量，此处需设置绝对长度，即乘过DBU之后的值<br/> ​- -width 矩形宽度，相对于所连接的IOCELL的左下角坐标的偏移量，此处需设置绝对长度，即乘过DBU之后的值<br/> ​- -height 矩形高度，相对于所连接的IOCELL的左下角坐标的偏移量，此处需设置绝对长度，即乘过DBU之后的值</li></ul><p><strong>##示例：</strong></p><p>add_segment_via <br/> -net_name VDD <br/> -layer VIA45 <br/> -offset_x 9000 <br/> -offset_y 71500 <br/> -width 58000 <br/> -height 58000</p><p>add_segment_via <br/> -net_name VDD <br/> -layer VIA45 <br/> -offset_x 10000 <br/> -offset_y 81500 <br/> -width 58000 <br/> -height 58000</p><p>add_segment_via <br/> -net_name VDD <br/> -top_layer METAL8 <br/> -bottom_layer METAL1 <br/> -offset_x 10000 <br/> -offset_y 81500 <br/> -width 58000 <br/> -height 58000</p><p>add_segment_via <br/> -net_name VDDIO <br/> -top_layer METAL8 <br/> -bottom_layer METAL1 <br/> -offset_x 10000 <br/> -offset_y 81500 <br/> -width 58000 <br/> -height 58000</p><p><strong>#15.add_segment_stripe</strong></p><ul><li>-point_list 生成stripe的连接点，当连接点个数大于2时，前后两个连接点两两生成stripe，</li><li>-net_name 想要连接到的电源网络的名称</li><li>-layer 想要进行连线的层</li><li>-width 指定线宽<br/> add_segment_stripe <br/> -point_list "2680.606 1892.165 2803.686 1892.165" <br/> -net_name VDDIO <br/> -layer ALPA <br/> -width 100</li></ul><p>add_segment_stripe <br/> -point_list "1680.606 2892.165 2803.686 2892.165 2803.686 1792.165" <br/> -net_name VDDIO <br/> -layer ALPA <br/> -width 100</p><p>add_segment_stripe <br/> -point_begin "3680.606 2892.165" <br/> -layer_start METAL4 <br/> -point_end "4680.606 2892.165" <br/> -layer_end METAL8 <br/> -net_name VDDIO <br/> -via_width 100 <br/> -via_height 200</p><p><strong>#16. read_lef</strong></p><p>读入lef文件，以字符串列表的形式读入</p><p><strong>##示例：</strong></p><p>read_lef "../../Designs/scc011u_8lm_1tm_thin_ALPA/scc011u_8lm_1tm_thin_ALPA.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/scc011ums_hd_lvt.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/S013PLLFN_8m_V1_2_1.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/SP013D3WP_V1p7_8MT.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/S011HD1P256X32M2B0.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/S011HD1P512X58M2B0.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/S011HD1P1024X64M4B0.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/S011HD1P256X8M4B0.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/S011HD1P512X73M2B0.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/S011HD1P128X21M2B0.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/S011HD1P512X19M4B0.lef <br/> ../../Designs/scc011u_8lm_1tm_thin_ALPA/S011HDSP4096X64M8B0.lef "</p><p><strong>#17.read_def</strong></p><p>读入def文件，以字符串的形式读入</p><p><strong>##示例：</strong></p><p>read_def "./asic_top.def";</p><p><strong>#18.write_def</strong></p><p>写出def文件。参数为写出的文件路径。</p><p><strong>##示例：</strong></p><p>​ write_def "iEDA_FP.def"</p><p>​</p><p>​</p><p>使用要点</p><p>#1.建议在所有pdn操作之前插入tapcell</p><p>#2.建议按照手册的顺序执行命令</p><div class="ai-actions" style="margin-top:1.5rem"><a class="ai-button" href="./idrc.html">← iDRC-设计规则检查</a><a class="ai-button primary" href="./imap.html">iMap-工艺映射 →</a></div></article></div></div></div></section>
+<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>邻近页面</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./icts.html"><span class="ai-pill">页面</span><h3>iCTS-时钟树综合</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./idrc.html"><span class="ai-pill">页面</span><h3>iDRC-设计规则检查</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./imap.html"><span class="ai-pill">页面</span><h3>iMap-工艺映射</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ino.html"><span class="ai-pill">页面</span><h3>iNO 功能文档</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ipa.html"><span class="ai-pill">页面</span><h3>iPower用户手册</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./ipdn.html"><span class="ai-pill">页面</span><h3>iPDN-电源网络规划</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ipl.html"><span class="ai-pill">页面</span><h3>iPL布局工具介绍</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./irt.html"><span class="ai-pill">页面</span><h3>iRT 介绍</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a></div></div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/aieda/">AiEDA →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

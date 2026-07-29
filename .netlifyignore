@@ -1,0 +1,15 @@
+dist.tgz
+.git
+_preview_deploy
+node_modules
+*.map
+search-pro.worker.js
+service-worker.js
+service-worker.js.map
+workbox-*.js
+workbox-*.js.map
+generate-ai-pages.mjs
+verify-ai-pages.py
+.user.ini
+res/papers
+res/slides

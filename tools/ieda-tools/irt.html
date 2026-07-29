@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iRT | iEDA.ai</title>
+<meta content="布线是继布局和时钟树综合之后的重要物理实施任务，其内容是将分布在芯片核内的模块，标准单元和输入输出接口单元按逻辑关系进行互连，并为满足各种约束条件进行优化。iRT是iEDA课题组针对布线阶段设计的一款布线器，其内部集成了全局布线和详细布线。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到正文</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">tools</a><span>/</span><a href="/tools/ieda-tools/">ieda tools</a><span>/</span><span>irt</span></nav>
+<span class="ai-eyebrow">工具链 · DOC</span>
+<h1>iRT</h1>
+<p class="ai-lead">布线器：引脚访问、全局布线、轨道分配与 DRC 驱动详细布线。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/tools/">工具链</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>doc — irt</span></div>
+<pre><span class="c"># open iEDA stack</span>
+<span class="p">$ ieda open irt</span>
+<span class="ok">[nav ] module linked         ok</span>
+<span class="ok">[docs] pages indexed         ok</span>
+<span class="ok">[ai  ] state exportable      ok</span>
+<span class="v">→ continue exploring</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>10</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
+</div></section>
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><a class="" href="/tools/ieda-tools/icts.html">iCTS-时钟树综合</a><a class="" href="/tools/ieda-tools/idrc.html">iDRC-设计规则检查</a><a class="" href="/tools/ieda-tools/ifp.html">iFP-版图规划</a><a class="" href="/tools/ieda-tools/imap.html">iMap-工艺映射</a><a class="" href="/tools/ieda-tools/ino.html">iNO 功能文档</a><a class="" href="/tools/ieda-tools/ipa.html">iPower用户手册</a><a class="" href="/tools/ieda-tools/ipdn.html">iPDN-电源网络规划</a><a class="" href="/tools/ieda-tools/ipl.html">iPL布局工具介绍</a><a class="active" href="/tools/ieda-tools/irt.html">iRT 介绍</a><a class="" href="/tools/ieda-tools/ista.html">iSTA用户指南</a><a class="" href="/tools/ieda-tools/ito.html">iTO 功能文档</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal">
+<p><img alt="iRT" src="/res/images/tools/tool/resources/iRT.jpg" style="max-width:100%"/></p>
+<h2>解决什么问题</h2>
+<p>布局与时钟树之后，需要把模块、标准单元与 IO 按逻辑关系互连，并在拥塞、规则与时序约束下优化。iRT 是 iEDA.ai 的布线器，集成全局布线与详细布线，面向可签核互连。</p>
+<h2>软件结构</h2>
+<ul>
+<li><strong>API</strong>：Tcl / 多语言接口驱动</li>
+<li><strong>data manager</strong>：顶层数据管理，挂接 iDB</li>
+<li><strong>pin_accessor</strong>：为 pin 分配 access 点</li>
+<li><strong>global_router</strong>：以 GCell 为单位的三维全局布线</li>
+<li><strong>track_assigner</strong>：轨道分配</li>
+<li><strong>detailed_router</strong>：DRC 驱动的详细布线</li>
+<li><strong>solver</strong>：Flute Steiner、三维 A* 等</li>
+</ul>
+<h2>相关产品与研究</h2>
+<p>签核检查见 <a href="/tools/ieda-tools/idrc.html">iDRC</a>；学习加速见 <a href="/research/papers/items/j10.html">AiDRC</a> 与 <a href="/aieda/model/aist.html">AiST</a>。布线前后状态均可经 AiEDA 导出。</p>
+</article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-2" href="#背景">背景</a><a class="level-2" href="#软件结构">软件结构</a><a class="level-3" href="#api-多种语言的irt接口">API：多种语言的iRT接口</a><a class="level-3" href="#data-manager-顶层数据管理器">data manager：顶层数据管理器</a><a class="level-3" href="#module-算法主要模块">module：算法主要模块</a><a class="level-3" href="#solver-布线时可以使用的求解器">solver：布线时可以使用的求解器</a><a class="level-3" href="#utility-工具模块">utility：工具模块</a></aside></div></div></div></section>
+<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>邻近页面</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./icts.html"><span class="ai-pill">页面</span><h3>iCTS-时钟树综合</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./idrc.html"><span class="ai-pill">页面</span><h3>iDRC-设计规则检查</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ifp.html"><span class="ai-pill">页面</span><h3>iFP-版图规划</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./imap.html"><span class="ai-pill">页面</span><h3>iMap-工艺映射</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ino.html"><span class="ai-pill">页面</span><h3>iNO 功能文档</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./ipa.html"><span class="ai-pill">页面</span><h3>iPower用户手册</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ipdn.html"><span class="ai-pill">页面</span><h3>iPDN-电源网络规划</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./ipl.html"><span class="ai-pill">页面</span><h3>iPL布局工具介绍</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a></div></div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/aieda/">AiEDA →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en-US">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Lagrangian interpolation | iEDA.ai</title>
+<meta content="Using polynomials as a tool to study interpolation is called algebraic interpolation. The basic problem is: given the function value of the function at different points on the interval, find a polynomial of at least multiple degrees: Make it have the same value as at a given point, that is, satisfy the interpolation condition:" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">Skip to main content</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/train/">train</a><span>/</span><a href="/en/train/eda/">eda</a><span>/</span><a href="/en/train/eda/algorithm-data/">algorithm data</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/">Part 7 algorithm</a><span>/</span><a href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/">7 3 math</a><span>/</span><span>Lagrangian interpolation</span></nav>
+<span class="ai-eyebrow">LEARN · DOC</span>
+<h1>拉格朗日插值</h1>
+<p class="ai-lead">Using polynomials as a tool to study interpolation is called algebraic interpolation. The basic problem is: given the function value of the function at different points on the interval, find a polynomial of at least multiple degrees: Make it have the same value as at a given point, that is, satisfy the interpolation condition:</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">Read docs →</a>
+<a class="ai-button" href="/en/tools/">Toolchain</a>
+</div>
+<div class="ai-doc-meta"><span>Open EDA</span><span>AI-ready</span><span>Community docs</span><span>Live TOC</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>doc — 拉格朗日插值</span></div>
+<pre><span class="c"># open iEDA stack</span>
+<span class="p">$ ieda open 拉格朗日插值</span>
+<span class="ok">[nav ] module linked         ok</span>
+<span class="ok">[docs] pages indexed         ok</span>
+<span class="ok">[ai  ] state exportable      ok</span>
+<span class="v">→ continue exploring</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>12</strong><span>Pages here</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>Open flow</span></div><div class="ai-metric"><strong>AI</strong><span>Exportable state</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>License</span></div></div>
+</div></section>
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>In this section</h2><div class="group">iEDA Course Track</div><a href="/en/train/course/">Overview</a><a class="" href="/en/train/course/digital_circuit/logic_synthesis.html">Logic Synthesis</a><a class="" href="/en/train/course/digital_circuit/physical_design.html">Physical Design</a><a class="" href="/en/train/course/digital_circuit/timing_power.html">Timing &amp; Power</a><a class="" href="/en/train/course/photonic_IC/device.html">Photonic Devices</a><a class="" href="/en/train/course/photonic_IC/layout.html">Photonic Layout</a><div class="group">EDA Basic</div><a href="/en/train/eda/">Overview</a><a class="" href="/en/train/eda/algorithm-data/Part_6-data_structure/6_1_vector.html">Vector</a><a class="" href="/en/train/eda/algorithm-data/Part_6-data_structure/6_2_matrix.html">matrix</a><a class="" href="/en/train/eda/algorithm-data/Part_6-data_structure/6_3_heap.html">6.3 Heap</a><a class="" href="/en/train/eda/algorithm-data/Part_6-data_structure/6_4_AVL-tree.html">AVL tree</a><a class="" href="/en/train/eda/algorithm-data/Part_6-data_structure/6_5_binary-search-tree.html">6.5 Binary search tree</a><a class="" href="/en/train/eda/algorithm-data/Part_6-data_structure/6_6_KD-tree.html">6.6 KD tree</a><a class="" href="/en/train/eda/algorithm-data/Part_6-data_structure/6_7_partition_tree.html">Partition tree</a><a class="" href="/en/train/eda/algorithm-data/Part_6-data_structure/6_8_segement_tree.html">Basic concepts</a><a class="" href="/en/train/eda/algorithm-data/Part_6-data_structure/test.html">Data Structure Test</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/多边形三角剖分 (Triangulation).html">Polygon triangulation (Triangulation)</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/扫描线 (sweep line)算法.html">7.1.3 Off scanning line</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/扫描线.html">scan line</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/几何规划.html">geometric programming</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/区间DP.html">7.2.4 Interval DP</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/整数规划.html">7.2.2 Integer programming</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/树形DP.html">7.2.3 Tree DP</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/状态压缩DP.html">7.2.5 State Compression DP</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/背包DP.html">7.2.1 Knapsack problem</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/FFT.html">FFT Fast Fourier</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/康托展开.html">Cantor expansion</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/张量.html">Tensor</a><a class="active" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/拉格朗日插值.html">Lagrangian interpolation</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数值优化SIMD.html">Numerical Optimization SIMD</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（1）排列组合基础.html">Number sequence (1) Basics of permutation and combination</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（2）卡特兰数.html">Sequence (2) Cattleya number</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（3）第一类斯特林数.html">Sequence (3) Stirling numbers of the first kind</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（4）第二类斯特林数.html">Sequence (4) Stirling number of the second kind</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/求凸包.html">convex hull</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/牛顿迭代法.html">Newton's iteration method</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/特征多项式.html">7.3.13 Characteristic polynomials</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_3_math/高斯消元.html">Gaussian elimination</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_10_Floyd算法求多源最短路.html">Floyd's algorithm finds the shortest path from multiple sources</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html">7.4.11 Strongly connected components and Kosaraju algorithm</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_12_最小费用流.html">7.4.12 Minimum cost flow</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_1_图基础.html">7.4.1 Basics of graph theory</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_2_搜索回溯.html">7.4.2 Search traceback</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_3_DFS算法与BFS算法.html">DFS algorithm</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_4_上下界网络流.html">7.4.4 Upper and lower bound networks</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_5_二分图最大权匹配.html">7.4.5 Maximum weight matching of bipartite graphs</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html">Maximum matching of bipartite graphs</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_7_双向搜索.html">7.4.7 Bidirectional search</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html">Hamiltonian cycle and Hamiltonian path</a><a class="" href="/en/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_9_图染色与匈牙利算法.html">Graph Coloring and Hungarian Algorithm</a><a class="" href="/en/train/eda/chip-circuit/Part_1-chip_basic/1_1_chip_types.html">1.1 Chip Types</a><a class="" href="/en/train/eda/chip-circuit/Part_1-chip_basic/1_2_VLSI_flow.html">1.2 VLSI design process</a><a class="" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_1_summary.html">2.1 Common file formats for VLSI design</a><a class="" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_2_SDC.html">2.2 SDC file</a><a class="" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_3_LEF.html">2.3 LEF files</a><a class="" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_4_DEF.html">2.4 DEF files</a><a class="" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_5_LIB.html">2.5 LIB file</a><a class="" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_5_copt.html">2.5 CCO files in physical design</a><a class="" href="/en/train/eda/chip-circuit/Part_2-chip_files/2_6_Input_files.html">2.6 Input files at each stage</a><a class="" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_1_logic_synthesis.html">3.1 Logic synthesis stage</a><a class="" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_2_floorplan_pdn.html">3.2 Layout planning and power supply planning</a><a class="" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_3_palcement.html">3.3 Layout stage</a><a class="" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_4_clock_tree.html">3.5 Clock tree synthesis</a><a class="" href="/en/train/eda/chip-circuit/Part_3-chip_flow/3_5_routing.html">3.5 Wiring stage</a><a class="" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_1_闩锁效应.html">1 Preliminary knowledge: triode</a><a class="" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_2_IR降压分析.html">4.2 IR voltage drop analysis</a><a class="" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_3_天线效应.html">4.3 Antenna effect</a><a class="" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_4_VLSI设计中的电迁移效应.html">4.4 Electromigration effect</a><a class="" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_5_VLSI中的信号完整性和串扰效应.html">4.5 Signal integrity and crosstalk effects</a><a class="" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_6_交叉干扰噪声和交叉干扰延迟.html">4.6 Crosstalk</a><a class="" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_7_物理设计中的OCV.html">4.7 Understanding and responding to OCV</a><a class="" href="/en/train/eda/chip-circuit/Part_4-chip_concepts/4_8_在VLSI中的OCV、AOCV和POCV：一项比较分析.html">4.8 Comparison of OCV, AOCV and POCV</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_10_物理设计中的备用单元 .html">5.10 Spare Cell</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_1_物理设计中的标准单元.html">5.1 Standard unit</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_2_物理设计中的标准单元库.html">5.2 Standard cell library</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_3_物理设计中的井栓单元.html">5.3 Well Tap Cell</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_4_物理设计中的DeCap单元.html">5.4 Decap Cell</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_5_物理设计中的边界单元.html">5.5 Endcap Cell</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_6_多比特触发器与单比特触发器的比较.html">5.6 Multi-bit flip-flops and single-bit flip-flops</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_7_VLSI中的集成时钟门控.html">5.7 Integrated clock gating</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_8_物理设计中的连接单元.html">5.8 Connection unit</a><a class="" href="/en/train/eda/chip-circuit/Part_5-std_cell/5_9_Flip-flop和Latch：内部结构和功能.html">5.9 Flip-flop and Latch</a><a class="" href="/en/train/eda/eda-model/8_3_palcement.html">8.3 Layout Problems and Modeling</a><div class="group">Other Training</div><a href="/en/train/others/">Overview</a><div class="group">3. Expected Learning Outcomes</div><a href="/en/train/practice/">Overview</a><a class="" href="/en/train/practice/algorithms/a1.html">A1- Layout legalization algorithm implementation</a><a class="" href="/en/train/practice/algorithms/a2.html">A2-Function vector sequential circuit fault simulation</a><a class="" href="/en/train/practice/algorithms/a3.html">A3-Incremental timing optimization algorithm</a><a class="" href="/en/train/practice/algorithms/a4.html">A4-FPGA process mapping algorithm and optimization</a><a class="" href="/en/train/practice/algorithms/a5.html">A5-GPU accelerated layout optimization algorithm</a><a class="" href="/en/train/practice/algorithms/a6.html">A6-GPU accelerates equation solving</a><a class="" href="/en/train/practice/algorithms/a7.html">Automatic placement of A7-VLSI circuit cells</a><a class="" href="/en/train/practice/models/m1.html">M1-Layout line length prediction delay</a><a class="" href="/en/train/practice/models/m2.html">M2-timing correction</a><a class="" href="/en/train/practice/models/m3.html">M3-3D capacitance extraction</a><a class="" href="/en/train/practice/systems/s1.html">S1-Data stream processing and analysis</a><a class="" href="/en/train/practice/systems/s2.html">S2-Standard Format File Compression</a><a class="" href="/en/train/practice/systems/s3.html">S3-memory data copy and recovery</a><div class="group">Water-Drop</div><a href="/en/train/water_drop/">Overview</a><a class="" href="/en/train/water_drop/C/w1_C.html">C++ Course - Week1</a><a class="" href="/en/train/water_drop/C/w2_C.html">C++ Course - Week2</a><a class="" href="/en/train/water_drop/C/w3_C.html">C++ Course - Week3</a><a class="" href="/en/train/water_drop/ai/w11_ML.html">AI Course - Week1</a><a class="" href="/en/train/water_drop/ai/w12_ML.html">AI Course - Week2</a><a class="" href="/en/train/water_drop/ai/w13_ML.html">AI Course - Week3</a><a class="" href="/en/train/water_drop/application.html">Applicatoin</a><a class="" href="/en/train/water_drop/eda/w4_EDA.html">EDA Course - Week1</a><a class="" href="/en/train/water_drop/eda/w5_EDA.html">EDA Course - Week2</a><a class="" href="/en/train/water_drop/eda/w6_EDA.html">EDA Course - Week3</a><a class="" href="/en/train/water_drop/rust/w10_RUST.html">Rust Course - Week3</a><a class="" href="/en/train/water_drop/rust/w8_RUST.html">Rust Course - Week1</a><a class="" href="/en/train/water_drop/rust/w9_RUST.html">Rust Course - Week2</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h2 id="_1-1插值多项式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-1插值多项式">#</a> 1.1 Interpolation polynomial</h2><p>Using polynomials as a tool to study interpolation is called algebraic interpolation. The basic problem is: known functions<img alt="f(x)" src="https://math.jianshu.com/math?formula=f(x)"/>in the interval<img alt="[a, b]" src="https://math.jianshu.com/math?formula=[a%2C b]"/>on<img alt="n+1" src="https://math.jianshu.com/math?formula=n%2B1"/>differences<img alt="x_{0}, x_{1}, dots, x_{n}" src="https://math.jianshu.com/math?formula=x_{0}%2C x_{1}%2C \cdots%2C x_{n}"/>function value at<img alt="y_{i}=feft(x_{i}ight)(i=0,1, dots, n)" src="https://math.jianshu.com/math?formula=y_{i}%3Df\left(x_{i}\right)(i%3D0%2C1%2C \cdots%2C n)"/>, find at most one<img alt="n" src="https://math.jianshu.com/math?formula=n"/> Degree polynomial:<br/><img alt="arphi_{n}(x)=a_{0}+a_{1} x+dots+a_{n} x^{n}（1）" src="https://math.jianshu.com/math?formula=\varphi_{n}(x)%3Da_{0}%2Ba_{1} x%2B\cdots%2Ba_{n} x^{n}（1）"><br/> so that at a given point it is equal to<img alt="f(x)" src="https://math.jianshu.com/math?formula=f(x)"/>The same value, that is, the interpolation condition is met:<br/><img alt="arphi_{n}eft(x_{i}ight)=feft(x_{i}ight)=y_{i} uad(i=0,1, dots, n)（2）" src="https://math.jianshu.com/math?formula=\varphi_{n}\left(x_{i}\right)%3Df\left(x_{i}\right)%3Dy_{i} \quad(i%3D0%2C1%2C \cdots%2C n)（2）"/></img></p><blockquote><p><img alt="arphi_{n}(x)" src="https://math.jianshu.com/math?formula=\varphi_{n}(x)"/>called<strong>interpolating polynomial</strong>，<img alt="x_{i}(i=0,1, dots, n)" src="https://math.jianshu.com/math?formula=x_{i}(i%3D0%2C1%2C \cdots%2C n)"/>called<strong>interpolation node</strong>, abbreviation<strong>node</strong>，<img alt="[a, b]" src="https://math.jianshu.com/math?formula=[a%2C b]"/>called<strong>interpolation interval</strong>. Geometrically,<img alt="n" src="https://math.jianshu.com/math?formula=n"/>Sub-degree polynomial interpolation is<img alt="n+1" src="https://math.jianshu.com/math?formula=n%2B1"/>points, draw a polynomial curve<img alt="y=arphi_{n}(x)" src="https://math.jianshu.com/math?formula=y%3D\varphi_{n}(x)"/>approximate curve<img alt="y=f(x)" src="https://math.jianshu.com/math?formula=y%3Df(x)"/>。</p></blockquote><p><img alt="n" src="https://math.jianshu.com/math?formula=n"/>Degree polynomial (1) has<img alt="n+1" src="https://math.jianshu.com/math?formula=n%2B1"/>undetermined coefficients, exactly given by the interpolation condition (2)<img alt="n+1" src="https://math.jianshu.com/math?formula=n%2B1"/>equation:<br/><img alt="eftegin{array}{l}{a_{0}+a_{1} x_{0}+a_{2} x_{0}^{2}+dots+a_{n} x_{0}^{n}=y_{0}}  {a_{0}+a_{1} x_{1}+a_{2} x_{1}^{2}+dots+a_{n} x_{1}^{n}=y_{1}}  {dots dots dots dots dots dots dots dots dots dots dots}  {a_{0}+a_{1} x_{n}+a_{2} x_{n}^{2}+dots+a_{n} x_{n}^{n}=y_{n}}nd{array}ight.（3）" src="https://math.jianshu.com/math?formula=\left\{\begin{array}{l}{a_{0}%2Ba_{1} x_{0}%2Ba_{2} x_{0}^{2}%2B\cdots%2Ba_{n} x_{0}^{n}%3Dy_{0}} \\ {a_{0}%2Ba_{1} x_{1}%2Ba_{2} x_{1}^{2}%2B\cdots%2Ba_{n} x_{1}^{n}%3Dy_{1}} \\ {\ldots \ldots \ldots \ldots \ldots \ldots \ldots \ldots \ldots \ldots \ldots} \\ {a_{0}%2Ba_{1} x_{n}%2Ba_{2} x_{n}^{2}%2B\cdots%2Ba_{n} x_{n}^{n}%3Dy_{n}}\end{array}\right.（3）"/></p><p>Let the coefficient matrix of this system of equations be<img alt="A" src="https://math.jianshu.com/math?formula=A"/>, then:<br/><img alt="peratorname{det}(A)=eft|egin{array}{ccccc}{1} &amp; {x_{0}} &amp; {x_{0}^{2}} &amp; {dots} &amp; {x_{0}^{n}}  {1} &amp; {x_{1}} &amp; {x_{1}^{2}} &amp; {dots} &amp; {x_{1}^{n}}  {} &amp; {dots} &amp; {dots} &amp; {dots} &amp; {dots}  {1} &amp; {x_{n}} &amp; {x_{n}^{2}} &amp; {dots} &amp; {x_{n}^{n}}nd{array}ight|" src="https://math.jianshu.com/math?formula=\operatorname{det}(A)%3D\left|\begin{array}{ccccc}{1} %26 {x_{0}} %26 {x_{0}^{2}} %26 {\cdots} %26 {x_{0}^{n}} \\ {1} %26 {x_{1}} %26 {x_{1}^{2}} %26 {\cdots} %26 {x_{1}^{n}} \\ {} %26 {\cdots} %26 {\cdots} %26 {\cdots} %26 {\cdots} \\ {1} %26 {x_{n}} %26 {x_{n}^{2}} %26 {\cdots} %26 {x_{n}^{n}}\end{array}\right|"/></p><p>is called the Vandermont determinant. when<img alt="x_{0}, x_{1}, dots, x_{n}" src="https://math.jianshu.com/math?formula=x_{0}%2C x_{1}%2C \cdots%2C x_{n}"/>When they are different from each other, the determinant value is not zero. Therefore the system of equations (3) has a unique solution. This shows that as long as<img alt="n+1" src="https://math.jianshu.com/math?formula=n%2B1"/>nodes are different from each other and satisfy the interpolation requirement (2)<br/> The interpolation polynomial (1) is unique.</p><p>The difference between the interpolating polynomial and the interpolated function:<br/><img alt="R_{n}(x)=f(x)-arphi_{n}(x)" src="https://math.jianshu.com/math?formula=R_{n}(x)%3Df(x)-\varphi_{n}(x)"/></p><p>It is called the truncation error, also known as the interpolation remainder. when<img alt="f(x)" src="https://math.jianshu.com/math?formula=f(x)"/>When fully smooth,<br/><img alt="R_{n}(x)=f(x)-L_{n}(x)=rac{f^{(n+1)}(i)}{(n+1) !} mega_{n+1}(x), i n(a, b)" src="https://math.jianshu.com/math?formula=R_{n}(x)%3Df(x)-L_{n}(x)%3D\frac{f^{(n%2B1)}(\xi)}{(n%2B1) !} \omega_{n%2B1}(x)%2C \xi \in(a%2C b)"/><br/> Among them,<br/><img alt="mega_{n+1}(x)=rod_{j=0}^{n}eft(x-x_{j}ight)" src="https://math.jianshu.com/math?formula=\omega_{n%2B1}(x)%3D\prod_{j%3D0}^{n}\left(x-x_{j}\right)"/></p><h2 id="_1-2-拉格朗日插值多项式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-2-拉格朗日插值多项式">#</a> 1.2. Lagrangian interpolation polynomial</h2><p>In fact, the more convenient way is not to solve equation (3) to find the undetermined coefficients, but to first construct a set of basis functions:<br/><img alt="egin{aligned} l_{i}(x) &amp;=rac{eft(x-x_{0}ight) dotseft(x-x_{i-1}ight)eft(x-x_{i+1}ight) dotseft(x-x_{n}ight)}{eft(x_{i}-x_{0}ight) dotseft(x_{i}-x_{i-1}ight)eft(x_{i}-x_{i+1}ight) dotseft(x_{i}-x_{n}ight)}  &amp;=rod_{j=0 top j eq i}^{n} rac{x-x_{j}}{x_{i}-x_{j}}, uad(i=0,1, dots, n) nd{aligned}" src="https://math.jianshu.com/math?formula=\begin{aligned} l_{i}(x) %26%3D\frac{\left(x-x_{0}\right) \cdots\left(x-x_{i-1}\right)\left(x-x_{i%2B1}\right) \cdots\left(x-x_{n}\right)}{\left(x_{i}-x_{0}\right) \cdots\left(x_{i}-x_{i-1}\right)\left(x_{i}-x_{i%2B1}\right) \cdots\left(x_{i}-x_{n}\right)} \\ %26%3D\prod_{j%3D0 \atop j \neq i}^{n} \frac{x-x_{j}}{x_{i}-x_{j}}%2C \quad(i%3D0%2C1%2C \cdots%2C n) \end{aligned}"/><br/><img alt="l_{i}(x)" src="https://math.jianshu.com/math?formula=l_{i}(x)"/>Yes<img alt="n" src="https://math.jianshu.com/math?formula=n"/>Degree polynomial satisfies:<br/><img alt="l_{i}eft(x_{j}ight)=eftegin{array}{ll}{0} &amp; {j eq i}  {1} &amp; {j=i}nd{array}ight." src="https://math.jianshu.com/math?formula=l_{i}\left(x_{j}\right)%3D\left\{\begin{array}{ll}{0} %26 {j \neq i} \\ {1} %26 {j%3Di}\end{array}\right."/><br/> Order:<br/><img alt="L_{n}(x)=um_{i=0}^{n} y_{i} l_{i}(x)=um_{i=0}^{n} y_{i}eft(rod_{j=0 top j eq i}^{n} rac{x-x_{j}}{x_{i}-x_{j}}ight)（4）" src="https://math.jianshu.com/math?formula=L_{n}(x)%3D\sum_{i%3D0}^{n} y_{i} l_{i}(x)%3D\sum_{i%3D0}^{n} y_{i}\left(\prod_{j%3D0 \atop j \neq i}^{n} \frac{x-x_{j}}{x_{i}-x_{j}}\right)（4）"/></p><p>The above formula is called<img alt="n" src="https://math.jianshu.com/math?formula=n"/>times<img alt="Lagrange" src="https://math.jianshu.com/math?formula=Lagrange"/>Interpolation polynomial, uniqueness of solution from equation (3),<img alt="n+1" src="https://math.jianshu.com/math?formula=n%2B1"/>nodes <img alt="n" src="https://math.jianshu.com/math?formula=n"/> times<img alt="Lagrange" src="https://math.jianshu.com/math?formula=Lagrange"/> The interpolation polynomial exists uniquely.</p><p>The pseudo code is as follows</p><div class="language-text line-numbers-mode" data-ext="text"><pre class="language-text">LagrangeInterpolationPolynomia(ele, n, x[], y[])
+//ele is the element value that needs to be predicted, n is the number of values provided, x[] and y[] store the known x value and the corresponding y value respectively.
+	sum &lt;- 0
+	k&lt;-0
+	while k &lt; n do
+		t&lt;-1
+		j &lt;- 0
+		while j &lt; n do
+			if j != k
+				t &lt;- ((ele - x[j])/(x[k] - x[j]))*t
+				sum &lt;- t * y[k] + sum
+			end
+			j &lt;- j + 1
+		end
+		k &lt;- k + 1
+	end
+	return sum</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>c++ implementation</p><div class="language-C++ line-numbers-mode" data-ext="C++"><pre class="language-C++">#include &lt;iostream&gt;
+using namespace std;
+float LagrangeInterpolationPolynomia(float x,int n,float a[],float b[]);
+ 
+int main()
+{
+	float x,y,t,a[100],b[100];
+	int i,j,k,n;
+	cout &lt;&lt; "Enter the value of n"&lt;&lt;endl;
+	cin &gt;&gt; n;
+	cout &lt;&lt; "Enter the value of x"&lt;&lt;endl;
+	cin &gt;&gt; x;
+	y = 0;
+	for (i=0;i&lt;n;i++)
+	{
+		cout&lt;&lt; "Input the data of x"&lt;&lt;i&lt;&lt;":";
+		cin &gt;&gt; a[i];
+		cout&lt;&lt; "Input the data of y"&lt;&lt;i&lt;&lt;":";
+		cin &gt;&gt; b[i];
+	}
+	cout &lt;&lt; "y="&lt;&lt;LagrangeInterpolationPolynomia(x,n,a,b)&lt;&lt;endl;
+	return 0;
+}
+ 
+float LagrangeInterpolationPolynomia(float x,int n,float a[],float b[])
+{
+	int k;
+	float t,y=0;
+	int j;
+	for (k = 0;k &lt; n;k++)
+	{
+		t = 1;
+		for (j = 0;j &lt; n;j++)
+		{
+			if (j != k)
+			t = ((x - a[j])/(a[k]-a[j]))*t;
+		}
+		y = t * b[k]+y;
+		cout &lt;&lt; y &lt;&lt; endl;
+	}
+	return y;
+}</pre><div aria-hidden="true" class="line-numbers"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><div class="ai-actions" style="margin-top:1.5rem"><a class="ai-button" href="./张量.html">← tensor</a><a class="ai-button primary" href="./数值优化SIMD.html">Numerical Optimization SIMD →</a></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-2" href="#_1-1插值多项式">1.1插值多项式</a><a class="level-2" href="#_1-2-拉格朗日插值多项式">1.2.拉格朗日插值多项式</a></aside></div></div></div></section>
+<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>Nearby pages</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./FFT.html"><span class="ai-pill">PAGE</span><h3>FFT快速傅里叶</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal" href="./康托展开.html"><span class="ai-pill">PAGE</span><h3>康托展开</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal" href="./张量.html"><span class="ai-pill">PAGE</span><h3>张量</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal" href="./数值优化SIMD.html"><span class="ai-pill">PAGE</span><h3>数值优化SIMD</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal" href="./数列（1）排列组合基础.html"><span class="ai-pill">PAGE</span><h3>数列（1）排列组合基础</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal wide accent" href="./数列（2）卡特兰数.html"><span class="ai-pill">PAGE</span><h3>数列（2）卡特兰数</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal" href="./数列（3）第一类斯特林数.html"><span class="ai-pill">PAGE</span><h3>数列（3）第一类斯特林数</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a><a class="ai-card ai-reveal wide accent" href="./数列（4）第二类斯特林数.html"><span class="ai-pill">PAGE</span><h3>数列（4）第二类斯特林数</h3><p>Open this section of the open stack.</p><span class="ai-card-link">Learn more</span></a></div></div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>Build with open intermediate state</h2>
+<p>Every page connects back to executable tools and AI-ready design data.</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/en/aieda/">AiEDA →</a>
+<a class="ai-button" href="/en/publicity/connection.html">Contact</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

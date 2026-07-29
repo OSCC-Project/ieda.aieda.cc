@@ -1,0 +1,1 @@
+const e=JSON.parse('{"key":"v-6c672b40","path":"/train/course/photonic_IC/","title":"Photonic I C","lang":"zh-CN","frontmatter":{"title":"Photonic I C","article":false,"feed":false,"sitemap":false},"headers":[],"git":{},"readingTime":{"minutes":0,"words":1},"filePathRelative":null,"excerpt":"","copyright":{"author":"iEDA","license":"GPL-3.0"}}');export{e as data};

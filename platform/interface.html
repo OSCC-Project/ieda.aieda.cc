@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Interface · 多协议网关 | iEDA.ai</title>
+<meta content="Interface——Agent 与 EDA 的安全边界：MCP/Python/Tcl 统一网关，typed contracts，安全隔离，审计日志。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-doc-hero-lite"><div class="ai-wrap">
+<div class="ai-reveal">
+<nav class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/platform/">统一底座</a><span>/</span><span>Interface</span></nav>
+<h1>Interface · Agent 与 EDA 的安全边界</h1>
+<p class="ai-lead">Interface 提供统一的 MCP / Python / Tcl 三协议入口。类型化的 request/result schema 验证、安全沙箱隔离、速率限制与完整审计日志——Agent 不需要知道底层是哪种协议，也不需要担心越权访问。</p>
+<div class="ai-doc-meta">
+<span class="ai-pill">GATEWAY</span>
+<span class="ai-pill">D0/DRAFT</span>
+<span class="ai-pill">C++/Python</span>
+</div>
+<div class="ai-actions">
+<a class="ai-button primary" href="#core">核心能力 ↓</a>
+<a class="ai-button" href="#multi-protocol">多协议示例</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA" target="_blank" rel="noopener">源码 ↗</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>Interface Gateway</span></div>
+<pre><span class="c"># One tool, three protocols — same iDB, same result</span>
+<span class="ok">[Python] client.call("iPL.place", ...)</span>
+<span class="p">[MCP  ] {"tool": "iPL.place", "arguments": {...}}</span>
+<span class="v">[Tcl  ] iPL::place -effort standard</span>
+<span class="c"># Typed contracts + security isolation + audit log</span></pre>
+</div>
+</div></section>
+<section class="ai-doc-layout"><div class="ai-wrap">
+<aside class="ai-toc">
+<h4>目录</h4>
+<ul>
+<li><a href="#core">核心能力</a></li>
+<li><a href="#multi-protocol">多协议示例</a></li>
+<li><a href="#security">安全模型</a></li>
+<li><a href="#related">相关页面</a></li>
+</ul>
+</aside>
+<article class="ai-doc" id="core">
+<h2>核心能力</h2>
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h3>Multi-Protocol</h3>
+<p>同一工具通过 MCP / Python / Tcl 三种协议暴露。Agent 无需感知协议差异——无论你用哪种方式调用 iPL.place，底层访问的是同一个 iDB，返回的是同一份结构化结果。工程师用 Tcl、AI 平台用 MCP、数据科学家用 Python——各自用最熟悉的语言。</p>
+</div>
+<div class="ai-child-card">
+<h3>Typed Contracts</h3>
+<p>每个工具调用都有严格的 request/result schema 验证。在网关层就完成类型校验——传入参数类型不对、缺少必填字段、数值越界，请求被立即拒绝并返回明确的错误信息。Agent 永远收不到不完整或格式错误的工具结果。</p>
+</div>
+<div class="ai-child-card">
+<h3>Security Isolation</h3>
+<p>Agent 调用在沙箱中执行——不能直接访问文件系统，不能发起网络请求，不能 fork 子进程。Interface 的沙箱层确保 Agent 只能通过类型化的工具接口与设计状态交互，任何越权行为在网关层就被拦截。</p>
+</div>
+<div class="ai-child-card">
+<h3>Rate Limiting</h3>
+<p>防止 Agent 在优化循环中过度调用耗尽计算资源。基于 token bucket 的自适应限流——Agent 在短时间内发起大量调用时自动降速，避免资源竞争同时保持交互体验。</p>
+</div>
+<div class="ai-child-card">
+<h3>Audit Log</h3>
+<p>所有 Agent 调用的完整审计日志——谁在什么时候调用了什么工具、传入什么参数、得到什么结果、耗时多少。日志结构化存储，可用于性能分析、安全审计、以及 Agent 行为复现。</p>
+</div>
+</div>
+<h2 id="multi-protocol">多协议示例</h2>
+<p>三种协议下调用同一个工具 <code>iPL.place</code> 的完整示例。</p>
+<div class="ai-reveal" data-tabs>
+<div class="ai-tabs">
+<button class="ai-tab active" data-tab="python" type="button">Python</button>
+<button class="ai-tab" data-tab="mcp" type="button">MCP</button>
+<button class="ai-tab" data-tab="tcl" type="button">Tcl</button>
+</div>
+<div data-panel="python">
+<pre class="ai-code-panel"><b>from</b> ieda <b>import</b> AgentClient
+
+client = AgentClient(protocol=<b>"python"</b>)
+design = client.load_design(<b>"aes_core"</b>, tech=<b>"sky130"</b>)
+
+<span class="c"># All validation happens inside Interface gateway</span>
+result = client.call(<b>"iPL.place"</b>,
+    design=design,
+    effort=<b>"standard"</b>,
+    congestion_weight=<b>0.3</b>,
+    timing_weight=<b>0.7</b>)
+
+<span class="c"># Typed result — guaranteed by contract</span>
+<b>print</b>(f"HPWL: {result.hpwl:.2e}")
+<b>print</b>(f"Max Density: {result.max_density:.2%}")
+<b>print</b>(f"WNS: {result.wns:.4f}")</pre>
+</div>
+<div data-panel="mcp" hidden>
+<pre class="ai-code-panel">{
+  <b>"jsonrpc"</b>: <b>"2.0"</b>,
+  <b>"id"</b>: 1,
+  <b>"method"</b>: <b>"tools/call"</b>,
+  <b>"params"</b>: {
+    <b>"name"</b>: <b>"iPL.place"</b>,
+    <b>"arguments"</b>: {
+      <b>"design_ref"</b>: <b>"aes_core@sky130"</b>,
+      <b>"effort"</b>: <b>"standard"</b>,
+      <b>"congestion_weight"</b>: 0.3,
+      <b>"timing_weight"</b>: 0.7
+    }
+  }
+}
+
+<span class="c">// Typed response</span>
+{
+  <b>"jsonrpc"</b>: <b>"2.0"</b>,
+  <b>"id"</b>: 1,
+  <b>"result"</b>: {
+    <b>"content"</b>: [{
+      <b>"type"</b>: <b>"text"</b>,
+      <b>"text"</b>: <b>"{\"hpwl\": 1.25e7, \"max_density\": 0.78, \"wns\": -0.042}"</b>
+    }]
+  }
+}</pre>
+</div>
+<div data-panel="tcl" hidden>
+<pre class="ai-code-panel"><span class="c"># Tcl interface — same tool, same result</span>
+iDB::load_design aes_core sky130
+
+<span class="c"># Parameters validated by Interface gateway</span>
+<b>set</b> result [iPL::place -effort standard \
+    -congestion_weight 0.3 \
+    -timing_weight 0.7]
+
+<span class="c"># Structured result access</span>
+<b>puts</b> "HPWL: [dict get $result hpwl]"
+<b>puts</b> "Max Density: [dict get $result max_density]"
+<b>puts</b> "WNS: [dict get $result wns]"</pre>
+</div>
+</div>
+<h2 id="security">安全模型</h2>
+<pre><code>┌─────────────────────────────────────────────────┐
+│                  Agent (LLM)                     │
+└────────────────┬────────────────────────────────┘
+                 │ MCP / Python / Tcl
+                 ▼
+┌─────────────────────────────────────────────────┐
+│              Interface Gateway                   │
+│  ┌───────────┐  ┌──────────┐  ┌──────────────┐  │
+│  │  Schema   │  │  Sandbox │  │ Rate Limiter │  │
+│  │ Validator │  │  Layer   │  │ (Token Bkt)  │  │
+│  └───────────┘  └──────────┘  └──────────────┘  │
+│  ┌───────────────────────────────────────────┐   │
+│  │           Audit Logger                    │   │
+│  └───────────────────────────────────────────┘   │
+└────────────────┬────────────────────────────────┘
+                 │ allowed tool calls only
+                 ▼
+┌─────────────────────────────────────────────────┐
+│                  iDB + Tools                     │
+└─────────────────────────────────────────────────┘</code></pre>
+<h2 id="related">相关页面</h2>
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h3>iDB</h3>
+<p>设计状态的唯一真值——Interface 是所有 Agent 访问 iDB 的唯一路径。</p>
+<a class="ai-button" href="/platform/idb.html">iDB →</a>
+</div>
+<div class="ai-child-card">
+<h3>Platform 总览</h3>
+<p>了解统一底座的五大模块如何协同工作。</p>
+<a class="ai-button" href="/platform/">Platform →</a>
+</div>
+<div class="ai-child-card">
+<h3>External Tool Bridge</h3>
+<p>将第三方 EDA 工具的命令封装为类型化工具接口。</p>
+<a class="ai-button" href="/platform/">更多 →</a>
+</div>
+</div>
+</article>
+</div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>

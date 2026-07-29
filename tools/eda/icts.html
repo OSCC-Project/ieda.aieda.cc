@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iCTS · 时钟树综合 | iEDA.ai</title>
+<meta content="iCTS 时钟树综合引擎。Agent 可 inspect 时钟树结构、获取 common path timing、对局部子树做调整。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">tools</a><span>/</span><a href="/tools/eda/">eda</a><span>/</span><span>icts</span></nav>
+<span class="ai-eyebrow">Clock Engine · CURRENT</span>
+<h1>iCTS · 时钟树综合</h1>
+<p class="ai-lead">时钟树综合引擎。Agent 可以 inspect 时钟树结构、获取 common path timing、对局部子树做调整——而不是把时钟树当作黑盒。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/tools/eda/">工具目录</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>Agent 可调用</span><span>可观测时钟树</span><span>GPL-3.0</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — icts</span></div>
+<pre><span class="c"># Agent-driven clock tree synthesis</span>
+<span class="ok">[iCTS ] skew achieved     0.042</span>
+<span class="ok">[iCTS ] latency achieved   0.89</span>
+<span class="ok">[iCTS ] buffers inserted     78</span>
+<span class="v">→ inspect clock paths interactively</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>布局后</strong><span>关键步骤</span></div><div class="ai-metric"><strong>Agent</strong><span>可调用</span></div><div class="ai-metric"><strong>DME+Slew-Aware</strong><span>算法框架</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
+</div></section>
+<section><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+
+<h2 id="核心能力">核心能力</h2>
+
+<p>iCTS（Clock Tree Synthesis）负责在标准单元布局完成后，构建从时钟源（PLL/OSC）到所有时序寄存器时钟引脚的缓冲树网络。目标是控制时钟偏斜（skew）在约束范围内、最小化插入延时（latency）、并保证时钟信号的转换时间（transition/slew）满足工艺要求。iCTS 基于 DME（Deferred-Merge Embedding）与 Slew-Aware 的双重框架——自底向上做几何合并、自顶向下做时序传播与矫正。</p>
+
+<p>Agent 可以将 iCTS 从一个"一键构建"的工具升级为<strong>可交互的时钟树调试平台</strong>。具体场景包括：<strong>时钟树结构巡检</strong>——Agent 调用 iCTS 的 inspect 能力，遍历时钟树拓扑、检查每个缓冲级的扇出和负载、识别异常长的支路或扇出过大的节点；<strong>局部时钟树重综合</strong>——在 STA 发现某条时钟路径 skew 超标后，Agent 不是重跑整个 CTS，而是仅对问题子树做局部 rebuild（调整缓冲类型、插入额外缓冲级、或修改走线拓扑）；<strong>skew 目标调优</strong>——Agent 可尝试不同的 skew_target（如 0.02ns vs 0.05ns），观察对 buffer count 和 total latency 的 trade-off，为 PPA 优化提供依据。</p>
+
+<p>在多时钟域设计中，iCTS 先为每个时钟域独立构建时钟树，再通过 iSTA 评估跨域 skew 后做顶层平衡。Agent 可以在多时钟场景下做更智能的协调——识别哪些时钟域之间存在严格的 skew 约束（如源同步接口），优先平衡这些域的时钟树；而对异步时钟域放宽约束以节省面积和功耗。</p>
+
+<p>iCTS 支持可扩展的时序模型：互连线使用 PERI 模型计算 slew、Elmore 模型计算延迟；缓冲器插入延时使用查表法（LUT）加双线性插值。Agent 可以切换为机器学习模型（XGBoost / CatBoost）做更精确的缓冲器延时预测。大规模设计下（寄存器 > 3000），iCTS 自动启用 K-Means 聚类将时钟网分割为子区域分别构建局部树后合并。</p>
+
+<h2 id="agent-调用方式">Agent 调用方式</h2>
+
+<div class="ai-tabs">
+<div class="ai-tab active">Python</div>
+<div class="ai-tab">MCP</div>
+<div class="ai-tab">Tcl</div>
+</div>
+
+<div class="ai-panel active">
+<div class="ai-code-panel">
+<pre><code><span class="c"># Agent 调用 iCTS 进行时钟树综合</span>
+<span class="k">from</span> ieda_client <span class="k">import</span> IEDAClient
+
+client = IEDAClient()
+
+<span class="c"># 基础时钟树构建</span>
+result = client.call(<span class="s">"iCTS.synthesize"</span>,
+    design_ref=<span class="s">"snap_7f3a"</span>,
+    skew_target=<span class="m">0.05</span>,
+    latency_target=<span class="m">1.0</span>)
+
+<span class="c"># Agent 检查结果，必要时局部重综合</span>
+<span class="k">if</span> result[<span class="s">'achieved_skew'</span>] > <span class="m">0.05</span>:
+    <span class="c"># 对超标子树做 rebuild</span>
+    repair = client.call(<span class="s">"iCTS.rebuild_subtree"</span>,
+        clock_tree_ref=result[<span class="s">'clock_tree_ref'</span>],
+        subtree_root=<span class="s">"clk_buf_42"</span>,
+        target_skew=<span class="m">0.03</span>)
+
+<span class="c"># Agent 遍历时钟路径，提取用于 AI 的特征</span>
+<span class="k">for</span> path <span class="k">in</span> result[<span class="s">'clock_paths'</span>]:
+    <span class="k">print</span>(<span class="s">f"Path: </span>{path[<span class="s">'name'</span>]}<span class="s">, levels: </span>{path[<span class="s">'levels'</span>]}<span class="s">"</span>)</code></pre>
+</div>
+</div>
+
+<div class="ai-panel">
+<div class="ai-code-panel">
+<pre><code>{
+  <span class="s">"tool"</span>: <span class="s">"iCTS.synthesize"</span>,
+  <span class="s">"arguments"</span>: {
+    <span class="s">"design_ref"</span>: <span class="s">"snap_7f3a"</span>,
+    <span class="s">"skew_target"</span>: <span class="m">0.05</span>,
+    <span class="s">"latency_target"</span>: <span class="m">1.0</span>
+  }
+}</code></pre>
+</div>
+</div>
+
+<div class="ai-panel">
+<div class="ai-code-panel">
+<pre><code><span class="c"># Tcl 交互式时钟树综合</span>
+iCTS::set_design snap_7f3a
+iCTS::set_skew_target 0.05
+iCTS::set_latency_target 1.0
+iCTS::set_buffer_types {BUF_X1 BUF_X2 BUF_X4}
+iCTS::synthesize
+iCTS::report_clock_tree
+iCTS::check_skew -threshold 0.05
+iCTS::write_def -output snap_7f3a.cts.def</code></pre>
+</div>
+</div>
+
+<h2 id="输入输出契约">输入 / 输出契约</h2>
+
+<table>
+<thead><tr><th>字段</th><th>类型</th><th>必需</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>design_ref</code></td><td>string</td><td>是</td><td>设计实例标识符（含布局后数据）</td></tr>
+<tr><td><code>skew_target</code></td><td>float</td><td>是</td><td>目标时钟偏斜（ns），典型值 0.02–0.10</td></tr>
+<tr><td><code>latency_target</code></td><td>float</td><td>是</td><td>目标插入延迟（ns）</td></tr>
+<tr><td><code>clock_ports</code></td><td>string[]</td><td>是</td><td>需构建时钟树的时钟端口列表</td></tr>
+<tr><td><code>buffer_types</code></td><td>string[]</td><td>否</td><td>可用缓冲器类型列表（默认自动选择）</td></tr>
+</tbody>
+</table>
+
+<table style="margin-top:1.5rem">
+<thead><tr><th>返回字段</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>clock_tree_ref</code></td><td>string</td><td>时钟树在 iDB 中的引用 ID</td></tr>
+<tr><td><code>achieved_skew</code></td><td>float</td><td>实际达成的全局偏斜（ns）</td></tr>
+<tr><td><code>achieved_latency</code></td><td>float</td><td>实际平均插入延迟（ns）</td></tr>
+<tr><td><code>buffer_count</code></td><td>int</td><td>插入的时钟缓冲器总数</td></tr>
+<tr><td><code>clock_paths</code></td><td>ClockPath[]</td><td>各条时钟路径的详细信息（延迟、级数、slew）</td></tr>
+</tbody>
+</table>
+
+<h2 id="在流程中的位置">在流程中的位置</h2>
+
+<pre style="background:var(--ai-surface2);padding:1.5rem;border-radius:12px;font-family:var(--ai-mono);line-height:1.8;overflow-x:auto">
+    ··· 前置步骤 ···
+         │
+  ┌─────────────┐
+  │    iPL      │  标准单元布局完成
+  │  Placement   │
+  └──────┬──────┘
+         │  placed design
+         ▼
+  ┌─────────────┐
+  │   <b>iCTS</b>     │  ← <span style="color:var(--ai-accent)">当前工具：时钟树综合</span>
+  │ Clock Tree   │
+  └──────┬──────┘
+         │  clock_tree_ref
+         ▼
+  ┌─────────────┐
+  │    iTO      │  时序优化（hold/DRV 修复）
+  │ Timing Opt   │
+  └──────┬──────┘
+         │
+         ▼
+  ┌─────────────┐
+  │    iRT      │  布线
+  │   Routing    │
+  └──────┬──────┘
+    ··· 后续步骤 ···
+</pre>
+
+<div class="ai-inline-facts" style="margin-top:1rem">
+<span><strong>上游：</strong>iPL（标准单元布局完成）</span>
+<span><strong>下游：</strong>iTO（时序优化）→ iRT（布线）</span>
+<span><strong>协同：</strong>iSTA（CTS 后时序验证）</span>
+</div>
+
+<h2 id="相关资源">相关资源</h2>
+
+<div class="ai-child-grid">
+<div class="ai-child-card">
+<h4>论文</h4>
+<p>Tsay RS. "An Exact Zero-Skew Clock Routing Algorithm." <em>IEEE TCAD</em>, 1993. DME 算法奠基性工作。</p>
+<a class="ai-button" href="#">查看 →</a>
+</div>
+<div class="ai-child-card">
+<h4>论文</h4>
+<p>Lin X, et al. "Slew-Aware Clock Tree Synthesis with Buffer Sizing." <em>IEEE TVLSI</em>, 2018.</p>
+<a class="ai-button" href="#">查看 →</a>
+</div>
+<div class="ai-child-card">
+<h4>关联工具</h4>
+<p>iPL · 布局 —— 时钟树综合的输入来自布局完成的单元位置。</p>
+<a class="ai-button" href="/tools/ieda-tools/ipl.html">iPL →</a>
+</div>
+<div class="ai-child-card">
+<h4>关联工具</h4>
+<p>iTO · 时序优化 —— CTS 后进行的 hold/setup 时序修复。</p>
+<a class="ai-button" href="/tools/eda/ito.html">iTO →</a>
+</div>
+<div class="ai-child-card">
+<h4>GitHub</h4>
+<p>iCTS 源代码于 iEDA 仓库 <code>src/iCTS</code> 路径下。</p>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub →</a>
+</div>
+<div class="ai-child-card">
+<h4>关联工具</h4>
+<p>iSTA · 时序分析 —— CTS 后验证时钟树 timing 的必备工具。</p>
+<a class="ai-button" href="/tools/ieda-tools/ista.html">iSTA →</a>
+</div>
+</div>
+
+</article>
+
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>On this page</h2>
+<a class="level-2" href="#核心能力">核心能力</a>
+<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
+<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
+<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
+<a class="level-2" href="#相关资源">相关资源</a>
+</aside>
+</div>
+</div></section>
+
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>把时钟树从黑盒变白盒</h2>
+<p>Agent 可 inspect 每条时钟路径、诊断 skew 热点、对局部子树做精准修复。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/aieda/">AiEDA 智能层 →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>iDRC-设计规则检查 | iEDA.ai</title>
+<meta content="iDRC是iEDA工具链中的设计规则检查工具，目前支持28nm工艺下各Metal层与Cut层的设计规则检查。主要实现的设计规则检查包括：短路违规检查、金属最小间距检查、最小宽度检查、最小面积检查、孔洞面积检查、最小步长（MinStep）检查、通孔包围（Enclosure）相关检查、金属最小线端（EOL）间隔检查、金属最小凹槽（Notch）间隔检查、金属最小J" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到正文</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">tools</a><span>/</span><a href="/tools/ieda-tools/">ieda tools</a><span>/</span><span>idrc</span></nav>
+<span class="ai-eyebrow">工具链 · DOC</span>
+<h1>iDRC-设计规则检查</h1>
+<p class="ai-lead">iDRC是iEDA工具链中的设计规则检查工具，目前支持28nm工艺下各Metal层与Cut层的设计规则检查。主要实现的设计规则检查包括：短路违规检查、金属最小间距检查、最小宽度检查、最小面积检查、孔洞面积检查、最小步长（MinStep）检查、通孔包围（Enclosure）相关检查、金属最小线端（EOL）间隔检查、金属最小凹槽（Notch）间隔检查、金属最小J</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/tools/">工具链</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>doc — idrc</span></div>
+<pre><span class="c"># open iEDA stack</span>
+<span class="p">$ ieda open idrc</span>
+<span class="ok">[nav ] module linked         ok</span>
+<span class="ok">[docs] pages indexed         ok</span>
+<span class="ok">[ai  ] state exportable      ok</span>
+<span class="v">→ continue exploring</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>10</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
+</div></section>
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><a class="" href="/tools/ieda-tools/icts.html">iCTS-时钟树综合</a><a class="active" href="/tools/ieda-tools/idrc.html">iDRC-设计规则检查</a><a class="" href="/tools/ieda-tools/ifp.html">iFP-版图规划</a><a class="" href="/tools/ieda-tools/imap.html">iMap-工艺映射</a><a class="" href="/tools/ieda-tools/ino.html">iNO 功能文档</a><a class="" href="/tools/ieda-tools/ipa.html">iPower用户手册</a><a class="" href="/tools/ieda-tools/ipdn.html">iPDN-电源网络规划</a><a class="" href="/tools/ieda-tools/ipl.html">iPL布局工具介绍</a><a class="" href="/tools/ieda-tools/irt.html">iRT 介绍</a><a class="" href="/tools/ieda-tools/ista.html">iSTA用户指南</a><a class="" href="/tools/ieda-tools/ito.html">iTO 功能文档</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h2 id="一、概述" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#一、概述">#</a> 一、概述</h2><p>iDRC是iEDA工具链中的设计规则检查工具，目前支持28nm工艺下各Metal层与Cut层的设计规则检查。主要实现的设计规则检查包括：短路违规检查、金属最小间距检查、最小宽度检查、最小面积检查、孔洞面积检查、最小步长（MinStep）检查、通孔包围（Enclosure）相关检查、金属最小线端（EOL）间隔检查、金属最小凹槽（Notch）间隔检查、金属最小Jog间隔检查、金属最小CornerFill间隔检查、Cut层最小间隔相关检查。</p><h2 id="二、支持的检查类型" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#二、支持的检查类型">#</a> 二、支持的检查类型</h2><h3 id="shape类型规则" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#shape类型规则">#</a> Shape类型规则</h3><p>实现针对非Spacing类型规则的检查，主要包括MinStep、Width、Area、Enclosure相关规则的检查；</p><table><thead><tr><th>检查类型</th><th>介绍</th></tr></thead><tbody><tr><td>最小步长（MinStep）规则</td><td>该规则要求金属线外边缘不可以有超过 TechFile 限定个数的边长小于TechFile规定值的连续边；如图1.1所示</td></tr><tr><td>通孔包围（Enclosure）规则</td><td>通孔包围规则规定了某一个Cut上下层的金属包围与Cut边缘的最小距离，超过这些距离会发生Enclosure违例，如图1.2所示</td></tr><tr><td>最小宽度规则</td><td>最小宽度规则是用于约束版图中导体图形的内边间距(Distance of interior facing edge)如图1.3(a)所示，它规定了导体图形的内边间距不得小于TechFile规定的最小宽度参数值，包括导体的长度，导体的宽度，导体的内对角宽度，如下图1.3中(b),(c),(d)所示。</td></tr><tr><td>最小面积规则</td><td>最小面积规则规定了各个工艺层的导体面积不能小于TechFile中指定的最小面积参参数值，如下图1.4左图中的Area示意</td></tr><tr><td>最小孔洞面积规则</td><td>最小包围面积规定了由导体环绕包围形成的孔洞面积不能小于TechFile指定的最小面积参数值，如下图1.4右图中的Enclosed Area示意。</td></tr></tbody></table> <p>​ 图1.1 最小步长规则对应的检查对象</p> <p>​ 图1.2 通孔包围规则对应的检查对象</p> <p>​ 图1.3 导体图形的内边间距（最小宽度规则对应的检查对象）<br/> ​</p> <p>​ 图1.4 左图为导体图形的面积（最小面积规则对应的检查对象）</p><p>​ 右图为导体图形包围形成的孔洞面积（最小包围面积规则对应的检查对象）</p><h3 id="spacing类型规则" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#spacing类型规则">#</a> Spacing类型规则</h3><table><thead><tr><th>名词</th><th>名词解释</th></tr></thead><tbody><tr><td>短路违规</td><td>当所属不同线网的导体几何图形产生任何形式的交叠，都会产生短路，比如，所属不同线网的线段(Wire)，所属不同线网的Pin和通孔Via，线网图形和障碍物Block，它们之间的触碰都是不允许的，都被视为短路违规如下图1.5所示。</td></tr><tr><td>金属最小间距规则</td><td>最小间距规则可以理解为版图中导体图形间的外边间距(Distance of exterior facing edge)不得小于TechFile中规定的当前工艺层的最小间距参数值,导体间的外边间距，如下图1.2(a)所示，间距规则包括检查导体间X方向的间距，Y方向间距，与角间距，如图1.6所示。</td></tr><tr><td>金属最小线端（EOL）间隔规则</td><td>该规则要求在TechFile中要求的金属线末端的区域内不可以有其他的金属线与该区域产生交叠；区域的可能大小受到线端边（EOL）的邻接边长度、附近是否有通孔以及相邻金属线等因素影响，如图1.7所示。</td></tr><tr><td>金属最小凹槽（Notch）间隔规则</td><td>该规则要求在符合TechFile规定条件的由金属线形成凹槽区域中，凹槽的底部长度不得小于规定值，如图1.8所示。</td></tr><tr><td>金属最小Jog间隔规则</td><td>该规则要求在一个较宽金属线与其邻近的Parallel Run Length长度符合 TechFile要求的金属线之间存在的某些特定的金属之间的间隔要求，如图1.9所示。</td></tr><tr><td>金属最小CornerFill间隔规则</td><td>该规则要求在金属线外边缘存在符合TechFile要求的拐角处缺口型区域时，在该缺口处虚拟出一块金属，检查该虚拟出的金属与其他金属的间隔，如图1.10所示。</td></tr><tr><td>Cut最小间隔规则</td><td>该规则要求同一Cut层中的任何两个Cut之间的间隔不能小于规定值,Cut层的Spacing计算虽然一般默认为edge-to-edge的欧式距离，但有些情况下会因为规则中的某些字段而发生改变，某些情况下会以两者在X、Y方向上的最大投影长度来代替欧式距离来计算Spacing，如图1.11所示。</td></tr></tbody></table> <p>​ 图1.5 短路违规情况</p> <p>​ 图1.6 导体图形外边间距示意图（最小间距规则对应检查对象）</p> <p>​ 图1.7 金属最小线端（EOL）间隔规则对应的检查对象</p> <p>​ 图1.8 金属最小凹槽（Notch）间隔规则对应的检查对象</p> <p>​ 图1.9 金属最小Jog间隔规则对应的检查对象</p> <p>​ 图1.10 金属最小CornerFill间隔规则对应的检查对象</p> <p>​ 图1.11 Cut最小间隔规则对应的检查对象</p><h2 id="设计需求和目标" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#设计需求和目标">#</a> 设计需求和目标</h2><blockquote><p><em>描述需求和目标。</em></p></blockquote><ul><li><p><strong>iDRC需要支持读入DEF文件进行设计规则检查</strong> ：在EDA工具链中，DEF文件在衔接不同工具间流程和数据交换过程中扮演着一个重要角色，作为一个DRC工具应该支持读入DEF文件进行DRC检查的应用场景。 iDRC通过iDB读入DEF文件和相关LEF文件获得版图的图形信息和工艺规则信息，基于DEF与LEF的数据信息，实现支持28nm工艺规则的各类型检查。</p></li><li><p><strong>iDRC需要支持与iRT交互的设计规则检查模式</strong> ：设计规则检查结果对于绕线工具iRT而言是一个重要的的评估，基于设计规则检查结果iRT可以对绕线结果进行优化迭代，所以iDRC应该提供与iRT的交互接口，iDRC应该支持从iRT绕线结果进行设计规则检查并把检查结果反馈给iRT的运转流程。</p></li></ul><h2 id="检查结果报告" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#检查结果报告">#</a> 检查结果报告</h2><p>iDRC提供全局报告与详细报告两种形式的报告文件，全局报告文件以文本形式给出，包含各类规则的违例个数；详细报告文件包含了每个违例的详细信息，违例的标注框（标注出违例在版图上的具体位置）、违例的类型、层信息等，支持使用可视化界面读取查看。</p><div class="ai-actions" style="margin-top:1.5rem"><a class="ai-button" href="./icts.html">← iCTS-时钟树综合</a><a class="ai-button primary" href="./ifp.html">iFP-版图规划 →</a></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-2" href="#一、概述">一、概述</a><a class="level-2" href="#二、支持的检查类型">二、支持的检查类型</a><a class="level-3" href="#shape类型规则">Shape类型规则</a><a class="level-3" href="#spacing类型规则">Spacing类型规则</a><a class="level-2" href="#设计需求和目标">设计需求和目标</a><a class="level-2" href="#检查结果报告">检查结果报告</a></aside></div></div></div></section>
+<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>邻近页面</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./icts.html"><span class="ai-pill">页面</span><h3>iCTS-时钟树综合</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ifp.html"><span class="ai-pill">页面</span><h3>iFP-版图规划</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./imap.html"><span class="ai-pill">页面</span><h3>iMap-工艺映射</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ino.html"><span class="ai-pill">页面</span><h3>iNO 功能文档</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ipa.html"><span class="ai-pill">页面</span><h3>iPower用户手册</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./ipdn.html"><span class="ai-pill">页面</span><h3>iPDN-电源网络规划</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./ipl.html"><span class="ai-pill">页面</span><h3>iPL布局工具介绍</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./irt.html"><span class="ai-pill">页面</span><h3>iRT 介绍</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a></div></div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/aieda/">AiEDA →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

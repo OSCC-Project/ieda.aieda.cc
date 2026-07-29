@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>A1-布局合法化算法实现 | iEDA.ai</title>
+<meta content="布局流程中，可以分为三个阶段处理：总体布局(Global Placement)、合法化(Legalization)、详细布局(Detailed Placement)。在全局布局中把单元放到合适的位置，忽略单元重叠。合法化则是把单元放到行上，消除单元之间的重叠。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到正文</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/train/">train</a><span>/</span><a href="/train/practice/">practice</a><span>/</span><a href="/train/practice/algorithms/">algorithms</a><span>/</span><span>a1</span></nav>
+<span class="ai-eyebrow">学习 · DOC</span>
+<h1>A1-布局合法化算法实现</h1>
+<p class="ai-lead">布局流程中，可以分为三个阶段处理：总体布局(Global Placement)、合法化(Legalization)、详细布局(Detailed Placement)。在全局布局中把单元放到合适的位置，忽略单元重叠。合法化则是把单元放到行上，消除单元之间的重叠。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">阅读正文 →</a>
+<a class="ai-button" href="/tools/">工具链</a>
+</div>
+<div class="ai-doc-meta"><span>开源 EDA</span><span>面向 AI</span><span>社区文档</span><span>动态目录</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>doc — a1</span></div>
+<pre><span class="c"># open iEDA stack</span>
+<span class="p">$ ieda open a1</span>
+<span class="ok">[nav ] module linked         ok</span>
+<span class="ok">[docs] pages indexed         ok</span>
+<span class="ok">[ai  ] state exportable      ok</span>
+<span class="v">→ continue exploring</span></pre>
+</div>
+</div></section>
+<div class="ai-marquee"><div class="ai-marquee-track"><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span><span><b>iMap</b>synthesis</span><span><b>iFP</b>floorplan</span><span><b>iPDN</b>power</span><span><b>iPL</b>placement</span><span><b>iCTS</b>clock</span><span><b>iTO</b>optimization</span><span><b>iRT</b>routing</span><span><b>iSTA</b>timing</span><span><b>AiEDA</b>design data</span><span><b>iPCL</b>layout model</span></div></div>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>6</strong><span>本节页面</span></div><div class="ai-metric"><strong>RTL→GDS</strong><span>开源流程</span></div><div class="ai-metric"><strong>AI</strong><span>可导出状态</span></div><div class="ai-metric"><strong>GPL-3.0</strong><span>开源许可</span></div></div>
+</div></section>
+<section><div class="ai-wrap ai-doc-with-tree"><aside aria-label="Section" class="ai-sidetree ai-reveal"><h2>本节目录</h2><div class="group">EDA课程</div><a href="/train/course/">概览</a><a class="" href="/train/course/digital_circuit/logic_synthesis.html">逻辑综合</a><a class="" href="/train/course/digital_circuit/physical_design.html">物理设计</a><a class="" href="/train/course/digital_circuit/timing_power.html">时序功耗</a><a class="" href="/train/course/photonic_IC/device.html">硅光器件设计</a><a class="" href="/train/course/photonic_IC/layout.html">版图设计和验证</a><div class="group">EDA知识</div><a href="/train/eda/">概览</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_1_vector.html">向量</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_2_matrix.html">矩阵</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_3_heap.html">6.3 堆</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_4_AVL-tree.html">AVL树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_5_binary-search-tree.html">6.5 二叉查找树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_6_KD-tree.html">6.6 KD树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_7_partition_tree.html">划分树</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/6_8_segement_tree.html">基本概念</a><a class="" href="/train/eda/algorithm-data/Part_6-data_structure/test.html">Data Structure Test</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/多边形三角剖分 (Triangulation).html">多边形三角剖分 (Triangulation)</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/扫描线 (sweep line)算法.html">7.1.3 扫描线下</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_1_geometry/扫描线.html">扫描线</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/几何规划.html">几何规划</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/区间DP.html">7.2.4 区间DP</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/整数规划.html">7.2.2 整数规划</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/树形DP.html">7.2.3 树形DP</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/状态压缩DP.html">7.2.5 状态压缩DP</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_2_dynamic-programing/背包DP.html">7.2.1  背包问题</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/FFT.html">FFT快速傅里叶</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/康托展开.html">康托展开</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/张量.html">张量</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/拉格朗日插值.html">拉格朗日插值</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数值优化SIMD.html">数值优化SIMD</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（1）排列组合基础.html">数列（1）排列组合基础</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（2）卡特兰数.html">数列（2）卡特兰数</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（3）第一类斯特林数.html">数列（3）第一类斯特林数</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/数列（4）第二类斯特林数.html">数列（4）第二类斯特林数</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/求凸包.html">凸包</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/牛顿迭代法.html">牛顿迭代法</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/特征多项式.html">7.3.13 特征多项式</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_3_math/高斯消元.html">高斯消元</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_10_Floyd算法求多源最短路.html">Floyd算法求多源最短路</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_11_拓扑排序与Kosaraju算法.html">7.4.11 强连通分量和Kosaraju算法</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_12_最小费用流.html">7.4.12 最小费用流</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_1_图基础.html">7.4.1 图论基础</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_2_搜索回溯.html">7.4.2 搜索回溯</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_3_DFS算法与BFS算法.html">DFS算法</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_4_上下界网络流.html">7.4.4 上下界网络</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_5_二分图最大权匹配.html">7.4.5 二分图最大权匹配</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_6_二分图的最大匹配.html">二分图的最大匹配</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_7_双向搜索.html">7.4.7 双向搜索</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_8_哈密顿回路和哈密顿路径.html">哈密顿回路和哈密顿路径</a><a class="" href="/train/eda/algorithm-data/Part_7_algorithm/7_4_graph/7_4_9_图染色与匈牙利算法.html">图染色与匈牙利算法</a><a class="" href="/train/eda/chip-circuit/Part_1-chip_basic/1_1_chip_types.html">1.1 芯片类型</a><a class="" href="/train/eda/chip-circuit/Part_1-chip_basic/1_2_VLSI_flow.html">1.2 VLSI 设计流程</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_1_summary.html">2.1 VLSI 设计常用文件格式</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_2_SDC.html">2.2 SDC文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_3_LEF.html">2.3 LEF文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_4_DEF.html">2.4 DEF文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_5_LIB.html">2.5 LIB文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_5_copt.html">2.5 物理设计中的CCO文件</a><a class="" href="/train/eda/chip-circuit/Part_2-chip_files/2_6_Input_files.html">2.6 各阶段输入文件</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_1_logic_synthesis.html">3.1 逻辑综合阶段</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_2_floorplan_pdn.html">3.2 布图规划与电源规划</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_3_palcement.html">3.3 布局阶段</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_4_clock_tree.html">3.5 时钟树综合</a><a class="" href="/train/eda/chip-circuit/Part_3-chip_flow/3_5_routing.html">3.5 布线阶段</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_1_闩锁效应.html">1 预备知识：三极管</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_2_IR降压分析.html">4.2 IR压降分析</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_3_天线效应.html">4.3 天线效应</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_4_VLSI设计中的电迁移效应.html">4.4 电迁移效应</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_5_VLSI中的信号完整性和串扰效应.html">4.5 信号完整性与串扰效应</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_6_交叉干扰噪声和交叉干扰延迟.html">4.6 Crosstalk</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_7_物理设计中的OCV.html">4.7 理解和应对OCV</a><a class="" href="/train/eda/chip-circuit/Part_4-chip_concepts/4_8_在VLSI中的OCV、AOCV和POCV：一项比较分析.html">4.8 OCV、AOCV和POCV对比</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_10_物理设计中的备用单元 .html">5.10 Spare Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_1_物理设计中的标准单元.html">5.1 标准单元</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_2_物理设计中的标准单元库.html">5.2 标准单元库</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_3_物理设计中的井栓单元.html">5.3 Well Tap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_4_物理设计中的DeCap单元.html">5.4 Decap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_5_物理设计中的边界单元.html">5.5 Endcap Cell</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_6_多比特触发器与单比特触发器的比较.html">5.6 多比特触发器与单比特触发器</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_7_VLSI中的集成时钟门控.html">5.7 集成时钟门控</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_8_物理设计中的连接单元.html">5.8 连接单元</a><a class="" href="/train/eda/chip-circuit/Part_5-std_cell/5_9_Flip-flop和Latch：内部结构和功能.html">5.9 Flip-flop和Latch</a><a class="" href="/train/eda/eda-model/8_3_palcement.html">8.3 布局问题与建模</a><div class="group">其他学习</div><a href="/train/others/">概览</a><div class="group">3 预期学习成果</div><a href="/train/practice/">概览</a><a class="active" href="/train/practice/algorithms/a1.html">A1-布局合法化算法实现</a><a class="" href="/train/practice/algorithms/a2.html">A2-功能向量时序电路故障模拟</a><a class="" href="/train/practice/algorithms/a3.html">A3-增量式时序优化算法</a><a class="" href="/train/practice/algorithms/a4.html">A4-FPGA工艺映射算法及优化</a><a class="" href="/train/practice/algorithms/a5.html">A5-GPU加速布局优化算法</a><a class="" href="/train/practice/algorithms/a6.html">A6-GPU加速方程求解</a><a class="" href="/train/practice/algorithms/a7.html">A7-VLSI 电路单元的自动布局</a><a class="" href="/train/practice/models/m1.html">M1-布局线长预测时延</a><a class="" href="/train/practice/models/m2.html">M2-时序矫正</a><a class="" href="/train/practice/models/m3.html">M3-3D电容提取</a><a class="" href="/train/practice/systems/s1.html">S1-数据流处理与分析</a><a class="" href="/train/practice/systems/s2.html">S2-标准格式文件压缩</a><a class="" href="/train/practice/systems/s3.html">S3-内存数据拷贝与恢复</a><div class="group">水滴计划</div><a href="/train/water_drop/">概览</a><a class="" href="/train/water_drop/C/w1_C.html">Vibe编程学习-Week1</a><a class="" href="/train/water_drop/C/w2_C.html">Vibe编程学习-Week2</a><a class="" href="/train/water_drop/C/w3_C.html">Vibe编程学习-Week3</a><a class="" href="/train/water_drop/ai/w11_ML.html">AI学习-Week1</a><a class="" href="/train/water_drop/ai/w12_ML.html">AI学习-Week2</a><a class="" href="/train/water_drop/ai/w13_ML.html">AI学习-Week3</a><a class="" href="/train/water_drop/application.html">水滴计划报名</a><a class="" href="/train/water_drop/eda/w4_EDA.html">EDA学习-Week1</a><a class="" href="/train/water_drop/eda/w5_EDA.html">EDA学习-Week2</a><a class="" href="/train/water_drop/eda/w6_EDA.html">EDA学习-Week3</a><a class="" href="/train/water_drop/rust/w10_RUST.html">Rust学习-Week3(选)</a><a class="" href="/train/water_drop/rust/w8_RUST.html">Rust学习-Week1(选)</a><a class="" href="/train/water_drop/rust/w9_RUST.html">Rust学习-Week2(选)</a></aside><div class="ai-doc-main"><div class="ai-doc-layout"><article class="ai-doc ai-reveal"><h3 id="_1-问题背景" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_1-问题背景">#</a> <strong>1 问题背景</strong></h3><p>布局流程中，可以分为三个阶段处理：总体布局(Global Placement)、合法化(Legalization)、详细布局(Detailed Placement)。在全局布局中把单元放到合适的位置，忽略单元重叠。合法化则是把单元放到行上，消除单元之间的重叠。</p> <p>影响布局质量的主要因素包括：</p><pre><code>● 线长：Placement阶段可以根据利用率对面积进行适当优化。
+
+● 功耗：在重视功耗的设计中，标准单元可以按电压分为三种(HVT,LVT,SVT)。
+
+● 性能：标准单元位置影响CTS过程(即时钟信号的延迟)，同时也会影响线长(即数据信号的延迟)。
+
+● 可布线性：要对局部地congestion进行评估，以确保布线成功。
+
+● 可制造性：随着工艺地不断演进，越来越多的约束也需要在DP阶段被考虑。
+</code></pre><h3 id="_2-问题描述" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_2-问题描述">#</a> <strong>2 问题描述</strong></h3><p>在全局布局阶段，EDA工具根据时序、拥塞等约束确定每个单元的大致位置，放置的单元不会落在放置网格上，并可能互相重叠。此时需要通过布局合法化将单元移动到放置网格上的合法位置，并消除单元间的重叠，尽可能减少单元总移动量，同时还要考虑时序、功耗和线长等因素；</p><p>通过合法化步骤得到一个合法布局后，设计者在给定目标下，可以采用详细布局技术对布局进行改善；</p><p>1、<strong>实现要求</strong>：我们对全局布局的结果进行合法化，参考iEDA已有合法化的实现方法——Abacus[1]算法中的接口设计和逻辑交互（iEDA/src/solver/legalization/method/abacus），需要实现Tetris[2]算法或采用其他合法化方法来进行合法化。</p><p>目前iEDA项目已封装好为工厂模式，同学们需要在iEDA/src/solver/legalization/method目录下创建相应目录，实现Tetris算法或者其他算法。</p><pre><code>● 算法约束：单元在芯片区域内；单元间无重叠。
+
+● 算法目标：全局布局结果改变最小，即单元整体移动量最小化。
+
+● 主要挑战：需要保证全局视野；对算法复杂度要求高。
+</code></pre><h3 id="_3-输入输出" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_3-输入输出">#</a> <strong>3 输入输出</strong></h3><h4 id="算法输入" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#算法输入">#</a> <strong>算法输入</strong></h4><p>Def文件，存放了已完成全局布局的结果，包括已经经过粗略放置的电路设计中所有单元的位置坐标等。</p><p>具体数据结构设计如下（详细请见：iEDA/src/operation/iPL/source/module/legalizer/database）：</p><pre><code>● LGCell：合法化单元，是布局过程中的最小单位。它通常表示一个正方形或矩形的区域。
+</code></pre><table><thead><tr><th>数据名</th><th>数据类型</th><th>数据含义</th></tr></thead><tbody><tr><td>_index</td><td>int32_t</td><td>单元索引号，由外部传入</td></tr><tr><td>_name</td><td>string</td><td>单元名称，是工艺库中的单元名字</td></tr><tr><td>_type</td><td>LGCELL_TYPE</td><td>单元类型，包括：宏单元，标准单元，时序单元（时钟缓冲器或触发器）等。枚举类型：kNone, kMacro, kSequence, kStdcell</td></tr><tr><td>_width</td><td>int32_t</td><td>单元宽度</td></tr><tr><td>_height</td><td>int32_t</td><td>单元高度</td></tr></tbody></table><pre><code>● LGInstance：一个芯片通常由多个功能模块或电路单元组成，如处理器核、存储单元、输入输出接口等。每个功能模块可以被表示为一个实例。
+</code></pre><table><thead><tr><th>数据名</th><th>数据类型</th><th>数据含义</th></tr></thead><tbody><tr><td>_index</td><td>int32_t</td><td>实例索引，对实例vector进行遍历时给每个实例添加的索引号</td></tr><tr><td>_name</td><td>string</td><td>实例名称</td></tr><tr><td>_master</td><td>LGCell*</td><td>实例所对应的主要版本或原型，在实例化过程中提供参考布局和布线信息</td></tr><tr><td>_shape</td><td>Rectangle&lt;int32_t&gt;</td><td>实例形状</td></tr><tr><td>_orient</td><td>Orient</td><td>描述实例方向或朝向的属性</td></tr><tr><td>_state</td><td>LGINSTANCE_STATE</td><td>实例状态，包括：固定单元，已放置单元，未放置单元等。枚举类型：kNone, kUnPlaced, kPlaced, kFixed</td></tr><tr><td>_belong_region</td><td>LGRegion*</td><td>实例所属的区域</td></tr><tr><td>_weight</td><td>double</td><td>表示实例的权重或重要性值。通过为不同实例分配权重，可以在布局过程中引导优化工具对实例进行优化，以满足设计要求和优化目标</td></tr></tbody></table><pre><code>● LGInterval：区间，因macro单元等不可移动单元的存在，布局区域可能划分为多个不连续的区间。
+</code></pre><table><thead><tr><th>数据名</th><th>数据类型</th><th>数据含义</th></tr></thead><tbody><tr><td>_index</td><td>int32_t</td><td>区间索引，对区间vector进行遍历时给每个区间添加的索引号</td></tr><tr><td>_name</td><td>string</td><td>row_index + segment_index</td></tr><tr><td>_belong_row</td><td>LGRow*</td><td>所属行</td></tr><tr><td>_min_x</td><td>int32_t</td><td>表示在X轴方向上该区间的最左位置</td></tr><tr><td>_max_x</td><td>int32_t</td><td>表示在X轴方向上该区间的最右位置</td></tr></tbody></table><pre><code>● LGLayout：布局数据结构，将电路设计中的各个组件、连线和其他结构以准确位置放置在芯片上的过程。
+</code></pre><table><thead><tr><th>数据名</th><th>数据类型</th><th>数据含义</th></tr></thead><tbody><tr><td>_row_num</td><td>int32_t</td><td>布局的行的数量</td></tr><tr><td>_dbu</td><td>int32_t</td><td>dbu是芯片设计中的一个相对单位，database_unit，其具体数值取决于所采用的芯片制造工艺和设计工具的设定，用于表示布局中的距离、尺寸和位置，相当于物理空间中的一个单位。</td></tr><tr><td>_max_x</td><td>int32_t</td><td>布局中的最大 X 轴坐标值</td></tr><tr><td>_max_y</td><td>int32_t</td><td>布局中的最大 Y 轴坐标值</td></tr><tr><td>_row_2d_list</td><td>vector&lt;vector&lt;LGRow*&gt;&gt;</td><td>二维列表，用于表示布局中的各个行</td></tr><tr><td>_interval_2d_list</td><td>vector&lt;vector&lt;LGInterval*&gt;&gt;</td><td>二维列表，用于表示布局中的各个空间间距</td></tr><tr><td>_region_list</td><td>vector&lt;LGRegion*&gt;</td><td>区域列表</td></tr><tr><td>_cell_list</td><td>vector&lt;LGCell*&gt;</td><td>单元列表</td></tr><tr><td>_region_map</td><td>map&lt;string, LGRegion*&gt;</td><td>区域映射</td></tr><tr><td>_cell_map</td><td>map&lt;string, LGCell*&gt;</td><td>单元映射</td></tr></tbody></table><pre><code>● LGRegion：将芯片划分成不同的区域，并为每个区域指定布局约束，以更好地管理和优化布局过程中相关实例的布置和布线
+</code></pre><table><thead><tr><th>数据名</th><th>数据类型</th><th>数据含义</th></tr></thead><tbody><tr><td>_index</td><td>int32_t</td><td>区域索引，对区域vector进行遍历时给每个区域添加的索引号</td></tr><tr><td>_name</td><td>string</td><td>区域名称</td></tr><tr><td>_type</td><td>LGREGION_TYPE</td><td>区域类型，枚举类型，包括：kNone, kFence, kGuide。Fence（围栏）是一种用于限制组件或连线在布局中的位置和范围的边界线。Guide（指导线）是一条提供布局方向和位置参考的线。</td></tr><tr><td>_shape_list</td><td>vector&lt;Rectangle&lt;int32_t&gt;&gt;</td><td>区域的几何形状列表</td></tr><tr><td>_inst_list</td><td>vector&lt;LGInstance*&gt;</td><td>实例列表</td></tr></tbody></table><pre><code>● LGSite：芯片的物理结构划分为一个网格，该网格由一系列水平和垂直方向上的单元格组成。每个单元格称为一个 site，代表了可以放置一个组件、连线或其他功能元素的特定位置。
+</code></pre><table><thead><tr><th>数据名</th><th>数据类型</th><th>数据含义</th></tr></thead><tbody><tr><td>_name</td><td>string</td><td>单元格名称</td></tr><tr><td>_width</td><td>int32_t</td><td>单元格宽度</td></tr><tr><td>_height</td><td>int32_t</td><td>单元格高度</td></tr></tbody></table><pre><code>● LGRow：芯片的布局中的一种横向排列方式
+</code></pre><table><thead><tr><th>数据名</th><th>数据类型</th><th>数据含义</th></tr></thead><tbody><tr><td>_index</td><td>int32_t</td><td>行索引，对行vector进行遍历时给每个行添加的索引号</td></tr><tr><td>_name</td><td>string</td><td>行名称</td></tr><tr><td>_site</td><td>LGSite*</td><td>单元格对象</td></tr><tr><td>_site_num</td><td>int32_t</td><td>单元格数量</td></tr><tr><td>_coordinate</td><td>Point&lt;int32_t&gt;</td><td>坐标</td></tr><tr><td>_orient</td><td>Orient</td><td>方位</td></tr></tbody></table><pre><code>● AbacusCluster：合法化聚类，当不存在overlap的时候，每个单元的最优位置就是当前位置，而当存在overlap的时候，要为每个重叠的单元分配最优位置。我们把存在重叠的这些单元的集合称为Cluster，可以对每个"Cluster"进行独立的布局和布线，以满足该集合内实例之间的约束和优化目标。
+</code></pre><table><thead><tr><th>数据名</th><th>数据类型</th><th>数据含义</th></tr></thead><tbody><tr><td>_name</td><td>string</td><td>聚类名称</td></tr><tr><td>_inst_list</td><td>vector&lt;LGInstance*&gt;</td><td>实例列表</td></tr><tr><td>_belong_segment</td><td>LGInterval*</td><td>聚类所属的芯片布局区间</td></tr><tr><td>_min_x</td><td>int32_t</td><td>表示聚类的左边界或起始位置</td></tr><tr><td>_weight_e</td><td>double</td><td>边缘权重，用于衡量聚类与其周围环境之间的相互作用强度</td></tr><tr><td>_weight_q</td><td>double</td><td>质量权重，用于评估聚类的质量或优先级</td></tr><tr><td>_total_width</td><td>int32_t</td><td>聚类在芯片布局中所占据的总的水平宽度。</td></tr><tr><td>_front_cluster</td><td>LGCluster*</td><td>指向该聚类的前一个聚类</td></tr><tr><td>_back_cluster</td><td>LGCluster*</td><td>指向该聚类的后一个聚类</td></tr></tbody></table><pre><code>● LGDatabase：合法化数据库定义
+</code></pre><table><thead><tr><th>数据名</th><th>数据类型</th><th>数据含义</th></tr></thead><tbody><tr><td>_placer_db</td><td>PlacerDB*</td><td>布局相关自定义数据库，见PlacerDB.hh</td></tr><tr><td>_shift_x</td><td>int32_t</td><td>横坐标偏移量</td></tr><tr><td>_shift_y</td><td>int32_t</td><td>纵坐标偏移量</td></tr><tr><td>_lg_layout</td><td>LGLayout*</td><td>合法化布局对象</td></tr><tr><td>_lgInstance_list</td><td>vector&lt;LGInstance*&gt;</td><td>实例列表</td></tr><tr><td>_lgInstance_map</td><td>map&lt;LGInstance*, Instance*&gt;</td><td>合法化实例与实例映射</td></tr><tr><td>_instance_map</td><td>map&lt;Instance*, LGInstance*&gt;</td><td>实例与合法化实例映射</td></tr><tr><td>Legalizer</td><td>类成员</td><td>合法化类对象，见Legalizer.hh</td></tr></tbody></table><h4 id="算法输出" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#算法输出">#</a> <strong>算法输出</strong></h4><p>Def文件，verilog文件，合法化后的结果，包括合法的单元的坐标等。</p><h3 id="_4-评估指标" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_4-评估指标">#</a> <strong>4 评估指标</strong></h3><p>所有单元的竖直移动距离以及未来的水平移动距离之和最小。算法设计关键在于如何减小未来的水平移动距离。评估要求如下：</p><pre><code>● 程序在合理运行时间和内存，正常运行结束，输出Def文件，所有标准单元布局合法。
+
+● 运行时间上限：程序运行时间超出10分钟，认为程序死循环，实现失败。
+
+● 运行内存上限：运行内存超过 10G，实现失败。
+
+● 对于源代码，将对如下方面进行考察：
+
+○ 代码风格是否优美，组织架构是否清晰，可读性是否良好
+
+○ 有无良好的模块化设计
+
+○ 命名风格和编程规范是否良好
+
+● 输出实验报告行文要求条理清楚，详略得当，清楚易读，内容应该包括以下几个方面：
+
+○ 算法原理，测试结果
+
+○ 时间 / 空间复杂度分析
+
+○ 代码设计上其他亮点（如果有），比如架构设计，模块复用，一些最佳实践等
+</code></pre><h3 id="_5-参考实现" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_5-参考实现">#</a> <strong>5 参考实现</strong></h3><h4 id="算法1-abacus算法-ieda已实现该算法" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#算法1-abacus算法-ieda已实现该算法">#</a> <strong>算法1：Abacus算法（iEDA已实现该算法）</strong></h4><p>目前iEDA项目的src/solver/legalization/method/abacus目录中实现的布局合法化算法为Abacus算法。</p><p><strong>1、Abacus算法主要步骤</strong>如下（动态规划算法，会移动已经合法化的单元）：</p><pre><code>●**单元分散到行**：根据单元的横坐标对各个单元进行排序。每次处理一个单元，该单元首先移动到最近的行；
+
+●**行内合法化**：计算该单元在本行的代价，以及移动到该行的上方和下方的代价，其中约束是对每一行中所有单元进行放置，使它们的总移动最小并且不重叠。代价计算是对一行中的所有单元簇以及簇的最佳位置，依靠簇的最优位置得到簇中的每一单元的最优坐标以及簇的代价；一行中所有簇的代价为该行的总代价；
+</code></pre> <pre><code>●**单元放置**：将该单元放置到代价最小的行，同时更新簇，以及该行中的所有单元的坐标根据该单元移动过来后的最优簇的坐标进行更新。
+</code></pre> <p><strong>2、优缺点分析</strong>：</p><pre><code>● 优点：质量相比Tetris有较大提升。
+
+● 缺点：质量不够稳定，依赖遍历的顺序，当存在较大的宽度差的时候，结果显著变差，速度变慢。
+</code></pre><p><strong>3、通过iEDA运行Abacus布局合法化的方法</strong>：</p><p>（1）以gcd设计为例，采用sky130工艺运行布图规划（iFP）、扇出优化（iNO_fix_fanout）和布局（iPL）的点工具</p><pre><code>● sky130工艺库位置：iEDA/scripts/foundry/sky130
+
+● 运行脚本主入口：iEDA/scripts/design/sky130_gcd/run_iEDA.py
+
+● gcd设计的网表文件：iEDA/scripts/design/sky130_gcd/result/verilog/gcd.v
+
+● sdc约束文件：iEDA/scripts/foundry/sky130/sdc/gcd.sdc
+
+● 运行指令：
+
+○ 进入到iEDA工程：cd [iEDA工程父目录]/iEDA
+
+○ 更新代码为最新代码：git pull
+
+○ 编译构建工程：bash[build.sh](https://build.sh)
+
+○ 复制可执行文件到样例目录：cp bin/iEDA scripts/design/sky130_gcd/
+
+○ 进入到样例目录：cd scripts/design/sky130_gcd
+
+○ 修改文件并注释掉23行到文件末尾的内容：vim[run_iEDA.py](https://run_iEDA.py)
+
+○ 运行脚本：python[run_iEDA.py](https://run_iEDA.py)
+
+○ 运行结果解析：在进行详细布局之前，会对布局合法化的结果进行检查，如果合法化失败了，则会打印"Design Instances before detail placement are not legal"，且无法执行详细布局。
+</code></pre> <h4 id="算法2-tetris算法-ieda未实现该算法" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#算法2-tetris算法-ieda未实现该算法">#</a> <strong>算法2：Tetris算法（iEDA未实现该算法）</strong></h4><pre><code>Tetris 算法的思想源自经典的俄罗斯方块游戏，它的目标是对各个单元找到一个适合的位置，将待放置的逻辑单元放入芯片的物理空间中。
+</code></pre><p><strong>1、Tetris算法主要步骤</strong>如下（贪心算法，不会移动已经合法化的单元）：</p><pre><code>●**候选空间选取**：首先对所有单元按照横坐标顺序进行排列，按顺序在每一行选取最左端的一个空白区域作为候选空间。
+
+●**单元放置**：对于每个单元，在所有候选空间中挑出最近的一个，并将该单元放入。在放置逻辑单元后，更新已占用的格子信息，标记相应的格子为已占用状态。逐个放置剩余的单元，直到所有单元都被放置。
+</code></pre> <p><strong>2、优缺点分析</strong>：</p><pre><code>● 优点：是一种启发式算法，速度很快。
+
+● 缺点：质量不稳定，局部获得良好的结果，不保证能够找到全局最优解，但是整体结果较差。
+</code></pre><p><strong>3、参考代码实现</strong>：</p> <p><strong>4、运行结果</strong>：</p><pre><code>还是以设计gcd在工艺为skywater 130nm下的执行为例：
+</code></pre> <p>表1 方法关键参数指标对比结果样例</p><table><thead><tr><th>对比项</th><th>Abacus方法</th><th>Tetris方法</th><th>变化百分比</th></tr></thead><tbody><tr><td>全局布局HPWL</td><td>10268089</td><td>10268089</td><td>0</td></tr><tr><td>布局合法化HPWL</td><td>10438089</td><td>10489260</td><td>+0.49%</td></tr><tr><td>详细布局HPWL</td><td>9892338</td><td>9883234</td><td>-0.09%</td></tr><tr><td>合法化单元移动量</td><td>795709</td><td>1473249</td><td>+85.15%</td></tr><tr><td>运行时间</td><td>0.014341s</td><td>0.001208s</td><td>-1087.17%</td></tr><tr><td>Total STWL</td><td>10777178</td><td>10751546</td><td>-0.24%</td></tr><tr><td>Max STWL</td><td>209533</td><td>231449</td><td>+10.46%</td></tr></tbody></table> <p><strong>4、算法变体</strong>：</p><pre><code>● 行密度拓展：大于某个密度的行不选取；
+
+● 行选取的拓展：距离开始行比较近的地方；
+
+● 局部拓展：将整个布局区域分为k份，在局部内做合法化
+</code></pre><h4 id="算法3-其他算法" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#算法3-其他算法">#</a> <strong>算法3：其他算法</strong></h4><p>请调研其他参考文献或者自己设计。</p><p>参考文献：</p><p>[1] P. Spindler, U. Schlichtmann, and F. M. Johannes. Abacus: fast legalization of standard cell Circuits with minimal movement. In Proceedings of ACM International Symposium on Physical Design, pp. 47–53, 2008. <strong>【Abacus】</strong></p><p>[2] Method and system for high speed detailed placement of cells within an integrated circuit design 发明人：Dwight Hill 申请号：US09273809, 公开日期：2002.04.09. <strong>【Tetris】</strong></p><p>[3] E. M. Gertz and S. J. Wright. Object-oriented software for quadratic programming. ACM Transactions on Mathematical Software, 29(1), pp. 58–81, 2003.</p><p>[4] G.Wu and C.Chu. Detailed placement algorithm for VLSI design with double-row height standard cells. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 35(9):1569–1573, September 2016.</p><p>[5] W.-K. Chow, C.-W. Pui, and E.F.Y. Young. Legalization algorithm for multiplerow height standard cell design. In Proceedings of ACM/IEEE Design Automation Conference, 2016.</p><p>[6] C.-H. Wang, Y.-Y. Wu, J. Chen, Y.-W. Chang, S.-Y. Kuo, W. Zhu, and G. Fan. An e_ective legalization algorithm for mixed-cell-height standard cells. In Proceedings of IEEE/ACM Asia and South Paci_c Design Automation Conference, 2017.</p><p>[7] J. Chen, Z. Zhu, W. Zhu, and Y.-W. Chang. Toward optimal legalization for mixed-cell-height circuit designs. In Proceedings of ACM/IEEE Design Automation Conference, June 2017.</p><p>[8] Y. Lin, B. Yu, X. Xu, J.-R. Gao, N. Viswanathan, W.-H. Liu, Z. Li, C. J. Alpert, and D. Z. Pan. MrDP: multiple-row detailed placement of heterogeneous-sized cells for advanced nodes. In Proceedings of IEEE/ACM International Conference on Computer-Aided Design, pages 7:1–7:8, 2016.</p><p>[9] J. Chen, Z. Zhu, W. Zhu, and Y.-W. Chang. Toward optimal legalization for mixed-cell-height circuit designs. In Proceedings of ACM/IEEE Design Automation Conference, 2017.</p><p>[10] <a href="http://H.Li" rel="noopener noreferrer" target="_blank">H.Li<span><svg aria-hidden="true" class="external-link-icon" focusable="false" height="15" viewbox="0 0 100 100" width="15" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z" fill="currentColor"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a>,W.-K.Chow, G.Chen, E. F. Y. Young, and B. Yu. Routability-driven and fence-aware legalization for mixed-cell-height circuits. In Proceedings of ACM/IEEE Design Automation Conference, 2018.</p><h3 id="_6-评测排名" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#_6-评测排名">#</a> <strong>6 评测排名</strong></h3><table><thead><tr><th>排名</th><th>姓名</th><th>院校/单位</th><th>评估指标结果</th><th>是否开源</th><th>开源地址</th></tr></thead><tbody><tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table><div class="ai-actions" style="margin-top:1.5rem"><a class="ai-button primary" href="./a2.html">A2-功能向量时序电路故障模拟 →</a></div></article><aside aria-label="On this page" class="ai-toc ai-reveal"><h2>On this page</h2><a class="level-3" href="#_1-问题背景">1 问题背景</a><a class="level-3" href="#_2-问题描述">2 问题描述</a><a class="level-3" href="#_3-输入输出">3 输入输出</a><a class="level-3" href="#_4-评估指标">4 评估指标</a><a class="level-3" href="#_5-参考实现">5 参考实现</a><a class="level-3" href="#_6-评测排名">6 评测排名</a></aside></div></div></div></section>
+<section class="ai-section"><div class="ai-wrap"><div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">NAV</span><h2>邻近页面</h2></div><div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="./a2.html"><span class="ai-pill">页面</span><h3>A2-功能向量时序电路故障模拟</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./a3.html"><span class="ai-pill">页面</span><h3>A3-增量式时序优化算法</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./a4.html"><span class="ai-pill">页面</span><h3>A4-FPGA工艺映射算法及优化</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./a5.html"><span class="ai-pill">页面</span><h3>A5-GPU加速布局优化算法</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="./a6.html"><span class="ai-pill">页面</span><h3>A6-GPU加速方程求解</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="./a7.html"><span class="ai-pill">页面</span><h3>A7-VLSI 电路单元的自动布局</h3><p>打开该小节文档。</p><span class="ai-card-link">了解更多</span></a></div></div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/aieda/">AiEDA →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

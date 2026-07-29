@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>i3D-iPKG · 3D 与封装 | iEDA.ai</title>
+<meta content="i3D-iPKG 是多 die 坐标管理、bump/接口规划、package 早期分析引擎。Agent 可以管理 multi-die state、做早期 bump assignment 和跨 die 时序契约。当前为孵化期 (Wave 4)，从 adapter 起步。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/platform/"><strong>平台能力</strong><span>iDB · Interface · Evaluation · Perf</span></a>
+<a href="/tools/eda/"><strong>EDA 工具矩阵</strong><span>22 款 RTL→GDS 全流程工具</span></a>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/eda/"><strong>全部点工具</strong><span>22 款工具 · 完整 RTL→GDS 覆盖</span></a>
+<a href="/tools/eda/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/eda/ifp.html"><strong>iFP</strong><span>布图规划与 IO/宏单元</span></a>
+<a href="/tools/eda/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/eda/icts.html"><strong>iCTS</strong><span>时钟树综合</span></a>
+<a href="/tools/eda/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/eda/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/eda/ito.html"><strong>iTO</strong><span>时序与 DRV 优化</span></a>
+<a href="/tools/eda/idrc.html"><strong>iDRC</strong><span>设计规则检查</span></a>
+<a href="/tools/eda/ipa.html"><strong>iPA/iIR</strong><span>功耗与 IR-Drop 分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">Agent 平台</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Agent Platform</div>
+<a href="/tools/infra/"><strong>Agent 基础设施</strong><span>Runtime · Observer · Router · Oracle · Factory</span></a>
+<a href="/tools/infra/runtime.html"><strong>Agent Runtime</strong><span>实验事务、分支与决策</span></a>
+<a href="/tools/infra/observer.html"><strong>Design Observer</strong><span>设计状态 summarize/diff/explain</span></a>
+<a href="/tools/infra/router.html"><strong>Model Router</strong><span>模型注册、校准与路由</span></a>
+<a href="/tools/services/"><strong>Agent 横向服务</strong><span>Planner · Intent · Verify · Tech · Memory · Bridge</span></a>
+<a href="/tools/services/planner.html"><strong>Agent Planner</strong><span>目标分解与执行监控</span></a>
+<a href="/tools/services/verify.html"><strong>Verification Hub</strong><span>验证编排与证书签发</span></a>
+<a href="/aieda/"><strong>AiEDA 智能层</strong><span>Library · Model · Dataset · iPCL</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">开发者</button>
+<div class="ai-drop-panel">
+<a href="/developers/"><strong>开发者总览</strong><span>SDK · API · 集成指南</span></a>
+<a href="/developers/quickstart/"><strong>Quickstart</strong><span>5 分钟快速开始</span></a>
+<a href="/developers/api/"><strong>API 参考</strong><span>Python / MCP / Tcl</span></a>
+<a href="/developers/sdk/"><strong>SDK 指南</strong><span>安装、配置与最佳实践</span></a>
+<a href="/developers/contracts/"><strong>Contract 规范</strong><span>Typed API 契约</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/community/"><strong>Blog</strong><span>技术分享与版本发布</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero ai-doc-hero-lite"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<nav aria-label="Breadcrumb" class="ai-breadcrumb"><a href="/">首页</a><span>/</span><a href="/tools/">tools</a><span>/</span><a href="/tools/eda/">eda</a><span>/</span><span>i3d</span></nav>
+<span class="ai-eyebrow">3D/Package Engine · <strong style="color:var(--ai-accent)">孵化中</strong> · GREENFIELD</span>
+<h1>i3D-iPKG · 3D 与封装</h1>
+<p class="ai-lead">多 die 坐标管理、bump/接口规划、package 早期分析引擎。Agent 可以管理 multi-die state、做早期 bump assignment 和跨 die 时序契约。当前为孵化期 (Wave 4)，从 adapter 起步。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="#doc-body">查看详情 →</a>
+<a class="ai-button" href="/tools/eda/">EDA 工具</a>
+</div>
+<div class="ai-doc-meta"><span>孵化中 · D4</span><span>Wave 4</span><span>GREENFIELD</span><span>Adapter 起步</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>agent — i3d (孵化中)</span></div>
+<pre><span class="c"># 3D 封装分析 (孵化中)</span>
+<span class="p">$ agent call i3D.analyze</span>
+<span class="ok">[3d   ] die_a ↔ die_b mapped    ok</span>
+<span class="ok">[bump ] 240 bumps assigned       ok</span>
+<span class="v">→ cross-die timing contract</span></pre>
+</div>
+</div></section>
+<section class="ai-section" id="doc-body"><div class="ai-wrap">
+<div class="ai-doc-layout">
+<article class="ai-doc ai-reveal">
+<h2 id="核心能力" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#核心能力">#</a> 核心能力</h2>
+<ul>
+<li><strong>多 Die 坐标管理</strong>：管理 2.5D/3D 封装中多个 die 在 interposer/package 上的相对位置与旋转状态。</li>
+<li><strong>Bump/接口规划</strong>：早期 bump assignment——规划 die-to-die 和 die-to-package 的物理连接点与信号映射。</li>
+<li><strong>跨 Die 时序契约</strong>：建立跨 die 接口的时序预算与约束，为各 die 的独立物理设计提供边界条件。</li>
+<li><strong>Package 早期分析</strong>：封装层面的电源/热/信号完整性早期评估，在 die 级设计完成前识别风险。</li>
+<li><strong>孵化路线</strong>：Wave 4 孵化期，从外部 3D-IC 工具 adapter 起步，逐步建立自研多 die 管理能力。</li>
+</ul>
+<h2 id="agent-调用方式" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#agent-调用方式">#</a> Agent 调用方式</h2>
+<div class="ai-tabs">
+<button class="ai-tab active">Python</button>
+<button class="ai-tab">Tcl</button>
+</div>
+<pre><code>pkg = client.call("i3D.analyze",
+    dies=["die_a", "die_b"],
+    interfaces=[...]
+)
+
+# pkg.bump_assignment              → dict (bump → die_pin 映射)
+# pkg.cross_die_timing_contracts   → list[dict] (跨 die 时序预算)
+# pkg.placement_guide              → dict (推荐 die 布局/旋转)
+</code></pre>
+<h2 id="输入输出契约" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#输入输出契约">#</a> 输入 / 输出契约</h2>
+<table>
+<thead><tr><th>方向</th><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>输入</td><td><code>dies</code></td><td>list[str]</td><td>参与封装的 die 标识列表</td></tr>
+<tr><td>输入</td><td><code>interfaces</code></td><td>list[dict]</td><td>跨 die 接口定义：{from_die, to_die, signals, proto}</td></tr>
+<tr><td>输入</td><td><code>package_config</code></td><td>dict (可选)</td><td>封装参数：interposer_size, bump_pitch, stack_type</td></tr>
+<tr><td>输出</td><td><code>bump_assignment</code></td><td>dict</td><td>Bump 分配方案：bump_id → {die, pin, x, y, type}</td></tr>
+<tr><td>输出</td><td><code>cross_die_timing_contracts</code></td><td>list</td><td>跨 die 时序契约：{interface, max_delay, skew_budget, margin}</td></tr>
+<tr><td>输出</td><td><code>placement_guide</code></td><td>dict</td><td>Die 布局指导：每个 die 的推荐位置、旋转、翻转</td></tr>
+</tbody>
+</table>
+<h2 id="在流程中的位置" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#在流程中的位置">#</a> 在流程中的位置</h2>
+<div class="ai-flow">
+<div class="ai-flow-step"><small>01 架构规划</small><h3>i3D · iFP</h3><p>Die 划分与接口定义</p></div>
+<div class="ai-flow-step"><small>02 物理设计</small><h3>iPL · iCTS · iRT</h3><p>各 Die 独立物理实现</p></div>
+<div class="ai-flow-step"><small>03 跨 Die 验证</small><h3>iSTA · i3D</h3><p>接口时序与 SI 验证</p></div>
+<div class="ai-flow-step"><small>04 签核</small><h3>iLVS · iDRC · iThermal</h3><p>全系统物理签核</p></div>
+</div>
+<p>i3D-iPKG 在流程最早期介入——在单个 die 的物理设计开始之前，确定 die 间接口契约。各 die 以契约约束为边界独立开发，最终在签核阶段做全系统验证。</p>
+<h2 id="相关资源" tabindex="-1"><a aria-hidden="true" class="header-anchor" href="#相关资源">#</a> 相关资源</h2>
+<ul>
+<li><a href="/tools/eda/ifp.html">iFP — 布图规划</a>：单 die 布图规划，与 i3D 的多 die 规划互补。</li>
+<li><a href="/tools/eda/ipdn.html">iPDN — 电源网络规划</a>：跨 die 电源分配是 3D 封装的关键挑战。</li>
+<li><a href="/tools/eda/ithermal.html">iThermal — 热分析</a>：3D 堆叠的热管理是核心难点。</li>
+<li><a href="/tools/eda/">EDA 工具总览</a>：22 款点工具能力地图。</li>
+</ul>
+</article>
+<aside aria-label="On this page" class="ai-toc ai-reveal">
+<h2>On this page</h2>
+<a class="level-2" href="#核心能力">核心能力</a>
+<a class="level-2" href="#agent-调用方式">Agent 调用方式</a>
+<a class="level-2" href="#输入输出契约">输入 / 输出契约</a>
+<a class="level-2" href="#在流程中的位置">在流程中的位置</a>
+<a class="level-2" href="#相关资源">相关资源</a>
+</aside>
+</div>
+</div></section>
+<section class="ai-cta"><div class="ai-wrap"><div class="ai-cta-box ai-reveal">
+<h2>用开放中间状态继续构建</h2>
+<p>每一页都连回可执行工具与面向 AI 的设计数据。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/tools/eda/">EDA 工具 →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>为 IC 设计 Agent 而生的 EDA 工具平台。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/platform/">统一底座</a><a href="/tools/eda/">EDA 工具</a><a href="/tools/infra/">Agent 平台</a><a href="/aieda/">AiEDA 智能层</a></div><div class="ai-footer-col"><h3>开发者</h3><a href="/developers/quickstart/">Quickstart</a><a href="/developers/api/">API 参考</a><a href="/developers/sdk/">SDK 指南</a><a href="/developers/contracts/">Contract 规范</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a><a href="/research/awesome/">综述资源</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/community/">Blog</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

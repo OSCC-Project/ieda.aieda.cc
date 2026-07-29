@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>点工具 | iEDA.ai</title>
+<meta content="十一款开源点工具覆盖综合、布局、时钟树、布线、时序、功耗与签核。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/project/"><strong>项目概览</strong><span>iEDA.ai 定位、目标与开源路线</span></a>
+<a href="/project/intro/"><strong>产品介绍</strong><span>基础设施 · 设计思路 · 进展</span></a>
+<a href="/project/team/"><strong>团队</strong><span>贡献者与协作网络</span></a>
+<a href="/tools/ieda-platform/"><strong>平台能力</strong><span>iDB / GUI / 流程编排</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/"><strong>工具链总览</strong><span>RTL → GDS 能力地图</span></a>
+<a href="/tools/ieda-platform/"><strong>iEDA Platform</strong><span>统一数据库与查看器</span></a>
+<a href="/tools/ieda-tools/"><strong>全部点工具</strong><span>iMap · iPL · iRT · iSTA …</span></a>
+<a href="/tools/ieda-tools/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/ieda-tools/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/ieda-tools/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/ieda-tools/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">AiEDA</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Intelligence</div>
+<a href="/aieda/"><strong>AiEDA 总览</strong><span>设计状态 → 向量 / 模型 / 数据</span></a>
+<a href="/aieda/library/"><strong>Library</strong><span>Design-to-Vector Python API</span></a>
+<a href="/aieda/model/"><strong>Model 矩阵</strong><span>流程内预测与优化模型</span></a>
+<a href="/aieda/model/aimap.html"><strong>AiMap</strong><span>面向工艺映射的学习模型</span></a>
+<a href="/aieda/model/aista.html"><strong>AiSTA</strong><span>时序学习与预测</span></a>
+<a href="/aieda/dataset/"><strong>Dataset</strong><span>芯片 / 问题 / 工具级数据</span></a>
+<a href="/aieda/ipcl/"><strong>iPCL</strong><span>版图预训练大模型</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/"><strong>研究中心</strong><span>卡片矩阵入口</span></a>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/activities/tape-out/"><strong>流片系列</strong><span>硅验证闭环</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+<a class="ai-nav-ext" href="/train/" title="人才培训与知识传播（独立学院入口）">学院</a>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/tools/ieda-tools/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project">GH</a>
+<button aria-label="Switch theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="Open menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+<section class="ai-hero"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<span class="ai-eyebrow">POINT TOOLS · ELEVEN ENGINES</span>
+<h1>十一款工具，<br/><span class="ai-gradient">覆盖完整实现流</span></h1>
+<p class="ai-lead">十一款开源点工具覆盖综合、布局、时钟树、布线、时序、功耗与签核。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/tools/auto-scripts/">查看流程脚本 →</a>
+<a class="ai-button" href="https://github.com/OSCC-Project/iEDA">GitHub ↗</a>
+</div>
+<div class="ai-inline-facts"><span>可独立运行</span><span>可 Tcl/Python 调用</span><span>可组成全流程</span><span>状态可导出</span></div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>iEDA.ai — rtl2gds</span></div>
+<pre><span class="c"># iEDA 开放设计栈</span>
+<span class="p">$ ./iEDA -script iFlow/run_iEDA.tcl</span>
+<span class="ok">[iDB ] 载入统一设计状态      ok</span>
+<span class="ok">[iPL ] 完成布局              ok</span>
+<span class="ok">[iRT ] 完成布线              ok</span>
+<span class="ok">[iSTA] 时序分析              ok</span>
+<span class="v">→ design state ready for AI</span></pre>
+</div>
+</div></section>
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-metrics ai-reveal"><div class="ai-metric"><strong>01</strong><span>可独立运行</span></div><div class="ai-metric"><strong>02</strong><span>可 Tcl/Python 调用</span></div><div class="ai-metric"><strong>03</strong><span>可组成全流程</span></div><div class="ai-metric"><strong>04</strong><span>状态可导出</span></div></div>
+<div class="ai-section-heading ai-reveal" style="margin-top:5rem">
+<span class="ai-eyebrow">能力地图</span>
+<h2>点工具目录</h2>
+<p>每个工具既可以单独使用，也可以通过 iFlow 串成完整实现。</p>
+</div>
+<div class="ai-bento"><a class="ai-card ai-reveal wide accent" href="/tools/ieda-tools/imap.html"><span class="ai-pill">SYNTH</span><h3>iMap</h3><p>逻辑综合与工艺映射</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/ino.html"><span class="ai-pill">NETLIST</span><h3>iNO</h3><p>网表优化与缓冲</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/ifp.html"><span class="ai-pill">FLOORPLAN</span><h3>iFP</h3><p>布图规划与 IO/宏单元</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/ipdn.html"><span class="ai-pill">POWER</span><h3>iPDN</h3><p>电源地网络构建</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/ipl.html"><span class="ai-pill">PLACE</span><h3>iPL</h3><p>全局与详细布局</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/icts.html"><span class="ai-pill">CLOCK</span><h3>iCTS</h3><p>时钟树综合</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/ito.html"><span class="ai-pill">OPTIMIZE</span><h3>iTO</h3><p>时序与 DRV 优化</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/irt.html"><span class="ai-pill">ROUTE</span><h3>iRT</h3><p>全局与详细布线</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/ista.html"><span class="ai-pill">TIMING</span><h3>iSTA</h3><p>静态时序分析</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal" href="/tools/ieda-tools/ipa.html"><span class="ai-pill">POWER</span><h3>iPA / iIR</h3><p>功耗与 IR Drop 分析</p><span class="ai-card-link">了解更多</span></a><a class="ai-card ai-reveal wide accent" href="/tools/ieda-tools/idrc.html"><span class="ai-pill">SIGNOFF</span><h3>iDRC</h3><p>设计规则检查</p><span class="ai-card-link">了解更多</span></a></div>
+</div></section>
+<section class="ai-section tint"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal"><span class="ai-eyebrow">RTL → GDSII</span><h2>一套数据库，贯穿整个流程</h2></div>
+<div class="ai-flow ai-reveal"><div class="ai-flow-step"><small>01</small><h3>iMap</h3><p>逻辑综合</p></div><div class="ai-flow-step"><small>02</small><h3>iFP</h3><p>布图规划</p></div><div class="ai-flow-step"><small>03</small><h3>iPDN</h3><p>电源网络</p></div><div class="ai-flow-step"><small>04</small><h3>iPL</h3><p>布局</p></div><div class="ai-flow-step"><small>05</small><h3>iCTS</h3><p>时钟树</p></div><div class="ai-flow-step"><small>06</small><h3>iTO</h3><p>优化</p></div><div class="ai-flow-step"><small>07</small><h3>iRT</h3><p>布线</p></div><div class="ai-flow-step"><small>08</small><h3>iDRC</h3><p>规则检查</p></div></div></div></section>
+<section class="ai-cta"><div class="ai-wrap">
+<div class="ai-cta-box ai-reveal">
+<h2>把点工具串成流程</h2>
+<p>进入自动化脚本，一键跑通 RTL 到 GDS。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/tools/auto-scripts/">查看流程脚本 →</a>
+<a class="ai-button" href="/publicity/connection.html">联系社区</a>
+</div>
+</div></div></section>
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>面向 AI 时代的开源 EDA 基础设施与智能设计栈。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/project/">项目</a><a href="/tools/ieda-platform/">平台</a><a href="/tools/ieda-tools/">工具</a></div><div class="ai-footer-col"><h3>AiEDA</h3><a href="/aieda/">总览</a><a href="/aieda/model/">模型</a><a href="/aieda/dataset/">数据集</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/">研究中心</a><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/activities/tape-out/">流片</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#060b10" name="theme-color"/>
+<link href="/res/images/logo/ieda.png" rel="icon"/>
+<link href="/assets/ai-site.css" rel="stylesheet"/>
+<title>Agent 基础设施 | iEDA.ai</title>
+<meta content="实验管理、设计观察、模型路由、数据供给、工具生成——五项基础设施让 IC 设计 Agent 具备可重放的实验、可解释的状态、可路由的模型和可进化的工具。" name="description"/>
+</head>
+<body>
+<a class="ai-skip" href="#main">跳到主要内容</a>
+<nav class="ai-nav"><div class="ai-nav-inner">
+<a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a>
+<div class="ai-nav-links">
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">产品</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Product</div>
+<a href="/project/"><strong>项目概览</strong><span>iEDA.ai 定位、目标与开源路线</span></a>
+<a href="/project/intro/"><strong>产品介绍</strong><span>基础设施 · 设计思路 · 进展</span></a>
+<a href="/project/team/"><strong>团队</strong><span>贡献者与协作网络</span></a>
+<a href="/tools/ieda-platform/"><strong>平台能力</strong><span>iDB / GUI / 流程编排</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">工具链</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Toolchain</div>
+<a href="/tools/"><strong>工具链总览</strong><span>RTL → GDS 能力地图</span></a>
+<a href="/tools/ieda-platform/"><strong>iEDA Platform</strong><span>统一数据库与查看器</span></a>
+<a href="/tools/ieda-tools/"><strong>全部点工具</strong><span>iMap · iPL · iRT · iSTA …</span></a>
+<a href="/tools/ieda-tools/imap.html"><strong>iMap</strong><span>逻辑综合与工艺映射</span></a>
+<a href="/tools/ieda-tools/ipl.html"><strong>iPL</strong><span>全局 / 合法化 / 详细布局</span></a>
+<a href="/tools/ieda-tools/irt.html"><strong>iRT</strong><span>全局与详细布线</span></a>
+<a href="/tools/ieda-tools/ista.html"><strong>iSTA</strong><span>静态时序分析</span></a>
+<a href="/tools/auto-scripts/"><strong>iFlow 流程</strong><span>脚本化端到端跑通</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">AiEDA</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Intelligence</div>
+<a href="/aieda/"><strong>AiEDA 总览</strong><span>设计状态 → 向量 / 模型 / 数据</span></a>
+<a href="/aieda/library/"><strong>Library</strong><span>Design-to-Vector Python API</span></a>
+<a href="/aieda/model/"><strong>Model 矩阵</strong><span>流程内预测与优化模型</span></a>
+<a href="/aieda/model/aimap.html"><strong>AiMap</strong><span>面向工艺映射的学习模型</span></a>
+<a href="/aieda/model/aista.html"><strong>AiSTA</strong><span>时序学习与预测</span></a>
+<a href="/aieda/dataset/"><strong>Dataset</strong><span>芯片 / 问题 / 工具级数据</span></a>
+<a href="/aieda/ipcl/"><strong>iPCL</strong><span>版图预训练大模型</span></a>
+</div></div>
+<div class="ai-drop mega"><button aria-expanded="false" class="ai-drop-toggle" type="button">研究</button>
+<div class="ai-drop-panel">
+<div class="ai-drop-label">Research</div>
+<a href="/research/"><strong>研究中心</strong><span>卡片矩阵入口</span></a>
+<a href="/research/papers/"><strong>论文矩阵</strong><span>48+ 期刊与会议卡片</span></a>
+<a href="/research/awesome/"><strong>综述资源</strong><span>AIEDA / EDA / PDA / AIPDA</span></a>
+<a href="/research/bench/"><strong>Benchmark</strong><span>可复现评测与榜单</span></a>
+<a href="/research/subjects/"><strong>开放课题</strong><span>Flow / PD 研究方向</span></a>
+<a href="/research/achieves/"><strong>成果沉淀</strong><span>专利 · 软件 · 获奖</span></a>
+</div></div>
+<div class="ai-drop"><button aria-expanded="false" class="ai-drop-toggle" type="button">社区</button>
+<div class="ai-drop-panel">
+<a href="/activities/tape-out/"><strong>流片系列</strong><span>硅验证闭环</span></a>
+<a href="/activities/"><strong>活动</strong><span>会议 · 竞赛 · 交流</span></a>
+<a href="/publicity/"><strong>资讯</strong><span>发布与动态</span></a>
+<a href="/publicity/connection.html"><strong>联系合作</strong><span>加入社区</span></a>
+</div></div>
+<a class="ai-nav-ext" href="/train/" title="人才培训与知识传播（独立学院入口）">学院</a>
+</div>
+<div class="ai-nav-actions">
+<a class="ai-language" href="/en/tools/infra/">EN</a>
+<a aria-label="GitHub" class="ai-icon-button" href="https://github.com/OSCC-Project/iEDA">GH</a>
+<button aria-label="Switch theme" class="ai-icon-button" data-theme-toggle="">☼</button>
+<button aria-expanded="false" aria-label="Open menu" class="ai-icon-button ai-menu-button" data-menu-toggle="">☰</button>
+</div></div></nav>
+<main class="ai-main" id="main">
+
+<section class="ai-hero"><div class="ai-wrap ai-hero-grid">
+<div class="ai-reveal">
+<span class="ai-eyebrow">AGENT INFRASTRUCTURE · L3</span>
+<h1>让 Agent 可靠运行的<br/><span class="ai-gradient">基础设施层</span></h1>
+<p class="ai-lead">实验管理、设计观察、模型路由、数据供给、工具生成——五项基础设施让 IC 设计 Agent 具备可重放的实验、可解释的状态、可路由的模型和可进化的工具。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/tools/infra/runtime.html">查看 Agent Runtime →</a>
+<a class="ai-button" href="/developers/">开发者文档 →</a>
+</div>
+</div>
+<div class="ai-terminal ai-reveal">
+<div class="ai-terminal-bar"><i></i><i></i><i></i><span>AgentRuntime — experiment</span></div>
+<pre><span class="c"># create experiment with immutable context</span>
+<span class="p">$ agent-runtime start --branch exp-042</span>
+<span class="ok">[runtime] reserve budget {cpu:4h, mem:16G}</span>
+<span class="ok">[idb    ] snapshot design state @ commit 7a3f</span>
+<span class="ok">[context] bind candidate → $lineage/branch-042</span>
+<span class="v">→ experiment ready, agents can CAS commit</span></pre>
+</div>
+</div></section>
+
+<section class="ai-section"><div class="ai-wrap">
+<div class="ai-section-heading ai-reveal">
+<span class="ai-eyebrow">INFRASTRUCTURE</span>
+<h2>五项基础设施</h2>
+<p>Agent 可靠运行所需的底层能力——从实验管理到工具进化。</p>
+</div>
+<div class="ai-bento">
+
+<a class="ai-card ai-reveal wide accent" href="/tools/infra/runtime.html">
+<span class="ai-pill">AGENT · D0/DRAFT · Wave 0</span>
+<h3>Agent Runtime</h3>
+<p>实验管理器：事务、分支、预算与决策记录。每个 Experiment 有 immutable context，每个 Candidate 有独立 branch lineage。支持 reserve/debit/refund 多维预算，CAS commit 到 iDB。</p>
+<span class="ai-card-link">了解更多</span>
+</a>
+
+<a class="ai-card ai-reveal" href="/tools/infra/observer.html">
+<span class="ai-pill">OBSERVER · D1 · Wave 1</span>
+<h3>Design Observer</h3>
+<p>设计状态的可解释镜头。summarize 当前设计、diff 两次实验、explain 变化原因、root cause 分析。Agent 通过 Observer 理解"设计现在长什么样"和"刚才的改动影响什么"。</p>
+<span class="ai-card-link">了解更多</span>
+</a>
+
+<a class="ai-card ai-reveal" href="/tools/infra/router.html">
+<span class="ai-pill">ROUTER · D1 · Wave 1</span>
+<h3>Model Router</h3>
+<p>模型注册、校准、OOD 检测与路由（F0-F4）。管理所有 AI 模型的适用域、校准曲线和误差关联矩阵。OOD 时自动回落确定性引擎。</p>
+<span class="ai-card-link">了解更多</span>
+</a>
+
+<a class="ai-card ai-reveal" href="/tools/infra/oracle.html">
+<span class="ai-pill">ORACLE · D0/DRAFT · Wave 0</span>
+<h3>Data Oracle</h3>
+<p>配对数据、主动学习、血缘追踪。为模型训练提供 {设计状态 → 金标结果} 的配对数据，记录每条数据的产生条件、工具版本和适用范围。</p>
+<span class="ai-card-link">了解更多</span>
+</a>
+
+<a class="ai-card ai-reveal" href="/tools/infra/factory.html">
+<span class="ai-pill">FACTORY · D0/DRAFT · Wave 4</span>
+<h3>Honey Tool Factory</h3>
+<p>受控工具生成与晋级门禁。自动化地将已验证的 Agent 操作模式固化为新工具，通过 coverage/gate/regression 晋级。</p>
+<span class="ai-card-link">了解更多</span>
+</a>
+
+</div>
+</div></section>
+
+<section class="ai-cta"><div class="ai-wrap">
+<div class="ai-cta-box ai-reveal">
+<h2>基础设施之上：横向服务层</h2>
+<p>Agent 基础设施支撑着跨工具的通用服务——规划、验证、知识、记忆与桥接。</p>
+<div class="ai-actions">
+<a class="ai-button primary" href="/tools/services/">查看 L4 横向服务层 →</a>
+</div>
+</div></div></section>
+
+</main>
+<footer class="ai-footer"><div class="ai-wrap">
+<div class="ai-footer-grid">
+<div class="ai-footer-brand"><a class="ai-brand" href="/"><img alt="iEDA.ai" class="ai-brand-mark" src="/res/images/logo/ieda-ai.svg"/><span class="ai-brand-text">iEDA<span class="dot">.ai</span></span></a><p>面向 AI 时代的开源 EDA 基础设施与智能设计栈。</p></div><div class="ai-footer-col"><h3>产品</h3><a href="/project/">项目</a><a href="/tools/ieda-platform/">平台</a><a href="/tools/ieda-tools/">工具</a></div><div class="ai-footer-col"><h3>AiEDA</h3><a href="/aieda/">总览</a><a href="/aieda/model/">模型</a><a href="/aieda/dataset/">数据集</a></div><div class="ai-footer-col"><h3>研究</h3><a href="/research/">研究中心</a><a href="/research/papers/">论文矩阵</a><a href="/research/bench/">Benchmark</a></div><div class="ai-footer-col"><h3>更多</h3><a href="/activities/tape-out/">流片</a><a href="/publicity/connection.html">联系</a><a href="/train/">学院 ↗</a></div>
+</div>
+<div class="ai-footer-bottom"><span>GPL-3.0 · Copyright © iEDA.ai · 2023–Now</span><span>由 iEDA.ai 开源社区共同构建</span></div>
+</div></footer>
+<script defer="" src="/assets/ai-site.js"></script>
+</body></html>
